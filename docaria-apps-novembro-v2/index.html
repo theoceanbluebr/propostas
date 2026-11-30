@@ -133,6 +133,32 @@ h2 em{font-style:normal;color:var(--md)}
 .src a{color:var(--md)}
 .waves{display:block;width:100%;height:clamp(60px,10vw,120px);object-fit:cover}
 
+
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;padding:18px 0 0}
+.drop i{font-style:normal;color:var(--sub);font-size:1.4rem}
+.drop .now{color:var(--red)}
+.dropl{display:flex;justify-content:space-around;font-size:.78rem;color:var(--sub);font-weight:600;border-bottom:2px solid var(--ln);padding-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}}
+.k{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.k small{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.k b{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800}
+.k .dn{color:var(--red);font-weight:700;font-size:.85rem}
+.k .ok{color:var(--rec);font-weight:700;font-size:.85rem}
+.ivwrap,.cps{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:20px;margin-top:16px}
+.ivwrap h3,.cps h3{font-size:1.1rem;font-weight:800;margin-bottom:34px}
+.cps h3{margin-bottom:14px}
+.ivwrap .ivb{height:200px}
+.ivb div b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sub);white-space:nowrap}
+.ivb div.now b{color:var(--red);font-size:.75rem;background:#fff;padding:0 3px;border-radius:4px;z-index:2}
+.ivwrap .ivl{font-size:.75rem}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.cp:last-child{border-bottom:0}
+.cp span{font-weight:700;font-size:.95rem}
+.cp em{font-style:normal;color:var(--sub);font-size:.88rem;white-space:nowrap}
+.cp .t{grid-column:1/-1;height:12px;background:var(--q);border-radius:999px;overflow:hidden}
+.cp .t i{display:block;height:100%;background:var(--md);border-radius:999px}
+@media(max-width:600px){.cp{grid-template-columns:1fr}.ivb div b{display:none}.ivb div.now b,.ivb div.mx b{display:block}}
 /* DNA */
 .sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
 .sig .wrap{padding-block:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
@@ -217,15 +243,37 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     <div class="card">
       <span class="n">3</span>
       <h3>Menor investimento em anúncios do ano</h3>
-      <div class="ivb" id="ivb"></div>
-      <div class="ivl" id="ivl"></div>
-      <p>Novembro: <b>R$ 319,62</b> no Meta, abaixo dos R$ 420 contratados.</p>
+      <div class="drop"><span class="num">R$ 702</span><i>→</i><span class="num now">R$ 320</span></div>
+      <div class="dropl"><span>setembro</span><span>novembro</span></div>
+      <p>Verba no Meta caiu <b>54%</b> em dois meses. Detalhes no bloco de campanhas abaixo.</p>
     </div>
   </div>
   <p class="src">Fontes: <a href="https://www.bcharts.com.br" target="_blank" rel="noopener">BCharts (balanço Prosus)</a> · Investing.com · Bloomberg Línea · pesquisa PiniOn/Smart Research divulgada pelo iFood · relatórios Meta Ads da Doçaria (out e nov/2026).</p>
 </div></section>
 
 <section class="band alt"><div class="wrap">
+  <p class="eyebrow">Campanhas no Meta · novembro</p>
+  <h2>Investimento de <em>R$ 319,62</em>, o menor do ano</h2>
+  <div class="kpis">
+    <div class="k"><small>Investido</small><b class="num">R$ 319,62</b><span class="dn">▼ 19,9% vs. out</span></div>
+    <div class="k"><small>Pessoas alcançadas</small><b class="num">29.555</b><span class="dn">▼ 23,7%</span></div>
+    <div class="k"><small>Cliques no link</small><b class="num">1.931</b><span class="dn">▼ 32,1%</span></div>
+    <div class="k"><small>Custo por clique</small><b class="num">R$ 0,17</b><span class="ok">barato</span></div>
+  </div>
+  <div class="ivwrap">
+    <h3>Investimento mês a mês x contrato</h3>
+    <div class="ivb" id="ivb"></div>
+    <div class="ivl" id="ivl"></div>
+    <div class="leg"><span><i style="background:var(--az)"></i>Investido (Meta + Google)</span><span><i style="background:var(--red)"></i>Novembro</span><span><i style="border-top:2px dashed var(--mar);height:0;border-radius:0"></i>Contrato R$ 420</span></div>
+  </div>
+  <div class="cps">
+    <h3>Onde a verba de novembro foi usada</h3>
+    <div id="cps"></div>
+  </div>
+  <p class="src">Fonte: relatórios de desempenho do Meta Ads da Doçaria, 01 a 30/11/2026 comparado a 01 a 31/10/2026; histórico dos relatórios mensais da The Ocean Blue.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
   <p class="eyebrow">O que mais vende</p>
   <h2>O campeão de <em>cada app</em></h2>
   <div class="tops">
@@ -235,7 +283,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band alt"><div class="wrap">
   <p class="eyebrow">Dinheiro a receber</p>
   <h2>Novembro ainda vai <em>cair na conta em dezembro</em></h2>
   <div class="recv">
@@ -247,7 +295,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <p class="eyebrow">Próximos passos</p>
   <h2>Proteger a margem <em>sem perder o Natal</em></h2>
   <p class="lead">Sugestões sem compromisso. A decisão fica com a Doçaria.</p>
@@ -307,8 +355,11 @@ $('hlab').innerHTML=H.map(h=>`<span>${h[0]}</span>`).join('');
 
 const IV=[['J',465],['F',691],['M',1700],['A',1030.51],['M',945.13],['J',723.28],['J',846.80],['A',581.72],['S',702.14],['O',398.94],['N',319.62]];
 const im=1700;
-$('ivb').innerHTML=IV.map((x,i)=>`<div class="${i==10?'now':''}" style="height:${x[1]/im*100}%" title="${brl(x[1])}"></div>`).join('')+`<div class="ct" style="bottom:${420/im*100}%"><span>contrato R$ 420</span></div>`;
-$('ivl').innerHTML=IV.map(x=>`<span>${x[0]}</span>`).join('');
+$('ivb').innerHTML=IV.map((x,i)=>`<div class="${i==10?'now':''}${i==2?' mx':''}" style="height:${x[1]/im*100}%"><b>${Math.round(x[1])}</b></div>`).join('')+`<div class="ct" style="bottom:${420/im*100}%"></div>`;
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'];
+$('ivl').innerHTML=MESES.map(x=>`<span>${x}</span>`).join('');
+const CP=[['Remarketing · vitrine e pastel de nata',136.87,'831 visitas'],['Bolo Matilda (anúncio 1)',120.54,'627 cliques'],['Bolo Matilda (anúncio 2)',62.21,'441 cliques']];
+$('cps').innerHTML=CP.map(([n,v,r])=>`<div class="cp"><span>${n}</span><em><b class="num">${brl(v)}</b> · ${r}</em><div class="t"><i style="width:${v/136.87*100}%"></i></div></div>`).join('');
 
 const D=[['02/12','iFood',1482.73],['02/12','Keeta',795.11],['09/12','iFood',1621.54],['16 e 23/12','iFood',1302.33]];
 $('tl').innerHTML=D.map(([d,p,v])=>`<div><span class="d">${d}</span><span class="p">${p}</span><b class="num">${brl(v)}</b></div>`).join('');
