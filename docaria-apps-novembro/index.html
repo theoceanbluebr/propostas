@@ -84,6 +84,17 @@ p{margin:0}
 .concl{margin-top:20px;background:var(--mar);color:#fff;border-radius:14px;padding:16px 20px;font-size:1rem;line-height:1.55}
 .concl b{color:#FFE55C}
 .src a{color:var(--md)}
+.inv{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:220px;margin-top:14px;position:relative;border-bottom:2px solid var(--ln)}
+.inv .ln{position:absolute;left:0;right:0;border-top:3px dashed #E0262B;z-index:1}
+.inv .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.inv .c i{display:block;width:80%;background:var(--md);border-radius:6px 6px 0 0}
+.inv .c.now i{background:var(--down)}
+.inv .c b{font-size:.72rem;white-space:nowrap}
+.inv .c span{font-size:.72rem;color:var(--sub)}
+@media(max-width:620px){.inv .c b{display:none}.inv{gap:3px}.inv .c span{font-size:.62rem}}
+.cp{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+@media(max-width:480px){.kpi b{font-size:1.2rem}.cp{flex-direction:column;gap:2px}.cp b{text-align:left;white-space:normal}}
+.cp:last-child{border:0}.cp span{color:var(--sub)}.cp b{white-space:nowrap;text-align:right}
 .stack100{display:grid;gap:18px;margin-top:26px}
 .s-row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em;gap:14px;align-items:center}
 .s-row .nm b{display:block;font-size:1.1rem}
@@ -244,6 +255,29 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 
 <section class="band alt">
   <div class="wrap">
+    <p class="eyebrow">Campanhas no Meta · ações locais</p>
+    <h2>Novembro teve o menor investimento do ano: R$ 319,62</h2>
+    <p class="intro">Anúncios em Facebook e Instagram para quem está perto da loja. O valor ficou R$ 100,38 abaixo do contratado de R$ 420,00.</p>
+    <div class="kpis" style="margin-top:20px">
+      <div class="kpi"><b>R$ 319,62</b><span>investido (−19,9% vs. out)</span></div>
+      <div class="kpi"><b>29.555</b><span>pessoas alcançadas (−23,7%)</span></div>
+      <div class="kpi"><b>1.931</b><span>cliques no link (−32,1%)</span></div>
+      <div class="kpi"><b>R$ 0,17</b><span>por clique</span></div>
+    </div>
+    <h3 style="margin-top:28px">Investimento mês a mês x valor contratado</h3>
+    <div class="inv" id="inv"></div>
+    <div class="leg"><span><i style="background:var(--md)"></i>Investido (Meta + Google)</span><span><i style="background:#E0262B;height:3px;vertical-align:3px"></i>Contrato R$ 420,00</span></div>
+    <div class="mg2" style="margin-top:24px">
+      <div class="mc"><h3>Campanhas de novembro</h3><div id="camps"></div></div>
+      <div class="mc"><h3>Instagram e Google</h3><div id="org"></div></div>
+    </div>
+    <div class="concl" style="margin-top:20px"><b>Leitura:</b> o investimento caiu de R$ 702,14 em setembro para R$ 319,62 em novembro, no mesmo período em que os apps cortaram desconto. Com menos verba, a loja aparece para menos gente no bairro. Para o Natal, recomendamos voltar ao menos ao valor contratado e, se possível, ao patamar de R$ 700 a R$ 800 de setembro.</div>
+    <p class="src">Fonte: relatórios de desempenho do Meta Ads, Instagram e Google Meu Negócio da Doçaria, 01 a 30/11/2026 comparado a 01 a 31/10/2026; histórico dos relatórios mensais da The Ocean Blue.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <p class="eyebrow">Pontos de atenção</p>
     <h2>Cinco pontos que precisam de ação</h2>
     <div class="alerts" id="alerts"></div>
@@ -317,6 +351,12 @@ const VB=[['Abr–set 2025',169,'#3D739F','lucro'],['Abr–set 2026',-10,'#C8553
 $('vb1').innerHTML=VB.map(([l,v,c,t])=>`<div class="c"><b style="color:${c}">${v<0?'−':''}US$ ${Math.abs(v)} mi</b><i style="height:${Math.max(4,Math.abs(v)/169*140)}px;background:${c}"></i><span>${l}<br>${t}</span></div>`).join('');
 $('hb1').innerHTML=[['99Food',82],['Keeta',68.7]].map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><div style="width:${v}%"></div></div><b>${String(v).replace('.',',')}%</b></div>`).join('');
 $('tl').innerHTML=[['Até ago/2026','A 99Food diz ter consumido os R$ 2 bilhões do plano de promoções.'],['Set/2026','Restaurantes pagam 82% dos descontos na 99Food e 68,7% na Keeta.'],['Out e nov/2026','Delivery do iFood volta ao lucro, com menos subsídio por pedido.'],['25/11/2026','Prosus divulga prejuízo do iFood; ações caem 4,94%.']].map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join('');
+const IV=[['jan',465],['fev',691],['mar',1700],['abr',1030.51],['mai',945.13],['jun',723.28],['jul',846.80],['ago',581.72],['set',702.14],['out',398.94],['nov',319.62]];
+const ivm=1700,ivh=180;
+$('inv').innerHTML=`<div class="ln"></div>`+IV.map(([m,v],i)=>`<div class="c${i===10?' now':''}"><b>${Math.round(v)}</b><i style="height:${(v/ivm*ivh).toFixed(0)}px"></i><span>${m}</span></div>`).join('');
+{const sp=$('inv').querySelector('.c span');$('inv').querySelector('.ln').style.bottom=(420/ivm*ivh+sp.offsetHeight+4).toFixed(0)+'px'}
+$('camps').innerHTML=[['Remarketing · vitrine e pastel de nata','R$ 136,87 · 831 visitas'],['Bolo Matilda (1)','R$ 120,54 · 627 cliques'],['Bolo Matilda (2)','R$ 62,21 · 441 cliques'],['Conversas no WhatsApp','2 (out: 11)']].map(([a,b])=>`<div class="cp"><span>${a}</span><b>${b}</b></div>`).join('');
+$('org').innerHTML=[['Seguidores no Instagram','5.250 (+69)'],['Alcance do perfil','17.031 (−22,3%)'],['Alcance dos Reels','1.527 (+85,5%)'],['Google: pedidos de rota','61 (−9%)'],['Google: cliques no site','17 (+70%)']].map(([a,b])=>`<div class="cp"><span>${a}</span><b>${b}</b></div>`).join('');
 $('s100').innerHTML=P.map(p=>{
  const seg=[['rec',p.rec],['desc',p.desc],['tax',p.tax],['mkt',p.mkt],['q',p.q]].filter(s=>s[1]>0);
  return `<div class="s-row"><div class="nm"><b>${p.n}</b><small>${brl(p.v)} vendidos</small></div><div class="s-bar">${seg.map(([k,x])=>{const pc=x/p.v*100;return `<div style="width:${pc.toFixed(1)}%;background:var(--${k})" title="${brl(x)}">${pc>=7?'R$ '+Math.round(pc):''}</div>`}).join('')}</div><div class="res"><b>R$ ${Math.round(p.rec/p.v*100)}</b><small>de cada R$ 100</small></div></div>`}).join('');
@@ -353,6 +393,7 @@ const S=[
  ['Esta semana','Manter a Keeta aberta todos os dias','Os dias parados derrubaram as vendas. A Keeta é a que mais paga por pedido.'],
  ['Dezembro','Concentrar o Natal no iFood e na Keeta','Destaque para os produtos de Natal onde a loja fica com cerca de 60% da venda.'],
  ['Dezembro','Rever preços na 99Food','Avaliar preço um pouco maior no app para cobrir as taxas, se o contrato permitir.'],
+ ['Dezembro','Voltar o Meta ao patamar de setembro','Pelo menos os R$ 420 contratados, idealmente R$ 700 a R$ 800 no mês do Natal.'],
  ['Janeiro','Calcular o custo dos campeões','Com o custo do Copo da Felicidade e do Morango Cravejado, saber o lucro real de cada app.']
 ];
 $('steps').innerHTML=S.map(([d,t,p])=>`<div class="step"><span class="d">${d}</span><h3>${t}</h3><p>${p}</p></div>`).join('');
