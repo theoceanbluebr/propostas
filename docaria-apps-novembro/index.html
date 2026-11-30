@@ -50,8 +50,9 @@ p{margin:0}
 .ftab tr.tot td.rc{font-size:1.45rem}
 .flag{display:inline-flex;align-items:center;gap:12px;margin-top:16px;background:#FFE55C;color:var(--mar);font-weight:700;padding:10px 18px;border-radius:12px;font-size:clamp(1rem,2vw,1.2rem)}
 .flag .arw{color:#E0262B;font-size:1.6rem;line-height:1}
-.hist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;align-items:end}
-@media(max-width:620px){.hist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px;align-items:end}
+@media(max-width:900px){.hist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.hist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hm{background:#F5F8FC;border-radius:16px;padding:16px;display:grid;gap:8px}
 .hm .bars2{display:flex;gap:8px;align-items:flex-end;height:150px}
 .hm .bars2 div{flex:1;border-radius:8px 8px 0 0;position:relative}
@@ -139,7 +140,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     <div class="hero">
       <p class="eyebrow">Resultado dos aplicativos em novembro</p>
       <h1>De cada R$ 100 vendidos nos apps, a Doçaria recebeu R$ 48</h1>
-      <p class="lead">Somando as três plataformas, foram R$ 19.030,90 em vendas pelo preço do cardápio. O iFood e a Keeta deixam cerca de 60% com a loja; a 99Food, só 29%.</p>
+      <p class="lead">Somando as três plataformas, foram R$ 19.030,90 faturados e R$ 9.132,63 recebidos. Em setembro a loja recebia 64% do que faturava; em novembro, 48%. O iFood e a Keeta deixam cerca de 60% com a loja; a 99Food, só 29%.</p>
       <div class="kpis">
         <div class="kpi"><b>R$ 19.030,90</b><span>vendido (preço cheio)</span></div>
         <div class="kpi"><b>396</b><span>pedidos</span></div>
@@ -163,7 +164,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     <div class="flag"><span class="arw">&#11014;</span><span>RECEBIMENTO LÍQUIDO DE NOVEMBRO: <b>R$ 9.132,63</b></span></div>
     <h3 style="margin-top:34px">Histórico: faturado x recebido (total das 3 plataformas)</h3>
     <div class="hist" id="hist"></div>
-    <p class="note">Novembro considera de 1 a 29/11. Setembro e outubro não entram por falta dos números consolidados das três plataformas. Na 99Food, novembro usa o valor cheio de vendas do painel; nos meses anteriores o percentual ficava perto de 77%, por isso a comparação dessa plataforma está sendo conferida.</p>
+    <p class="note">*Novembro considera de 1 a 29/11. Meses anteriores conforme os relatórios mensais da The Ocean Blue. A queda do percentual recebido começou em outubro, puxada pela 99Food: 77% em agosto, 69% em setembro, 36% em outubro e 29% em novembro.</p>
   </div>
 </section>
 
@@ -186,9 +187,9 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 <section class="band">
   <div class="wrap">
     <p class="eyebrow">Plataforma por plataforma</p>
-    <h2>O iFood vende mais e paga melhor; a 99Food vende bem e paga pouco</h2>
+    <h2>O iFood segurou os pedidos; Keeta e 99Food caíram forte</h2>
     <div class="plats" id="plats"></div>
-    <p class="note">Variação comparada a outubro (3 a 31/10 na 99Food e na Keeta; período anterior do próprio iFood).</p>
+    <p class="note">Variação das vendas comparada a outubro inteiro (iFood R$ 8.838,62 · 99Food R$ 12.157,40 · Keeta R$ 9.385,30). Novembro tem 29 dias no relatório.</p>
   </div>
 </section>
 
@@ -251,16 +252,16 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 const $=id=>document.getElementById(id);
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const P=[
- {n:'iFood',c:'#C8102E',v:7525.60,ped:174,rec:4472.61,desc:1385.95,tax:1667.04,mkt:0,q:0,var:'+6% pedidos',up:1,plat:1288.74,extra:[['Loja Super · nota','4,9'],['Conversão da loja','9,8% (antes 8,2%)']]},
- {n:'Keeta',c:'#E0A800',v:4306.20,ped:68,rec:2575.34,desc:839.82,tax:891.04,mkt:0,q:0,var:'−57% pedidos',up:0,plat:1191.73,extra:[['Dias sem vender','9 dias'],['Clientes','70 (antes 139)']]},
- {n:'99Food',c:'#E86B1C',v:7199.10,ped:154,rec:2084.68,desc:1564.27,tax:737.44,mkt:1679.37,q:1133.34,var:'−44% pedidos',up:0,plat:917.46,extra:[['Entrega cobrada da loja','R$ 901,50'],['Despesas de marketing','R$ 777,87']]}
+ {n:'iFood',c:'#C8102E',v:7525.60,ped:174,rec:4472.61,desc:1385.95,tax:1667.04,mkt:0,q:0,var:'vendas −15% vs. out',up:0,plat:1288.74,extra:[['Loja Super · nota','4,9'],['Pedidos','174 (igual a outubro)']]},
+ {n:'Keeta',c:'#E0A800',v:4306.20,ped:68,rec:2575.34,desc:839.82,tax:891.04,mkt:0,q:0,var:'vendas −54% vs. out',up:0,plat:1191.73,extra:[['Dias sem vender','9 dias'],['Clientes','70 (antes 139)']]},
+ {n:'99Food',c:'#E86B1C',v:7199.10,ped:154,rec:2084.68,desc:1564.27,tax:737.44,mkt:1679.37,q:1133.34,var:'vendas −41% vs. out',up:0,plat:917.46,extra:[['Entrega cobrada da loja','R$ 901,50'],['Despesas de marketing','R$ 777,87']]}
 ];
 const FR=[['iFood',7525.60,4472.61],['99 Food',7199.10,2084.68],['Keeta',4306.20,2575.34]];
 const pcol=p=>p>=55?'#DDF1E4;color:#1F6B43':p>=40?'#FFF1CC;color:#7A5A00':'#FBE1DC;color:#9A3B27';
 const rowF=(n,f,r,cls)=>{const p=r/f*100;return `<tr class="${cls||''}"><td>${n}</td><td class="n">${brl(f).replace('R$ ','')}</td><td class="rc">${brl(r).replace('R$ ','')}</td><td class="pc"><b style="background:${pcol(p)}">${p.toFixed(1).replace('.',',')}%</b></td><td class="ds">${cls?'o valor recebido corresponde a':'o valor recebido representa'} ${p.toFixed(1).replace('.',',')}% do total faturado</td></tr>`};
 const tf=FR.reduce((a,x)=>a+x[1],0),tr=FR.reduce((a,x)=>a+x[2],0);
 $('frt').innerHTML=FR.map(x=>rowF(...x)).join('')+rowF('TOTAL',tf,tr,'tot');
-const H=[['Junho',30762.90,18654.47],['Julho',32833.22,18277.24],['Agosto',32414.06,20517.22],['Novembro*',tf,tr]];
+const H=[['Junho',30762.90,18654.47],['Julho',32833.22,18277.24],['Agosto',32414.06,20517.22],['Setembro',34551.08,22169.75],['Outubro',30381.32,15187.42],['Novembro*',tf,tr]];
 const mx=Math.max(...H.map(h=>h[1]));
 $('hist').innerHTML=H.map(([m,f,r])=>`<div class="hm"><div class="bars2"><div class="f" style="height:${(f/mx*100).toFixed(0)}%" title="Faturado"></div><div class="r" style="height:${(r/mx*100).toFixed(0)}%" title="Recebido"></div></div><b>${m}</b><small>Faturado ${brl(f)}</small><small>Recebido ${brl(r)}</small><span class="pct">${(r/f*100).toFixed(1).replace('.',',')}%</span></div>`).join('');
 $('s100').innerHTML=P.map(p=>{
