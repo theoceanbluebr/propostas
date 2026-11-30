@@ -37,6 +37,28 @@ p{margin:0}
 .band{padding-block:clamp(36px,5vw,60px)}
 .band.alt{background:#F5F8FC}
 .intro{max-width:66ch;color:var(--sub);margin-top:10px}
+.fr{background:#fff}
+.ftab{margin-top:22px;overflow-x:auto;border-radius:16px;box-shadow:0 12px 32px rgba(23,50,74,.12);border:1px solid var(--ln)}
+.ftab table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
+.ftab th{background:var(--mar);color:#fff;text-align:left;padding:14px 16px;font-size:.88rem;font-weight:600}
+.ftab td{padding:16px;border-bottom:1px solid var(--ln);font-size:1rem}
+.ftab td.n{white-space:nowrap;font-weight:600}
+.ftab td.rc{color:var(--rec);font-weight:700;font-size:1.15rem;white-space:nowrap}
+.ftab td.pc b{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.92rem}
+.ftab td.ds{color:var(--sub);font-size:.9rem}
+.ftab tr.tot td{background:#FFF7D6;font-weight:700;font-size:1.1rem}
+.ftab tr.tot td.rc{font-size:1.45rem}
+.flag{display:inline-flex;align-items:center;gap:12px;margin-top:16px;background:#FFE55C;color:var(--mar);font-weight:700;padding:10px 18px;border-radius:12px;font-size:clamp(1rem,2vw,1.2rem)}
+.flag .arw{color:#E0262B;font-size:1.6rem;line-height:1}
+.hist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;align-items:end}
+@media(max-width:620px){.hist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hm{background:#F5F8FC;border-radius:16px;padding:16px;display:grid;gap:8px}
+.hm .bars2{display:flex;gap:8px;align-items:flex-end;height:150px}
+.hm .bars2 div{flex:1;border-radius:8px 8px 0 0;position:relative}
+.hm .f{background:#C9D8E8}.hm .r{background:var(--rec)}
+.hm b{font-size:1.05rem}
+.hm small{font-size:.82rem;color:var(--sub)}
+.hm .pct{font-size:1.3rem;font-weight:700;color:var(--rec)}
 .stack100{display:grid;gap:18px;margin-top:26px}
 .s-row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em;gap:14px;align-items:center}
 .s-row .nm b{display:block;font-size:1.1rem}
@@ -128,7 +150,24 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </header>
 
-<section class="band">
+<section class="band fr">
+  <div class="wrap">
+    <p class="eyebrow">Faturado e recebido · novembro/2026</p>
+    <h2>Faturado R$ 19.030,90 · recebido R$ 9.132,63</h2>
+    <div class="ftab">
+      <table>
+        <thead><tr><th>Plataforma</th><th>Faturado (R$)</th><th>Recebido (R$)</th><th>% do faturado</th><th>Descrição</th></tr></thead>
+        <tbody id="frt"></tbody>
+      </table>
+    </div>
+    <div class="flag"><span class="arw">&#11014;</span><span>RECEBIMENTO LÍQUIDO DE NOVEMBRO: <b>R$ 9.132,63</b></span></div>
+    <h3 style="margin-top:34px">Histórico: faturado x recebido (total das 3 plataformas)</h3>
+    <div class="hist" id="hist"></div>
+    <p class="note">Novembro considera de 1 a 29/11. Setembro e outubro não entram por falta dos números consolidados das três plataformas. Na 99Food, novembro usa o valor cheio de vendas do painel; nos meses anteriores o percentual ficava perto de 77%, por isso a comparação dessa plataforma está sendo conferida.</p>
+  </div>
+</section>
+
+<section class="band alt">
   <div class="wrap">
     <p class="eyebrow">Para onde vai o dinheiro</p>
     <h2>De cada R$ 100 vendidos, quanto fica com a loja</h2>
@@ -144,7 +183,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </section>
 
-<section class="band alt">
+<section class="band">
   <div class="wrap">
     <p class="eyebrow">Plataforma por plataforma</p>
     <h2>O iFood vende mais e paga melhor; a 99Food vende bem e paga pouco</h2>
@@ -153,7 +192,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </section>
 
-<section class="band">
+<section class="band alt">
   <div class="wrap">
     <p class="eyebrow">Pontos de atenção</p>
     <h2>Cinco pontos que precisam de ação</h2>
@@ -161,7 +200,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </section>
 
-<section class="band alt">
+<section class="band">
   <div class="wrap">
     <p class="eyebrow">Dinheiro a receber</p>
     <h2>Quase tudo de novembro ainda vai cair na conta em dezembro</h2>
@@ -170,7 +209,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </section>
 
-<section class="band">
+<section class="band alt">
   <div class="wrap">
     <p class="eyebrow">O que mais vende</p>
     <h2>Cada app tem um campeão diferente</h2>
@@ -178,7 +217,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </section>
 
-<section class="band alt">
+<section class="band">
   <div class="wrap">
     <p class="eyebrow">Próximos passos</p>
     <h2>Proteger a margem sem perder o Natal</h2>
@@ -216,6 +255,14 @@ const P=[
  {n:'Keeta',c:'#E0A800',v:4306.20,ped:68,rec:2575.34,desc:839.82,tax:891.04,mkt:0,q:0,var:'−57% pedidos',up:0,plat:1191.73,extra:[['Dias sem vender','9 dias'],['Clientes','70 (antes 139)']]},
  {n:'99Food',c:'#E86B1C',v:7199.10,ped:154,rec:2084.68,desc:1564.27,tax:737.44,mkt:1679.37,q:1133.34,var:'−44% pedidos',up:0,plat:917.46,extra:[['Entrega cobrada da loja','R$ 901,50'],['Despesas de marketing','R$ 777,87']]}
 ];
+const FR=[['iFood',7525.60,4472.61],['99 Food',7199.10,2084.68],['Keeta',4306.20,2575.34]];
+const pcol=p=>p>=55?'#DDF1E4;color:#1F6B43':p>=40?'#FFF1CC;color:#7A5A00':'#FBE1DC;color:#9A3B27';
+const rowF=(n,f,r,cls)=>{const p=r/f*100;return `<tr class="${cls||''}"><td>${n}</td><td class="n">${brl(f).replace('R$ ','')}</td><td class="rc">${brl(r).replace('R$ ','')}</td><td class="pc"><b style="background:${pcol(p)}">${p.toFixed(1).replace('.',',')}%</b></td><td class="ds">${cls?'o valor recebido corresponde a':'o valor recebido representa'} ${p.toFixed(1).replace('.',',')}% do total faturado</td></tr>`};
+const tf=FR.reduce((a,x)=>a+x[1],0),tr=FR.reduce((a,x)=>a+x[2],0);
+$('frt').innerHTML=FR.map(x=>rowF(...x)).join('')+rowF('TOTAL',tf,tr,'tot');
+const H=[['Junho',30762.90,18654.47],['Julho',32833.22,18277.24],['Agosto',32414.06,20517.22],['Novembro*',tf,tr]];
+const mx=Math.max(...H.map(h=>h[1]));
+$('hist').innerHTML=H.map(([m,f,r])=>`<div class="hm"><div class="bars2"><div class="f" style="height:${(f/mx*100).toFixed(0)}%" title="Faturado"></div><div class="r" style="height:${(r/mx*100).toFixed(0)}%" title="Recebido"></div></div><b>${m}</b><small>Faturado ${brl(f)}</small><small>Recebido ${brl(r)}</small><span class="pct">${(r/f*100).toFixed(1).replace('.',',')}%</span></div>`).join('');
 $('s100').innerHTML=P.map(p=>{
  const seg=[['rec',p.rec],['desc',p.desc],['tax',p.tax],['mkt',p.mkt],['q',p.q]].filter(s=>s[1]>0);
  return `<div class="s-row"><div class="nm"><b>${p.n}</b><small>${brl(p.v)} vendidos</small></div><div class="s-bar">${seg.map(([k,x])=>{const pc=x/p.v*100;return `<div style="width:${pc.toFixed(1)}%;background:var(--${k})" title="${brl(x)}">${pc>=7?'R$ '+Math.round(pc):''}</div>`}).join('')}</div><div class="res"><b>R$ ${Math.round(p.rec/p.v*100)}</b><small>de cada R$ 100</small></div></div>`}).join('');
