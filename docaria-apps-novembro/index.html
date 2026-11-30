@@ -60,6 +60,30 @@ p{margin:0}
 .hm b{font-size:1.05rem}
 .hm small{font-size:.82rem;color:var(--sub)}
 .hm .pct{font-size:1.3rem;font-weight:700;color:var(--rec)}
+.mk{background:#fff}
+.mg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:760px){.mg2{grid-template-columns:1fr}}
+.mc{background:#F5F8FC;border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start}
+.mc small{color:var(--sub);font-size:.82rem}
+.mc p{font-size:.92rem;color:var(--sub)}
+.vb{display:flex;gap:18px;align-items:flex-end;height:190px;padding:10px 6px 0;border-bottom:2px solid var(--ln);position:relative}
+.vb .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.vb .c i{display:block;width:70%;border-radius:8px 8px 0 0}
+.vb .c b{font-size:1.05rem;white-space:nowrap}
+.vb .c span{font-size:.78rem;color:var(--sub);text-align:center}
+.hb{display:grid;gap:12px;margin-top:6px}
+.hb .r{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:.92rem}
+.hb .t{height:26px;background:#E3EAF5;border-radius:6px;overflow:hidden}
+.hb .t div{height:100%;background:var(--desc)}
+.hb b{text-align:right}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:760px){.tl{grid-template-columns:1fr 1fr}}
+.tl div{border-top:4px solid var(--md);background:#fff;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(23,50,74,.07);padding:12px 14px;display:grid;gap:4px}
+.tl small{font-weight:700;color:var(--md);font-size:.8rem}
+.tl span{font-size:.88rem;color:var(--sub)}
+.concl{margin-top:20px;background:var(--mar);color:#fff;border-radius:14px;padding:16px 20px;font-size:1rem;line-height:1.55}
+.concl b{color:#FFE55C}
+.src a{color:var(--md)}
 .stack100{display:grid;gap:18px;margin-top:26px}
 .s-row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em;gap:14px;align-items:center}
 .s-row .nm b{display:block;font-size:1.1rem}
@@ -193,6 +217,31 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   </div>
 </section>
 
+<section class="band mk">
+  <div class="wrap">
+    <p class="eyebrow">Contexto de mercado</p>
+    <h2>Os aplicativos estão cortando subsídio, e a conta foi para os restaurantes</h2>
+    <p class="intro">A queda de vendas da Doçaria não é um caso isolado. Em 2026, a disputa entre iFood, 99Food e Keeta custou caro às plataformas, e as três passaram a bancar menos desconto.</p>
+    <div class="mg2">
+      <div class="mc">
+        <h3>iFood: do lucro ao prejuízo</h3>
+        <small>Resultado operacional, abril a setembro (US$ milhões)</small>
+        <div class="vb" id="vb1"></div>
+        <p>A guerra de cupons custou US$ 278 milhões ao iFood no semestre. Em outubro e novembro, a operação de delivery voltou a dar lucro, o que indica menos dinheiro da plataforma em descontos.</p>
+      </div>
+      <div class="mc">
+        <h3>Quem paga o desconto</h3>
+        <small>Parte do desconto bancada pelo restaurante, setembro/2026, São Paulo</small>
+        <div class="hb" id="hb1"></div>
+        <p>A 99Food diz ter usado até agosto os R$ 2 bilhões previstos para promoções. Desde então, a maior parte do desconto sai do caixa da loja.</p>
+      </div>
+    </div>
+    <div class="tl" id="tl"></div>
+    <div class="concl"><b>O que isso explica na Doçaria:</b> com menos desconto pago pelos apps, o cliente encontra menos promoção e pede menos (queda de 41% na 99Food e 54% na Keeta). Quando a loja mantém a promoção por conta própria, vende, mas recebe menos: na 99Food, a parte recebida caiu de 77% em agosto para 29% em novembro.</div>
+    <p class="src">Fontes: <a href="https://spdiario.com.br/noticias/economia/ifood-prejuizo-operacional.html" target="_blank" rel="noopener">SP Diário</a> · <a href="https://bcharts.com.br/t/guerra-do-delivery-leva-ifood-a-primeiro-prejuizo-operacional-em-dois-anos/119099" target="_blank" rel="noopener">BCharts (balanço Prosus)</a> · <a href="https://www.investing.com/news/company-news/prosus-h1-fy27-slides-food-investment-weighs-on-ebitda-ai-gains-traction-93CH-5050089" target="_blank" rel="noopener">Investing.com</a> · <a href="https://brasilemfolhas.com.br/2026/11/acoes-da-prosus-caem-apos-queda-de-lucro-no-ifood/" target="_blank" rel="noopener">Brasil em Folhas</a> · <a href="https://brasilinovador.com.br/pesquisa-do-ifood-acusa-concorrentes-de-transferir-custo-de-promocoes-aos-restaurantes-no-delivery/" target="_blank" rel="noopener">Brasil Inovador (pesquisa PiniOn/Smart Research, divulgada pelo iFood)</a> · <a href="https://www.analistas.com.br/noticias/guerra-do-delivery-quem-banca-o-desconto-no-seu-pedido" target="_blank" rel="noopener">Analistas</a> · <a href="https://www.bloomberglinea.com.br/tech/justica-da-72-horas-para-99food-informar-como-deixou-de-barrar-a-keeta-em-restaurantes/" target="_blank" rel="noopener">Bloomberg Línea</a></p>
+  </div>
+</section>
+
 <section class="band alt">
   <div class="wrap">
     <p class="eyebrow">Pontos de atenção</p>
@@ -264,6 +313,10 @@ $('frt').innerHTML=FR.map(x=>rowF(...x)).join('')+rowF('TOTAL',tf,tr,'tot');
 const H=[['Junho',30762.90,18654.47],['Julho',32833.22,18277.24],['Agosto',32414.06,20517.22],['Setembro',34551.08,22169.75],['Outubro',30381.32,15187.42],['Novembro*',tf,tr]];
 const mx=Math.max(...H.map(h=>h[1]));
 $('hist').innerHTML=H.map(([m,f,r])=>`<div class="hm"><div class="bars2"><div class="f" style="height:${(f/mx*100).toFixed(0)}%" title="Faturado"></div><div class="r" style="height:${(r/mx*100).toFixed(0)}%" title="Recebido"></div></div><b>${m}</b><small>Faturado ${brl(f)}</small><small>Recebido ${brl(r)}</small><span class="pct">${(r/f*100).toFixed(1).replace('.',',')}%</span></div>`).join('');
+const VB=[['Abr–set 2025',169,'#3D739F','lucro'],['Abr–set 2026',-10,'#C8553D','prejuízo']];
+$('vb1').innerHTML=VB.map(([l,v,c,t])=>`<div class="c"><b style="color:${c}">${v<0?'−':''}US$ ${Math.abs(v)} mi</b><i style="height:${Math.max(4,Math.abs(v)/169*140)}px;background:${c}"></i><span>${l}<br>${t}</span></div>`).join('');
+$('hb1').innerHTML=[['99Food',82],['Keeta',68.7]].map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><div style="width:${v}%"></div></div><b>${String(v).replace('.',',')}%</b></div>`).join('');
+$('tl').innerHTML=[['Até ago/2026','A 99Food diz ter consumido os R$ 2 bilhões do plano de promoções.'],['Set/2026','Restaurantes pagam 82% dos descontos na 99Food e 68,7% na Keeta.'],['Out e nov/2026','Delivery do iFood volta ao lucro, com menos subsídio por pedido.'],['25/11/2026','Prosus divulga prejuízo do iFood; ações caem 4,94%.']].map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join('');
 $('s100').innerHTML=P.map(p=>{
  const seg=[['rec',p.rec],['desc',p.desc],['tax',p.tax],['mkt',p.mkt],['q',p.q]].filter(s=>s[1]>0);
  return `<div class="s-row"><div class="nm"><b>${p.n}</b><small>${brl(p.v)} vendidos</small></div><div class="s-bar">${seg.map(([k,x])=>{const pc=x/p.v*100;return `<div style="width:${pc.toFixed(1)}%;background:var(--${k})" title="${brl(x)}">${pc>=7?'R$ '+Math.round(pc):''}</div>`}).join('')}</div><div class="res"><b>R$ ${Math.round(p.rec/p.v*100)}</b><small>de cada R$ 100</small></div></div>`}).join('');
