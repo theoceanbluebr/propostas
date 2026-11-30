@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doçaria · Apps de delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: relatório de resultado para um dono que não lê texto corrido: números grandes, barras, pouca frase
+   IDEA: um extrato lado a lado das três plataformas, "de cada R$ 100 vendidos"
+   PICTURE: três barras empilhadas de R$ 100 no primeiro bloco
+   COLOUR and TYPE: azuis The Ocean, névoa no topo; cores fixas por destino do dinheiro; Bahnschrift/Barlow
+   LAYOUT: uma coluna, faixas de largura total, cartões que empilham no celular */
+:root{color-scheme:light;--az:#669DCF;--md:#3D739F;--pf:#39688C;--mar:#17324A;--nv:#E3EAF5;--sub:#4A5F73;--ln:#D5DFEB;--rec:#2E8B57;--desc:#E07A3F;--tax:#8A9BB0;--mkt:#C8553D;--q:#D9D2C3;--down:#C8553D;--up:#2E8B57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--mar);font:16px/1.55 "Bahnschrift","Barlow",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+h2{font-size:clamp(1.45rem,3.2vw,2rem);font-weight:700;color:var(--pf)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:.85rem;font-weight:600;color:var(--md);margin-bottom:8px}
+.top{background:linear-gradient(180deg,#fff 0%,var(--nv) 100%)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.bar img{height:46px;width:auto;display:block}
+.bar span{font-size:.9rem;color:var(--sub)}
+.hero{padding-block:clamp(28px,5vw,52px) clamp(30px,5vw,56px)}
+.lead{font-size:clamp(1.02rem,1.7vw,1.15rem);color:var(--sub);margin-top:14px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:.88rem;color:var(--sub)}
+.kpi.g b{color:var(--rec)}
+.band{padding-block:clamp(36px,5vw,60px)}
+.band.alt{background:#F5F8FC}
+.intro{max-width:66ch;color:var(--sub);margin-top:10px}
+.stack100{display:grid;gap:18px;margin-top:26px}
+.s-row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em;gap:14px;align-items:center}
+.s-row .nm b{display:block;font-size:1.1rem}
+.s-row .nm small{color:var(--sub);font-size:.82rem}
+.s-bar{display:flex;height:46px;border-radius:12px;overflow:hidden;background:#eee}
+.s-bar div{display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;white-space:nowrap;overflow:hidden}
+.s-row .res{text-align:right}
+.s-row .res b{display:block;font-size:1.5rem;color:var(--rec);line-height:1}
+.s-row .res small{font-size:.78rem;color:var(--sub)}
+@media(max-width:620px){.s-row{grid-template-columns:1fr auto}.s-bar{grid-column:1/-1;grid-row:2}}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:.85rem;color:var(--sub)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:820px){.plats{grid-template-columns:1fr}}
+.plat{background:#fff;border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.plat .hd{padding:16px 18px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plat .hd h3{font-size:1.3rem}
+.plat .hd span{font-size:.85rem;opacity:.9}
+.plat dl{margin:0;padding:6px 18px 14px}
+.plat dl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:.94rem}
+.plat dl div:last-child{border:0}
+.plat dt{color:var(--sub)}
+.plat dd{margin:0;font-weight:600;white-space:nowrap;text-align:right}
+.dn{color:var(--down)}.up{color:var(--up)}
+.alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:760px){.alerts{grid-template-columns:1fr}}
+.al{background:#fff;border:1px solid var(--ln);border-left:6px solid var(--mkt);border-radius:14px;padding:16px 18px;display:grid;gap:6px}
+.al.w{border-left-color:#E0A800}.al.i{border-left-color:var(--md)}
+.al .tg{font-size:.78rem;font-weight:700;color:var(--sub)}
+.al b{font-size:1.4rem;line-height:1.1}
+.al p{font-size:.92rem;color:var(--sub)}
+.pend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+@media(max-width:760px){.pend{grid-template-columns:1fr 1fr}}
+.pd{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;display:grid;gap:2px}
+.pd small{font-size:.8rem;color:var(--sub)}
+.pd b{font-size:1.25rem;white-space:nowrap}
+.pd.t{background:var(--pf);color:#fff;border-color:var(--pf)}.pd.t small{color:#DCE6F1}
+.tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:820px){.tops{grid-template-columns:1fr}}
+.top3{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.top3 h3{margin-bottom:8px}
+.top3 ol{margin:0;padding-left:20px;font-size:.94rem}
+.top3 li{padding:4px 0}
+.top3 li span{color:var(--sub);font-size:.85rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:24px}
+.step{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+.step .d{font-size:.8rem;font-weight:700;color:var(--md)}
+.step p{font-size:.92rem;color:var(--sub)}
+.note{font-size:.86rem;color:var(--sub);margin-top:14px;max-width:74ch}
+.src{font-size:.86rem;color:var(--sub);margin-top:6px}
+.waves{display:block;width:100%;height:clamp(60px,10vw,120px);object-fit:cover;object-position:left bottom}
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
+.sig .wrap{padding-block:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}}
+.sig .brand img{width:min(220px,70%);height:auto;display:block;margin-bottom:14px}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0}
+.sig .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9CC3E8}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem}
+footer.ob .wrap{padding-block:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+footer.ob span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+@media(max-width:640px){footer.ob .wrap{grid-template-columns:1fr;text-align:center}footer.ob span:last-child{text-align:center}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar"><img src="logo-cor.png" alt="The Ocean Blue"><span>Relatório · Doçaria Toque de Arte · iFood, 99Food e Keeta · 1 a 29/11/2026</span></div>
+    <div class="hero">
+      <p class="eyebrow">Resultado dos aplicativos em novembro</p>
+      <h1>De cada R$ 100 vendidos nos apps, a Doçaria recebeu R$ 48</h1>
+      <p class="lead">Somando as três plataformas, foram R$ 19.030,90 em vendas pelo preço do cardápio. O iFood e a Keeta deixam cerca de 60% com a loja; a 99Food, só 29%.</p>
+      <div class="kpis">
+        <div class="kpi"><b>R$ 19.030,90</b><span>vendido (preço cheio)</span></div>
+        <div class="kpi"><b>396</b><span>pedidos</span></div>
+        <div class="kpi"><b>R$ 3.790,04</b><span>em descontos pagos pela loja</span></div>
+        <div class="kpi g"><b>R$ 9.132,63</b><span>recebido pela loja</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Para onde vai o dinheiro</p>
+    <h2>De cada R$ 100 vendidos, quanto fica com a loja</h2>
+    <div class="stack100" id="s100"></div>
+    <div class="leg">
+      <span><i style="background:var(--rec)"></i>Recebido pela loja</span>
+      <span><i style="background:var(--desc)"></i>Descontos pagos pela loja</span>
+      <span><i style="background:var(--tax)"></i>Comissão e taxas</span>
+      <span><i style="background:var(--mkt)"></i>Entrega e marketing (só 99Food)</span>
+      <span><i style="background:var(--q)"></i>Sem explicação no painel (99Food)</span>
+    </div>
+    <p class="note">Do valor recebido ainda saem o custo do doce, a embalagem e a mão de obra.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">Plataforma por plataforma</p>
+    <h2>O iFood vende mais e paga melhor; a 99Food vende bem e paga pouco</h2>
+    <div class="plats" id="plats"></div>
+    <p class="note">Variação comparada a outubro (3 a 31/10 na 99Food e na Keeta; período anterior do próprio iFood).</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Pontos de atenção</p>
+    <h2>Cinco pontos que precisam de ação</h2>
+    <div class="alerts" id="alerts"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">Dinheiro a receber</p>
+    <h2>Quase tudo de novembro ainda vai cair na conta em dezembro</h2>
+    <div class="pend" id="pend"></div>
+    <p class="note">Valores agendados nos portais em 30/11/2026. Na 99Food, o extrato mostra quanto ainda falta repassar.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">O que mais vende</p>
+    <h2>Cada app tem um campeão diferente</h2>
+    <div class="tops" id="tops"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="eyebrow">Próximos passos</p>
+    <h2>Proteger a margem sem perder o Natal</h2>
+    <p class="intro">Sugestões sem compromisso. A decisão fica com a Doçaria.</p>
+    <div class="steps" id="steps"></div>
+    <p class="src">Fontes: Portal do Parceiro 99Food, Keeta Loja e Portal do Parceiro iFood (relatórios e telas consultados em 30/11/2026, período 1 a 29/11/2026).</p>
+  </div>
+</section>
+
+<img class="waves" src="ondas-rodape.jpg" alt="">
+
+<aside class="sig"><div class="wrap">
+  <div class="brand">
+    <img src="logo-branco.png" alt="The Ocean Blue">
+    <p class="eyebrow">Estratégia e criação</p>
+    <h2>DNA The Ocean Blue</h2>
+  </div>
+  <div>
+    <p class="tx">Este relatório reúne os números da Doçaria nos três aplicativos de delivery, lidos lado a lado para mostrar quanto de cada venda realmente fica com a loja. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do comportamento do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <div class="pil">
+      <div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+      <div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam o estudo em campanhas, experiência e divulgação.</span></div>
+    </div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado  |  <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap"><span>Doçaria Toque de Arte · São Bernardo do Campo</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const P=[
+ {n:'iFood',c:'#C8102E',v:7525.60,ped:174,rec:4472.61,desc:1385.95,tax:1667.04,mkt:0,q:0,var:'+6% pedidos',up:1,plat:1288.74,extra:[['Loja Super · nota','4,9'],['Conversão da loja','9,8% (antes 8,2%)']]},
+ {n:'Keeta',c:'#E0A800',v:4306.20,ped:68,rec:2575.34,desc:839.82,tax:891.04,mkt:0,q:0,var:'−57% pedidos',up:0,plat:1191.73,extra:[['Dias sem vender','9 dias'],['Clientes','70 (antes 139)']]},
+ {n:'99Food',c:'#E86B1C',v:7199.10,ped:154,rec:2084.68,desc:1564.27,tax:737.44,mkt:1679.37,q:1133.34,var:'−44% pedidos',up:0,plat:917.46,extra:[['Entrega cobrada da loja','R$ 901,50'],['Despesas de marketing','R$ 777,87']]}
+];
+$('s100').innerHTML=P.map(p=>{
+ const seg=[['rec',p.rec],['desc',p.desc],['tax',p.tax],['mkt',p.mkt],['q',p.q]].filter(s=>s[1]>0);
+ return `<div class="s-row"><div class="nm"><b>${p.n}</b><small>${brl(p.v)} vendidos</small></div><div class="s-bar">${seg.map(([k,x])=>{const pc=x/p.v*100;return `<div style="width:${pc.toFixed(1)}%;background:var(--${k})" title="${brl(x)}">${pc>=7?'R$ '+Math.round(pc):''}</div>`}).join('')}</div><div class="res"><b>R$ ${Math.round(p.rec/p.v*100)}</b><small>de cada R$ 100</small></div></div>`}).join('');
+
+$('plats').innerHTML=P.map(p=>`<div class="plat"><div class="hd" style="background:${p.c}"><h3>${p.n}</h3><span class="${p.up?'':''}">${p.var}</span></div><dl>
+ <div><dt>Vendas (preço cheio)</dt><dd>${brl(p.v)}</dd></div>
+ <div><dt>Pedidos</dt><dd>${p.ped}</dd></div>
+ <div><dt>Ticket médio</dt><dd>${brl(p.v/p.ped)}</dd></div>
+ <div><dt>Descontos pagos pela loja</dt><dd class="dn">${brl(p.desc)}</dd></div>
+ <div><dt>Descontos pagos pelo app</dt><dd>${brl(p.plat)}</dd></div>
+ <div><dt>Recebido</dt><dd class="up">${brl(p.rec)}</dd></div>
+ <div><dt>Recebido por pedido</dt><dd class="up">${brl(p.rec/p.ped)}</dd></div>
+ ${p.extra.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+</dl></div>`).join('');
+
+const A=[
+ ['','99Food','R$ 777,87','Despesas de marketing da 99Food no mês, cerca de 6 vezes a referência do próprio painel (R$ 125,70). Já pedimos explicação ao gestor da conta.'],
+ ['','99Food','R$ 1.133,34','Valor que não aparece em nenhuma linha do painel. Pode ser repasse ainda não liquidado. Precisa do extrato da 99Food.'],
+ ['w','99Food','Mínimo de R$ 20','A entrega grátis para cliente novo continua aceitando pedidos de R$ 20. O pedido para subir a R$ 40 ainda não foi atendido.'],
+ ['w','Keeta','9 dias parados','Sem vendas em 4, 5, 12 a 18 e 20/11. É a principal causa da queda de 57% nos pedidos.'],
+ ['i','iFood','Cadastro pendente','O iFood Pago pede para concluir o cadastro para receber os repasses. Vale resolver antes de 02/12, quando cai o primeiro valor.']
+];
+$('alerts').innerHTML=A.map(([k,t,b,p])=>`<div class="al ${k}"><span class="tg">${t}</span><b>${b}</b><p>${p}</p></div>`).join('');
+
+const D=[['iFood · 02/12',1482.73],['Keeta · 02/12',795.11],['iFood · 09/12',1621.54],['iFood · 16 e 23/12',1302.33]];
+$('pend').innerHTML=D.map(([a,b])=>`<div class="pd"><small>${a}</small><b>${brl(b)}</b></div>`).join('')+`<div class="pd t"><small>Total agendado</small><b>${brl(D.reduce((s,d)=>s+d[1],0))}</b></div>`;
+
+const T=[['iFood',[['Morango Cravejado','21 pedidos'],['Copo da Felicidade Morango e Uva','18'],['Leite Ninho','11']]],['99Food',[['Copo da Felicidade Morango','31 vendas'],['Copo Brigadeiro com Ninho','21'],['Mini coxinha (10 un.)','21']]],['Keeta',[['Bolo Matilda (fatia)','22 vendas'],['Morango Cravejado','16'],['Copo Brigadeiro com Ninho','14']]]];
+$('tops').innerHTML=T.map(([n,l])=>`<div class="top3"><h3>${n}</h3><ol>${l.map(([a,b])=>`<li>${a} <span>· ${b}</span></li>`).join('')}</ol></div>`).join('');
+
+const S=[
+ ['Esta semana','Concluir o cadastro do iFood Pago','Garante que os R$ 4.406,60 agendados no iFood caiam na conta.'],
+ ['Esta semana','Cobrar a 99Food','Explicação do marketing de R$ 777,87, do valor sem explicação e o mínimo de R$ 40 na oferta para cliente novo.'],
+ ['Esta semana','Manter a Keeta aberta todos os dias','Os dias parados derrubaram as vendas. A Keeta é a que mais paga por pedido.'],
+ ['Dezembro','Concentrar o Natal no iFood e na Keeta','Destaque para os produtos de Natal onde a loja fica com cerca de 60% da venda.'],
+ ['Dezembro','Rever preços na 99Food','Avaliar preço um pouco maior no app para cobrir as taxas, se o contrato permitir.'],
+ ['Janeiro','Calcular o custo dos campeões','Com o custo do Copo da Felicidade e do Morango Cravejado, saber o lucro real de cada app.']
+];
+$('steps').innerHTML=S.map(([d,t,p])=>`<div class="step"><span class="d">${d}</span><h3>${t}</h3><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
