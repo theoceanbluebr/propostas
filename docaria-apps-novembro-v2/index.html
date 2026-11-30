@@ -90,6 +90,8 @@ h2 em{font-style:normal;color:var(--md)}
 .ivb div{flex:1;background:var(--az);border-radius:3px 3px 0 0;position:relative}
 .ivb div.now{background:var(--red)}
 .ivb .ct{position:absolute;left:0;right:0;border-top:2px dashed var(--mar);background:none}
+.ivb .ct.av{border-top:3px solid #E2A400;z-index:3}
+.ivb .ct.av span{right:auto;left:0;color:#9A6F00;top:-22px;border-radius:4px}
 .ivb .ct span{position:absolute;right:0;top:-20px;font-size:.72rem;font-weight:700;color:var(--mar);background:#fff;padding:0 4px}
 .ivl{display:flex;gap:3px;font-size:.62rem;color:var(--sub);margin-top:4px}
 .ivl span{flex:1;text-align:center}
@@ -149,7 +151,7 @@ h2 em{font-style:normal;color:var(--md)}
 .ivwrap h3,.cps h3{font-size:1.1rem;font-weight:800;margin-bottom:34px}
 .cps h3{margin-bottom:14px}
 .ivwrap .ivb{height:200px}
-.ivb div b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sub);white-space:nowrap}
+.ivb div b{z-index:4;background:#fff;padding:0 3px;border-radius:4px;line-height:1.3;position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sub);white-space:nowrap}
 .ivb div.now b{color:var(--red);font-size:.75rem;background:#fff;padding:0 3px;border-radius:4px;z-index:2}
 .ivwrap .ivl{font-size:.75rem}
 .cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--ln)}
@@ -242,7 +244,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     </div>
     <div class="card">
       <span class="n">3</span>
-      <h3>Menor investimento em anúncios do ano</h3>
+      <h3>Menos investimento em anúncios</h3>
       <div class="drop"><span class="num">R$ 702</span><i>→</i><span class="num now">R$ 320</span></div>
       <div class="dropl"><span>setembro</span><span>novembro</span></div>
       <p>Verba no Meta caiu <b>54%</b> em dois meses. Detalhes no bloco de campanhas abaixo.</p>
@@ -253,7 +255,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 
 <section class="band alt"><div class="wrap">
   <p class="eyebrow">Campanhas no Meta · novembro</p>
-  <h2>Investimento de <em>R$ 319,62</em>, o menor do ano</h2>
+  <h2>Investimento de <em>R$ 319,62</em> em novembro</h2>
   <div class="kpis">
     <div class="k"><small>Investido</small><b class="num">R$ 319,62</b><span class="dn">▼ 19,9% vs. out</span></div>
     <div class="k"><small>Pessoas alcançadas</small><b class="num">29.555</b><span class="dn">▼ 23,7%</span></div>
@@ -261,16 +263,16 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     <div class="k"><small>Custo por clique</small><b class="num">R$ 0,17</b><span class="ok">barato</span></div>
   </div>
   <div class="ivwrap">
-    <h3>Investimento mês a mês x contrato</h3>
+    <h3>Investimento mês a mês x média e contrato</h3>
     <div class="ivb" id="ivb"></div>
     <div class="ivl" id="ivl"></div>
-    <div class="leg"><span><i style="background:var(--az)"></i>Investido (Meta + Google)</span><span><i style="background:var(--red)"></i>Novembro</span><span><i style="border-top:2px dashed var(--mar);height:0;border-radius:0"></i>Contrato R$ 420</span></div>
+    <div class="leg"><span><i style="background:var(--az)"></i>Investido (Meta + Google)</span><span><i style="background:var(--red)"></i>Novembro</span><span><i style="border-top:2px dashed var(--mar);height:0;border-radius:0"></i>Contrato R$ 420</span><span><i style="border-top:3px solid #E2A400;height:0;border-radius:0"></i>Média jan–nov R$ 764,01</span></div>
   </div>
   <div class="cps">
     <h3>Onde a verba de novembro foi usada</h3>
     <div id="cps"></div>
   </div>
-  <p class="src">Fonte: relatórios de desempenho do Meta Ads da Doçaria, 01 a 30/11/2026 comparado a 01 a 31/10/2026; histórico dos relatórios mensais da The Ocean Blue.</p>
+  <p class="src"><b>Valor mensal contratado para anúncios: R$ 420,00.</b> Média investida de janeiro a novembro: R$ 764,01 por mês.<br>Fonte: relatórios de desempenho do Meta Ads da Doçaria, 01 a 30/11/2026 comparado a 01 a 31/10/2026; histórico dos relatórios mensais da The Ocean Blue.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -354,8 +356,8 @@ $('hist').innerHTML=H.map(([m,f,r],i)=>{const pc=r/f*100;return `<div class="m${
 $('hlab').innerHTML=H.map(h=>`<span>${h[0]}</span>`).join('');
 
 const IV=[['J',465],['F',691],['M',1700],['A',1030.51],['M',945.13],['J',723.28],['J',846.80],['A',581.72],['S',702.14],['O',398.94],['N',319.62]];
-const im=1700;
-$('ivb').innerHTML=IV.map((x,i)=>`<div class="${i==10?'now':''}${i==2?' mx':''}" style="height:${x[1]/im*100}%"><b>${Math.round(x[1])}</b></div>`).join('')+`<div class="ct" style="bottom:${420/im*100}%"></div>`;
+const im=1700;const avg=IV.reduce((s,x)=>s+x[1],0)/IV.length;
+$('ivb').innerHTML=IV.map((x,i)=>`<div class="${i==10?'now':''}${i==2?' mx':''}" style="height:${x[1]/im*100}%"><b>${Math.round(x[1])}</b></div>`).join('')+`<div class="ct" style="bottom:${420/im*100}%"></div><div class="ct av" style="bottom:${avg/im*100}%"><span>média R$ ${avg.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></div>`;
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'];
 $('ivl').innerHTML=MESES.map(x=>`<span>${x}</span>`).join('');
 const CP=[['Remarketing · vitrine e pastel de nata',136.87,'831 visitas'],['Bolo Matilda (anúncio 1)',120.54,'627 cliques'],['Bolo Matilda (anúncio 2)',62.21,'441 cliques']];
