@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>Orçamento e-commerce Tray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--az1:#669DCF;--az2:#3D739F;--az3:#39688C;--mar:#17324A;--nev:#E3EAF5;--ink:#17324A;--mut:#5B6F82;--line:#D5E0EC;--gold:#B9852F;--goldbg:#FBF3E2;--ok:#2E8B6F;--okbg:#E8F5F0;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Bahnschrift","Barlow",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--az2)}
+/* topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.top img{width:132px;height:auto}
+.draft{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--goldbg);color:var(--gold);border:1px solid #EBD6A8;padding:6px 12px;border-radius:999px;text-align:center}
+/* hero */
+.hero{padding:clamp(32px,6vw,64px) 0 clamp(24px,4vw,40px);background:linear-gradient(180deg,#fff,var(--nev));margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.08;font-weight:800;color:var(--mar);max-width:20ch;text-wrap:balance;margin:10px 0 16px}
+.hero p{max-width:58ch;color:var(--mut);font-size:clamp(1rem,1.8vw,1.15rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--az3);font-weight:600;font-size:.86rem;padding:7px 14px;border-radius:999px}
+/* seções */
+section{padding:clamp(28px,5vw,52px) 0}
+.sec-h{margin-bottom:22px}
+.sec-h .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--az3);color:#fff;font-weight:800;margin-bottom:10px}
+.sec-h h2{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;font-weight:800;text-wrap:balance}
+.sec-h p{color:var(--mut);margin-top:6px;max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.step b{display:block;font-size:1.05rem;margin-bottom:4px;color:var(--az3)}
+.step span{color:var(--mut);font-size:.95rem}
+/* blocos de orçamento */
+.blk{border:1px solid var(--line);border-radius:20px;margin-bottom:20px;overflow:hidden;background:#fff}
+.blk-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px 22px;background:var(--nev);border-bottom:1px solid var(--line)}
+.blk-h h3{font-size:1.25rem;font-weight:800;min-width:0}
+.blk-h .sub{font-size:.9rem;color:var(--mut);margin-top:2px}
+.blk-tot{text-align:right}
+.blk-tot b{display:block;font-size:1.5rem;font-weight:800;color:var(--az3);line-height:1.1}
+.blk-tot small{font-size:.78rem;color:var(--mut)}
+.blk-body{padding:20px 22px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--az3)}
+.tag.gold{background:var(--goldbg);color:var(--gold);border-color:#EBD6A8}
+.tag.ok{background:var(--okbg);color:var(--ok);border-color:#BFE3D6}
+/* níveis */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lv{position:relative;text-align:left;border:2px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+.lv:hover{border-color:var(--az1)}
+.lv[aria-checked=true]{border-color:var(--az3);box-shadow:0 0 0 3px rgba(102,157,207,.28)}
+.lv .nm{font-size:1.1rem;font-weight:800}
+.lv .pr{font-size:1.7rem;font-weight:800;color:var(--az3);line-height:1}
+.lv .pr small{font-size:.85rem;font-weight:600;color:var(--mut)}
+.lv .ds{font-size:.9rem;color:var(--mut)}
+.lv ul{margin:4px 0 0;padding-left:18px;font-size:.88rem;color:var(--ink)}
+.lv li{margin:2px 0}
+.lv .pick{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--az2)}
+.lv[aria-checked=true] .pick{color:var(--ok)}
+.rec{position:absolute;top:-11px;right:14px}
+.qty{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;padding:16px 18px;border-radius:14px;background:#F6F9FC;border:1px dashed var(--az1)}
+.qty label{font-weight:700}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stp button{border:0;background:#fff;width:42px;height:42px;font-size:1.3rem;font-weight:700;color:var(--az3)}
+.stp button:hover{background:var(--nev)}
+.stp input{width:84px;height:42px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:inherit;font-weight:700;font-size:1.05rem;color:var(--ink);-moz-appearance:textfield}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qty .hint{font-size:.88rem;color:var(--mut);flex:1 1 220px;min-width:0}
+.calc-lines{margin-top:14px;font-size:.92rem;color:var(--mut);display:grid;gap:3px}
+.calc-lines div{display:flex;justify-content:space-between;gap:12px}
+.calc-lines b{color:var(--ink)}
+.note{font-size:.84rem;color:var(--mut);margin-top:12px}
+/* cartões com interruptor */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mod{position:relative;text-align:left;border:2px solid var(--line);border-radius:16px;padding:18px 18px 18px 18px;background:#fff;display:flex;flex-direction:column;gap:8px;width:100%}
+.mod:hover{border-color:var(--az1)}
+.mod[aria-checked=true]{border-color:var(--az3);box-shadow:0 0 0 3px rgba(102,157,207,.28)}
+.mod.wide{grid-column:1/-1}
+.mod .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mod .nm{font-size:1.08rem;font-weight:800;min-width:0}
+.mod .ds{font-size:.92rem;color:var(--mut)}
+.mod .pr{font-size:1.5rem;font-weight:800;color:var(--az3);line-height:1.1}
+.mod .pr small{font-size:.82rem;font-weight:600;color:var(--mut)}
+.mod .tags{display:flex;flex-wrap:wrap;gap:6px}
+.sw{flex:none;width:46px;height:26px;border-radius:999px;background:#C5D2E0;position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+[aria-checked=true] .sw{background:var(--ok)}
+[aria-checked=true] .sw::after{transform:translateX(20px)}
+.vnote{font-size:.8rem;color:var(--mut);padding-top:8px;border-top:1px dashed var(--line)}
+.blk.gold .blk-h{background:var(--goldbg);border-bottom-color:#EBD6A8}
+/* bloco 4 */
+.blk.cons .blk-h{background:#F1F5F9}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{position:relative;text-align:left;border:2px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;background:#fff;display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
+.opt:hover{border-color:var(--az1)}
+.opt[aria-checked=true]{border-color:var(--az3);box-shadow:0 0 0 3px rgba(102,157,207,.28)}
+.opt .nm{font-weight:800;font-size:1rem}
+.opt .ds{font-size:.86rem;color:var(--mut)}
+.ck{position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:7px;border:2px solid #B7C6D6;background:#fff;display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;line-height:1}
+[aria-checked=true] .ck{background:var(--az3);border-color:var(--az3)}
+[aria-checked=true] .ck::after{content:"✓"}
+.outro{margin-top:14px}
+.outro label{display:block;font-weight:700;margin-bottom:6px}
+.outro textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);resize:vertical}
+.outro textarea:focus{outline:2px solid var(--az1);border-color:var(--az1)}
+.cpbtn{margin-top:18px;background:#669DCF;color:#0E2438;border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:1rem}
+.cpbtn:hover{background:#7FB0DD}
+.cpmsg{display:inline-block;margin-left:12px;color:#BFE9DB;font-size:.9rem}
+.cparea{width:100%;margin-top:12px;min-height:150px;border-radius:12px;border:1px solid #2E4C68;background:#0F2538;color:#DCE6F1;padding:12px;font:inherit;font-size:.9rem}
+/* resumo */
+.sum{border-radius:22px;background:var(--mar);color:#fff;padding:clamp(20px,4vw,34px);margin-top:8px}
+.sum h3{font-size:1.2rem;font-weight:800;color:#9CC3E8;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem;letter-spacing:.14em}
+.sum-rows{margin:14px 0 6px;display:grid;gap:0}
+.sum-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid #2E4C68;align-items:baseline}
+.sum-row span{color:#DCE6F1}
+.sum-row b{font-size:1.08rem;text-align:right}
+.sum-row b small{font-weight:500;color:#9CC3E8;font-size:.8rem}
+.sum-row.off b{color:#6F89A3;font-weight:500}
+.sum-big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.big{border:1px solid #2E4C68;border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.big small{display:block;color:#9CC3E8;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.big b{display:block;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;line-height:1.15;margin-top:4px}
+.big em{font-style:normal;color:#9CC3E8;font-size:.85rem}
+.empty{color:#9CC3E8;font-size:1rem;font-weight:600}
+.verba{margin-top:16px;padding:12px 16px;border:1px dashed #4C9C84;border-radius:12px;color:#BFE9DB;font-size:.9rem}
+/* inclui / não inclui */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.box h3{font-size:1.05rem;font-weight:800;margin-bottom:8px;color:var(--az3)}
+.box ul{margin:0;padding-left:20px;color:var(--ink);font-size:.95rem}
+.box li{margin:4px 0}
+.box.no h3{color:var(--gold)}
+.cond{margin-top:16px;padding:16px 20px;border-radius:14px;background:var(--nev);color:var(--ink);font-size:.92rem}
+.cond b{color:var(--az3)}
+/* DNA */
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF;margin:40px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sig .wrap{padding-block:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}}
+.sig .brand img{width:min(220px,70%);height:auto;display:block;margin-bottom:14px}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0}
+.sig .eyebrow{color:#9CC3E8}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+footer.ob .wrap{padding-block:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+footer.ob span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+@media(max-width:640px){footer.ob .wrap{grid-template-columns:1fr;text-align:center}footer.ob span:last-child{text-align:center}}
+[hidden]{display:none!important}
+@media(max-width:820px){.opts{grid-template-columns:1fr}.levels{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.mods,.cols,.sum-big{grid-template-columns:1fr}.blk-tot{text-align:left}}
+@media(max-width:480px){.blk-h,.blk-body{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="logo-cor.png" alt="The Ocean Blue">
+    <span class="draft">Rascunho · não enviado</span>
+  </header>
+</div>
+
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">Proposta · Loja virtual na Tray</p>
+  <h1>Seu catálogo cadastrado, organizado e pronto para vender.</h1>
+  <p>Você não precisa parar para cadastrar produto por produto. A The Ocean Blue cuida do catálogo na sua loja Tray e você escolhe, abaixo, o que quer contratar. O valor soma sozinho no final.</p>
+  <div class="chips"><span class="chip">Escolha só o que precisa</span><span class="chip">Valor somado por bloco</span><span class="chip">Sem compromisso</span></div>
+</div></div>
+
+<main class="wrap">
+  <section id="como">
+    <div class="sec-h"><p class="eyebrow">Como funciona</p><h2>Três passos, sem você cadastrar nada</h2></div>
+    <div class="steps">
+      <div class="step"><b>1. Você envia o material</b><span>Planilha com os produtos, fotos e, quando houver, o código de barras (EAN). Se algo faltar, avisamos antes de começar.</span></div>
+      <div class="step"><b>2. Nós cadastramos na Tray</b><span>Título, descrição, categoria, variações, imagens e dados de cada produto, seguindo o nível que você escolher.</span></div>
+      <div class="step"><b>3. Conferimos e entregamos</b><span>Revisamos preço, foto e link de cada produto. Você confere e pede os ajustes da rodada de revisão.</span></div>
+    </div>
+  </section>
+
+  <section id="orcamento">
+    <div class="sec-h">
+      <p class="eyebrow">Orçamento</p>
+      <h2>Quanto investir para ter a loja completa?</h2>
+      <p>Monte do seu jeito. Cada bloco mostra o próprio total e, no fim, você vê tudo somado.</p>
+    </div>
+
+    <!-- BLOCO 1 -->
+    <div class="blk" id="b1">
+      <div class="blk-h">
+        <div><span class="tag">Bloco 1 · Pagamento único</span><h3>Cadastro de produtos</h3><p class="sub">Escolha o nível e informe quantos produtos.</p></div>
+        <div class="blk-tot"><b id="t1">R$ 0</b><small id="t1s">nada selecionado</small></div>
+      </div>
+      <div class="blk-body">
+        <div class="levels" role="radiogroup" aria-label="Nível de cadastro">
+          <button class="lv" type="button" role="radio" aria-checked="false" data-lv="ess" data-p="12">
+            <span class="nm">Essencial</span>
+            <span class="pr">R$ 12 <small>/ produto</small></span>
+            <span class="ds">Você já tem texto e foto prontos; nós colocamos tudo na loja.</span>
+            <ul><li>Nome, preço e categoria</li><li>Código / EAN</li><li>1 foto e descrição enviadas por você</li></ul>
+            <span class="pick">Toque para escolher</span>
+          </button>
+          <button class="lv" type="button" role="radio" aria-checked="false" data-lv="pad" data-p="18">
+            <span class="tag gold rec">Mais escolhido</span>
+            <span class="nm">Padrão</span>
+            <span class="pr">R$ 18 <small>/ produto</small></span>
+            <span class="ds">Cadastro completo, pensado para ser encontrado na busca.</span>
+            <ul><li>Tudo do Essencial</li><li>Título otimizado e descrição revisada</li><li>Atributos e variações</li><li>3 a 5 imagens enviadas</li><li>SEO básico, peso e dimensões</li></ul>
+            <span class="pick">Toque para escolher</span>
+          </button>
+          <button class="lv" type="button" role="radio" aria-checked="false" data-lv="comp" data-p="25">
+            <span class="nm">Completo</span>
+            <span class="pr">R$ 25 <small>/ produto</small></span>
+            <span class="ds">Para quem tem pouco material: nós pesquisamos e montamos.</span>
+            <ul><li>Tudo do Padrão</li><li>Pesquisa de ficha técnica</li><li>Tratamento de imagem</li><li>Kits e combos</li><li>SEO por produto</li></ul>
+            <span class="pick">Toque para escolher</span>
+          </button>
+        </div>
+        <div class="qty">
+          <label for="qty">Quantos produtos?</label>
+          <div class="stp"><button type="button" id="qm" aria-label="Diminuir 10">−</button><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="100"><button type="button" id="qp" aria-label="Aumentar 10">+</button></div>
+          <p class="hint">Conte cada variação (tamanho, cor, sabor) dentro do mesmo produto. Acima de 200 produtos há desconto de 10%.</p>
+        </div>
+        <div class="calc-lines" id="cl1" hidden></div>
+        <p class="note">Valor mínimo do projeto: R$ 697. Dados fiscais (como NCM) são informados por você ou por seu contador.</p>
+      </div>
+    </div>
+
+    <!-- BLOCO 2 -->
+    <div class="blk" id="b2">
+      <div class="blk-h">
+        <div><span class="tag">Bloco 2 · Todo mês</span><h3>Manutenção do catálogo</h3><p class="sub">Para a loja não ficar desatualizada depois do cadastro.</p></div>
+        <div class="blk-tot"><b id="t2">R$ 0</b><small id="t2s">nada selecionado</small></div>
+      </div>
+      <div class="blk-body">
+        <div class="mods">
+          <button class="mod wide" type="button" role="switch" aria-checked="false" id="man" data-price="397" data-kind="m">
+            <span class="row"><span class="nm">Manutenção mensal do catálogo</span><span class="sw"></span></span>
+            <span class="pr">R$ 397 <small>/ mês</small></span>
+            <span class="ds">Produtos novos ou editados, atualização de preços em lote, promoções e cupons, e um resumo mensal do que foi feito.</span>
+            <span class="tags"><span class="tag">Até 25 produtos novos ou editados</span><span class="tag">Preços em lote</span><span class="tag">Promoções e cupons</span><span class="tag">Resumo mensal</span><span class="tag ok">Pago todo mês</span></span>
+            <span class="vnote">Passou de 25 produtos no mês? Cada produto extra é cobrado pelo valor do nível do Bloco 1.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 3 -->
+    <div class="blk gold" id="b3">
+      <div class="blk-h">
+        <div><span class="tag gold">Bloco 3 · Extra opcional</span><h3>Vender mais: fotos e anúncios</h3><p class="sub">Para quem quer ir além do cadastro.</p></div>
+        <div class="blk-tot"><b id="t3">R$ 0</b><small id="t3s">nada selecionado</small></div>
+      </div>
+      <div class="blk-body">
+        <div class="mods">
+          <button class="mod" type="button" role="switch" aria-checked="false" id="gest" data-price="1647" data-kind="m" data-excl="pack">
+            <span class="row"><span class="nm">Gestão de campanhas</span><span class="sw"></span></span>
+            <span class="pr">R$ 1.647 <small>/ mês</small></span>
+            <span class="ds">Anúncios para levar visitantes à sua loja.</span>
+            <span class="tags"><span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">Criativos</span><span class="tag">Relatórios mensais</span><span class="tag ok">Pago todo mês</span></span>
+            <span class="vnote">Não inclui a verba de anúncios sugerida: de R$ 600 a R$ 1.800 por mês, paga direto ao Google e à Meta.</span>
+          </button>
+          <button class="mod" type="button" role="switch" aria-checked="false" id="pack" data-price="2357" data-kind="m" data-excl="gest">
+            <span class="tag gold rec">Pacote completo</span>
+            <span class="row"><span class="nm">Campanhas + redes sociais</span><span class="sw"></span></span>
+            <span class="pr">R$ 2.357 <small>/ mês</small></span>
+            <span class="ds">Tudo da gestão de campanhas, com conteúdo para as redes da loja.</span>
+            <span class="tags"><span class="tag">Facebook + Instagram</span><span class="tag">12 criativos por mês</span><span class="tag">Campanhas Meta e Google</span><span class="tag ok">Pago todo mês</span></span>
+            <span class="vnote">Escolher este pacote desliga a gestão de campanhas avulsa. Verba de anúncios à parte.</span>
+          </button>
+          <button class="mod wide" type="button" role="switch" aria-checked="false" id="foto" data-price="1925" data-kind="u">
+            <span class="row"><span class="nm">Diária de fotos dos produtos</span><span class="sw"></span></span>
+            <span class="pr">R$ 1.925 <small>/ diária, uma vez</small></span>
+            <span class="ds">Fotografia profissional dos seus produtos: 1 diária de 4h a 6h, até 15 produtos, com fotógrafo e direção de arte.</span>
+            <span class="tags"><span class="tag">Fotógrafo + direção de arte</span><span class="tag">Até 15 produtos</span><span class="tag">Uma vez</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 4 -->
+    <div class="blk cons" id="b4">
+      <div class="blk-h">
+        <div><span class="tag">Bloco 4 · Sob consulta</span><h3>Outros serviços</h3><p class="sub">Marque o que te interessa. Analisamos e enviamos um orçamento à parte, sem compromisso.</p></div>
+        <div class="blk-tot"><b id="t4">0</b><small id="t4s">nenhum selecionado</small></div>
+      </div>
+      <div class="blk-body">
+        <div class="opts">
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Organização de categorias e coleções"><span class="ck"></span><span class="nm">Organização de categorias e coleções</span><span class="ds">Estrutura de menu e agrupamento dos produtos.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Limpeza do catálogo"><span class="ck"></span><span class="nm">Limpeza do catálogo</span><span class="ds">Duplicados, produtos sem foto e descrições vazias.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Revisão de produtos já cadastrados"><span class="ck"></span><span class="nm">Revisão de produtos já cadastrados</span><span class="ds">Títulos, descrições e SEO do que já está na loja.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Tratamento de imagens em lote"><span class="ck"></span><span class="nm">Tratamento de imagens em lote</span><span class="ds">Fundo, corte e padronização das fotos.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Redação de descrições do zero"><span class="ck"></span><span class="nm">Redação de descrições do zero</span><span class="ds">Para produtos sem texto pronto.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Banners e criativos para a loja"><span class="ck"></span><span class="nm">Banners e criativos para a loja</span><span class="ds">Vitrine, promoções e datas especiais.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Recuperação de carrinho e remarketing"><span class="ck"></span><span class="nm">Recuperação de carrinho e remarketing</span><span class="ds">Trazer de volta quem quase comprou.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="E-mail marketing e fidelização"><span class="ck"></span><span class="nm">E-mail marketing e fidelização</span><span class="ds">Relacionamento com quem já comprou.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Integração com ERP ou marketplaces"><span class="ck"></span><span class="nm">Integração com ERP ou marketplaces</span><span class="ds">Feita com parceiro técnico.</span></button>
+          <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Tema e layout da loja"><span class="ck"></span><span class="nm">Tema e layout da loja</span><span class="ds">Visual da loja, feito com parceiro técnico.</span></button>
+        </div>
+        <div class="outro"><label for="outro">Precisa de algo que não está na lista?</label><textarea id="outro" placeholder="Conte em poucas palavras o que você precisa"></textarea></div>
+        <p class="note">Estes itens não entram no total: depois que você escolher, analisamos e enviamos o valor de cada um.</p>
+      </div>
+    </div>
+
+    <!-- RESUMO -->
+    <div class="sum" id="sum" aria-live="polite">
+      <h3>Seu resumo</h3>
+      <div class="sum-rows">
+        <div class="sum-row off" id="r1"><span>Bloco 1 · Cadastro de produtos</span><b id="s1">—</b></div>
+        <div class="sum-row off" id="r2"><span>Bloco 2 · Manutenção do catálogo</span><b id="s2">—</b></div>
+        <div class="sum-row off" id="r3"><span>Bloco 3 · Extras opcionais</span><b id="s3">—</b></div>
+        <div class="sum-row off" id="r4"><span>Bloco 4 · Outros serviços</span><b id="s4">—</b></div>
+      </div>
+      <div class="sum-big">
+        <div class="big"><small>Você paga uma vez</small><b id="tu">R$ 0</b><em id="tus">Nada selecionado</em></div>
+        <div class="big"><small>Você paga todo mês</small><b id="tm">R$ 0</b><em id="tms">Nada selecionado</em></div>
+      </div>
+      <button type="button" class="cpbtn" id="cp">Copiar minha seleção</button><span class="cpmsg" id="cpm" hidden></span>
+      <textarea class="cparea" id="cpa" readonly hidden></textarea>
+      <p class="verba" id="verba" hidden>Anúncios: a verba (sugerida de R$ 600 a R$ 1.800 por mês) é paga direto ao Google e à Meta e não entra nos valores acima.</p>
+    </div>
+    <p class="note">Valores em reais. Proposta válida por 10 dias a partir do envio. Os valores do Bloco 1 e do Bloco 3 (diária) são pagos uma vez; os demais, todo mês. Os serviços do Bloco 4 são orçados à parte.</p>
+  </section>
+
+  <section id="escopo">
+    <div class="sec-h"><p class="eyebrow">Combinado</p><h2>O que está incluído e o que fica de fora</h2></div>
+    <div class="cols">
+      <div class="box"><h3>Está incluído</h3><ul>
+        <li>Cadastro direto na sua loja Tray, no nível escolhido</li>
+        <li>Conferência de preço, foto e link de cada produto</li>
+        <li>1 rodada de revisão após a entrega</li>
+        <li>Planilha-modelo para você nos enviar o material</li>
+      </ul></div>
+      <div class="box no"><h3>Fica de fora (orçamento à parte)</h3><ul>
+        <li>Fotografia dos produtos (veja o Bloco 3)</li>
+        <li>Serviços do Bloco 4, orçados depois da nossa análise</li>
+        <li>Qualquer serviço que não esteja nesta página</li>
+      </ul></div>
+    </div>
+    <div class="cond"><b>Para começar, precisamos de:</b> a lista dos produtos (planilha), as fotos, os códigos de barras quando existirem, e um acesso de colaborador à sua loja Tray. Preço, estoque e dados fiscais são de responsabilidade da loja; conferimos o que for enviado. O prazo é combinado depois que recebermos o material.</div>
+  </section>
+</main>
+
+<aside class="sig"><div class="wrap">
+  <div class="brand">
+    <img src="logo-branco.png" alt="The Ocean Blue">
+    <p class="eyebrow">Estratégia e criação</p>
+    <h2>DNA The Ocean Blue</h2>
+  </div>
+  <div>
+    <p class="tx">Esta proposta nasceu da leitura de como um catálogo bem organizado ajuda quem compra online a encontrar e escolher os produtos da loja. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do comportamento do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <div class="pil">
+      <div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+      <div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.</span></div>
+    </div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado  |  <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap"><span>Loja virtual · Tray</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+
+<script>
+(function(){
+  var MIN=697, DESC_QTY=200, DESC=0.10;
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")};
+  var level=null, price=0;
+  var lvs=[].slice.call(document.querySelectorAll(".lv"));
+  var qty=$("qty");
+
+  function getQty(){var n=parseInt(qty.value,10);return (isNaN(n)||n<1)?0:n}
+  function on(el){return el.getAttribute("aria-checked")==="true"}
+
+  function calc(){
+    // Bloco 1
+    var q=getQty(), b1=0, cl=$("cl1"), lines="";
+    if(level&&q>0){
+      var base=q*price, disc=q>DESC_QTY?base*DESC:0, sub=base-disc, minApplied=false;
+      if(sub<MIN){sub=MIN;minApplied=true}
+      b1=sub;
+      lines+="<div><span>"+q.toLocaleString("pt-BR")+" produtos × "+fmt(price)+"</span><b>"+fmt(base)+"</b></div>";
+      if(disc>0) lines+="<div><span>Desconto de volume (10%)</span><b>− "+fmt(disc)+"</b></div>";
+      if(minApplied) lines+="<div><span>Ajuste para o valor mínimo do projeto</span><b>"+fmt(MIN)+"</b></div>";
+      cl.innerHTML=lines; cl.hidden=false;
+    } else { cl.innerHTML=""; cl.hidden=true; }
+    // Bloco 2
+    var b2=on($("man"))?397:0;
+    // Bloco 3
+    var b3m=on($("gest"))?1647:(on($("pack"))?2357:0);
+    var b3u=on($("foto"))?1925:0;
+
+    // cabeçalhos dos blocos
+    $("t1").textContent=fmt(b1); $("t1s").textContent=b1?"uma vez":(level?"informe a quantidade":"nada selecionado");
+    $("t2").textContent=fmt(b2); $("t2s").textContent=b2?"por mês":"nada selecionado";
+    var t3txt=fmt(b3m+b3u), t3s="nada selecionado";
+    if(b3m&&b3u){t3txt=fmt(b3m)+" /mês"; t3s="+ "+fmt(b3u)+" uma vez"}
+    else if(b3m){t3txt=fmt(b3m); t3s="por mês"}
+    else if(b3u){t3txt=fmt(b3u); t3s="uma vez"}
+    $("t3").textContent=t3txt; $("t3s").textContent=t3s;
+
+    // resumo
+    function row(idr,ids,val){var r=$(idr);if(val){r.classList.remove("off");$(ids).innerHTML=val}else{r.classList.add("off");$(ids).textContent="—"}}
+    row("r1","s1",b1?fmt(b1)+" <small>uma vez</small>":"");
+    row("r2","s2",b2?fmt(b2)+" <small>por mês</small>":"");
+    var v3="";
+    if(b3m) v3+=fmt(b3m)+" <small>por mês</small>";
+    if(b3m&&b3u) v3+=" + ";
+    if(b3u) v3+=fmt(b3u)+" <small>uma vez</small>";
+    row("r3","s3",v3);
+
+    var tu=b1+b3u, tm=b2+b3m;
+    $("tu").textContent=fmt(tu); $("tus").textContent=tu?(b1&&b3u?"Cadastro + diária de fotos":(b1?"Cadastro de produtos":"Diária de fotos")):"Nada selecionado";
+    $("tm").textContent=fmt(tm); $("tms").textContent=tm?(b2&&b3m?"Manutenção + campanhas":(b2?"Manutenção do catálogo":(on($("pack"))?"Pacote completo":"Gestão de campanhas"))):"Nada selecionado";
+    $("tus").className=tu?"":"empty"; $("tms").className=tm?"":"empty";
+    $("verba").hidden=!b3m;
+
+    // Bloco 4 (sem valor)
+    var sel=[].slice.call(document.querySelectorAll(".opt")).filter(on).map(function(x){return x.dataset.o});
+    var extra=($("outro").value||"").trim();
+    var n=sel.length+(extra?1:0);
+    $("t4").textContent=n; $("t4s").textContent=n?(n===1?"serviço para orçar":"serviços para orçar"):"nenhum selecionado";
+    row("r4","s4",n?n+" <small>"+(n===1?"para orçar":"para orçar")+" · sem valor agora</small>":"");
+
+    // texto para copiar
+    var L=["ORÇAMENTO E-COMMERCE TRAY · MINHA SELEÇÃO",""];
+    L.push("Bloco 1 · Cadastro de produtos: "+(b1?({ess:"Essencial",pad:"Padrão",comp:"Completo"})[level]+", "+q+" produtos = "+fmt(b1)+" (uma vez)":"não selecionado"));
+    L.push("Bloco 2 · Manutenção do catálogo: "+(b2?fmt(b2)+" por mês":"não selecionado"));
+    var e3=[]; if(b3m) e3.push((on($("pack"))?"Campanhas + redes sociais ":"Gestão de campanhas ")+fmt(b3m)+" por mês"); if(b3u) e3.push("Diária de fotos "+fmt(b3u)+" (uma vez)");
+    L.push("Bloco 3 · Extras: "+(e3.length?e3.join("; "):"não selecionado"));
+    L.push("Bloco 4 · Outros serviços (para orçar): "+(n?sel.concat(extra?["Outro: "+extra]:[]).join("; "):"nenhum"));
+    L.push("");
+    L.push("Pago uma vez: "+fmt(tu)+" | Pago todo mês: "+fmt(tm));
+    summaryText=L.join("\n");
+  }
+  var summaryText="";
+
+  lvs.forEach(function(b){
+    b.addEventListener("click",function(){
+      var was=on(b);
+      lvs.forEach(function(x){x.setAttribute("aria-checked","false");x.querySelector(".pick").textContent="Toque para escolher"});
+      if(was){level=null;price=0}
+      else{b.setAttribute("aria-checked","true");b.querySelector(".pick").textContent="Selecionado";level=b.dataset.lv;price=+b.dataset.p}
+      calc();
+    });
+  });
+  $("qm").addEventListener("click",function(){qty.value=Math.max(1,(getQty()||1)-10);calc()});
+  $("qp").addEventListener("click",function(){qty.value=(getQty()||0)+10;calc()});
+  qty.addEventListener("input",calc);
+
+  [].slice.call(document.querySelectorAll("[role=switch]")).forEach(function(b){
+    b.addEventListener("click",function(){
+      var next=!on(b);
+      b.setAttribute("aria-checked",next?"true":"false");
+      if(next&&b.dataset.excl){var o=$(b.dataset.excl);if(o)o.setAttribute("aria-checked","false")}
+      calc();
+    });
+  });
+  [].slice.call(document.querySelectorAll(".opt")).forEach(function(b){
+    b.addEventListener("click",function(){b.setAttribute("aria-checked",on(b)?"false":"true");calc()});
+  });
+  $("outro").addEventListener("input",calc);
+  $("cp").addEventListener("click",function(){
+    var m=$("cpm"), a=$("cpa");
+    function fallback(){a.value=summaryText;a.hidden=false;a.focus();a.select();m.textContent="Selecione e copie o texto abaixo.";m.hidden=false}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(summaryText).then(function(){a.hidden=true;m.textContent="Copiado! Agora é só enviar para a The Ocean Blue.";m.hidden=false},fallback);
+      } else fallback();
+    }catch(e){fallback()}
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
