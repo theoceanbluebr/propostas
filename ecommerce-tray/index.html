@@ -125,6 +125,27 @@ section{padding:clamp(28px,5vw,52px) 0}
 .cpbtn:hover{background:#7FB0DD}
 .cpmsg{display:inline-block;margin-left:12px;color:#BFE9DB;font-size:.9rem}
 .cparea{width:100%;margin-top:12px;min-height:150px;border-radius:12px;border:1px solid #2E4C68;background:#0F2538;color:#DCE6F1;padding:12px;font:inherit;font-size:.9rem}
+/* envio */
+.send{margin-top:22px;padding:18px;border:1px solid #2E4C68;border-radius:16px;background:rgba(255,255,255,.04)}
+.send h4{margin:0 0 4px;font-size:1.1rem;color:#fff}
+.send .sd{margin:0 0 14px;color:#C9D6E3;font-size:.92rem}
+.fld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld label{display:block;font-size:.82rem;font-weight:700;color:#9CC3E8;margin-bottom:4px;letter-spacing:.04em}
+.fld input{width:100%;height:46px;border-radius:12px;border:1px solid #3B5A77;background:#0F2538;color:#fff;padding:0 14px;font:inherit;font-size:1rem}
+.fld input:focus{outline:2px solid #669DCF;border-color:#669DCF}
+.fld input::placeholder{color:#6F89A3}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.acts .cpbtn{margin-top:0}
+.sbtn{background:#2E8B6F;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:1rem}
+.sbtn:hover{background:#37a081}
+.sbtn:disabled{opacity:.6;cursor:default}
+.cpbtn.sec{background:transparent;color:#9CC3E8;border:1px solid #3B5A77}
+.cpbtn.sec:hover{background:rgba(255,255,255,.06)}
+.smsg{margin-top:12px;font-size:.95rem;min-height:1.2em}
+.smsg.ok{color:#BFE9DB}.smsg.err{color:#F4B6A8}
+.priv{margin-top:10px;font-size:.8rem;color:#8FA9C2}
+@media(max-width:560px){.fld{grid-template-columns:1fr}}
 /* resumo */
 .sum{border-radius:22px;background:var(--mar);color:#fff;padding:clamp(20px,4vw,34px);margin-top:8px}
 .sum h3{font-size:1.2rem;font-weight:800;color:#9CC3E8;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem;letter-spacing:.14em}
@@ -347,8 +368,23 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
         <div class="big"><small>Você paga uma vez</small><b id="tu">R$ 0</b><em id="tus">Nada selecionado</em></div>
         <div class="big"><small>Você paga todo mês</small><b id="tm">R$ 0</b><em id="tms">Nada selecionado</em></div>
       </div>
-      <button type="button" class="cpbtn" id="cp">Copiar minha seleção</button><span class="cpmsg" id="cpm" hidden></span>
-      <textarea class="cparea" id="cpa" readonly hidden></textarea>
+      <form class="send" id="sendform" novalidate>
+        <h4>Gostou? Envie sua seleção para nós</h4>
+        <p class="sd">Conte quem é você e a gente retorna com a proposta e os valores dos serviços que você marcou no Bloco 4.</p>
+        <div class="fld">
+          <div><label for="nome">SEU NOME</label><input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" placeholder="Como podemos te chamar?"></div>
+          <div><label for="contato">WHATSAPP OU E-MAIL</label><input id="contato" name="contato" type="text" autocomplete="off" maxlength="120" placeholder="(11) 90000-0000 ou voce@email.com"></div>
+        </div>
+        <input class="hp" id="site" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="acts">
+          <button type="submit" class="sbtn" id="enviar">Enviar para a The Ocean Blue</button>
+          <button type="button" class="cpbtn sec" id="cp">Copiar minha seleção</button>
+        </div>
+        <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
+        <span class="cpmsg" id="cpm" hidden></span>
+        <textarea class="cparea" id="cpa" readonly hidden></textarea>
+        <p class="priv">Usamos seu nome e contato somente para responder a este orçamento.</p>
+      </form>
       <p class="verba" id="verba" hidden>Anúncios: a verba (sugerida de R$ 600 a R$ 1.800 por mês) é paga direto ao Google e à Meta e não entra nos valores acima.</p>
     </div>
     <p class="note">Valores em reais. Proposta válida por 10 dias a partir do envio. Os valores do Bloco 1 e do Bloco 3 (diária) são pagos uma vez; os demais, todo mês. Os serviços do Bloco 4 são orçados à parte.</p>
@@ -463,8 +499,12 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     L.push("");
     L.push("Pago uma vez: "+fmt(tu)+" | Pago todo mês: "+fmt(tm));
     summaryText=L.join("\n");
+    formData={nivel:b1?({ess:"Essencial",pad:"Padrão",comp:"Completo"})[level]:"",qtd:b1?String(q):"",b1:b1?fmt(b1):"",b2:b2?fmt(b2):"",
+      b3:e3.join("; "),b4:sel.join("; "),outro:extra,totalUnico:fmt(tu),totalMensal:fmt(tm),resumo:summaryText,hasAny:!!(b1||b2||b3m||b3u||n)};
+    sent=false;var eb=$("enviar");if(eb){eb.disabled=false;eb.textContent="Enviar para a The Ocean Blue"}
   }
-  var summaryText="", plat=null;
+  var summaryText="", plat=null, formData={}, sent=false;
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbyo70OzTk6kyUYntXSwS-Mw4V0-blOV7HE5BVaEOiqyt0tNIShTuYgWAgfLYjeQ5al0/exec";
 
   lvs.forEach(function(b){
     b.addEventListener("click",function(){
@@ -507,6 +547,22 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
         navigator.clipboard.writeText(summaryText).then(function(){a.hidden=true;m.textContent="Copiado! Agora é só enviar para a The Ocean Blue.";m.hidden=false},fallback);
       } else fallback();
     }catch(e){fallback()}
+  });
+  $("sendform").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var msg=$("smsg"), nome=$("nome").value.trim(), contato=$("contato").value.trim();
+    msg.className="smsg";
+    if(!formData.hasAny){msg.className="smsg err";msg.textContent="Escolha pelo menos um serviço antes de enviar.";return}
+    if(!nome||!contato){msg.className="smsg err";msg.textContent="Preencha seu nome e um contato (WhatsApp ou e-mail).";return}
+    if(sent) return;
+    var btn=$("enviar"); btn.disabled=true; btn.textContent="Enviando…"; msg.textContent="";
+    var data={};for(var k in formData){if(k!=="hasAny")data[k]=formData[k]}
+    data.nome=nome; data.contato=contato; data.site=$("site").value; data.origem=location.href;
+    var fail=function(){btn.disabled=false;btn.textContent="Enviar para a The Ocean Blue";msg.className="smsg err";msg.textContent="Não conseguimos enviar agora. Use o botão \"Copiar minha seleção\" e mande para nós pelo WhatsApp."};
+    try{
+      fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+        .then(function(){sent=true;btn.textContent="Enviado ✓";msg.className="smsg ok";msg.textContent="Recebemos sua seleção! Entraremos em contato em breve."},fail);
+    }catch(e){fail()}
   });
   calc();
 })();
