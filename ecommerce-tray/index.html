@@ -101,7 +101,11 @@ section{padding:clamp(28px,5vw,52px) 0}
 .opt{position:relative;text-align:left;border:2px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;background:#fff;display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
 .opt:hover{border-color:var(--az1)}
 .opt.wide{grid-column:1/-1}
-.plat{grid-column:1/-1;margin-top:-4px;padding:14px 16px;border-radius:14px;background:#F6F9FC;border:1px dashed var(--az1)}
+.optbox{grid-column:1/-1;border:2px solid var(--line);border-radius:14px;background:#fff;min-width:0}
+.optbox:hover{border-color:var(--az1)}
+.optbox.sel{border-color:var(--az3);box-shadow:0 0 0 3px rgba(102,157,207,.28)}
+.optbox .opt,.optbox .opt:hover,.optbox .opt[aria-checked=true]{border:0;box-shadow:none;background:transparent}
+.plat{padding:4px 16px 16px 52px}
 .plat p{margin:0 0 10px;font-weight:700}
 .plat .pls{display:flex;flex-wrap:wrap;gap:8px}
 .pl{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem;color:var(--az3)}
@@ -304,14 +308,16 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
       </div>
       <div class="blk-body">
         <div class="opts">
-          <button class="opt wide" id="abre" type="button" role="checkbox" aria-checked="false" data-o="Abertura da conta e criação da loja"><span class="ck"></span><span class="nm">Abertura da conta e criação da loja</span><span class="ds">Ainda não tem loja? Nós fazemos o cadastro da sua conta, cuidamos do envio da documentação e criamos a loja para você, na plataforma que escolher: Tray, Shopify, Nuvemshop ou Loja Integrada.</span></button>
-          <div class="plat" id="plat" hidden role="radiogroup" aria-label="Plataforma da loja"><p>Em qual plataforma?</p><div class="pls">
-            <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Tray">Tray</button>
-            <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Shopify">Shopify</button>
-            <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Nuvemshop">Nuvemshop</button>
-            <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Loja Integrada">Loja Integrada</button>
-            <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Ainda não sei">Ainda não sei</button>
-          </div></div>
+          <div class="optbox" id="optbox">
+            <button class="opt" id="abre" type="button" role="checkbox" aria-checked="false" data-o="Abertura da conta e criação da loja"><span class="ck"></span><span class="nm">Abertura da conta e criação da loja</span><span class="ds">Ainda não tem loja? Nós fazemos o cadastro da sua conta, cuidamos do envio da documentação e criamos a loja para você, na plataforma que escolher.</span></button>
+            <div class="plat" id="plat" role="radiogroup" aria-label="Plataforma da loja"><p>Escolha a plataforma da sua loja:</p><div class="pls">
+              <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Tray">Tray</button>
+              <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Shopify">Shopify</button>
+              <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Nuvemshop">Nuvemshop</button>
+              <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Loja Integrada">Loja Integrada</button>
+              <button class="pl" type="button" role="radio" aria-checked="false" data-pl="Ainda não sei">Ainda não sei</button>
+            </div></div>
+          </div>
           <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Organização de categorias e coleções"><span class="ck"></span><span class="nm">Organização de categorias e coleções</span><span class="ds">Estrutura de menu e agrupamento dos produtos.</span></button>
           <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Limpeza do catálogo"><span class="ck"></span><span class="nm">Limpeza do catálogo</span><span class="ds">Duplicados, produtos sem foto e descrições vazias.</span></button>
           <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Revisão de produtos já cadastrados"><span class="ck"></span><span class="nm">Revisão de produtos já cadastrados</span><span class="ds">Títulos, descrições e SEO do que já está na loja.</span></button>
@@ -441,7 +447,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 
     // Bloco 4 (sem valor)
     var sel=[].slice.call(document.querySelectorAll(".opt")).filter(on).map(function(x){return (x.id==="abre"&&plat)?x.dataset.o+" (plataforma: "+plat+")":x.dataset.o});
-    $("plat").hidden=!on($("abre"));
+    $("optbox").classList.toggle("sel",on($("abre")));
     var extra=($("outro").value||"").trim();
     var n=sel.length+(extra?1:0);
     $("t4").textContent=n; $("t4s").textContent=n?(n===1?"serviço para orçar":"serviços para orçar"):"nenhum selecionado";
@@ -488,7 +494,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     b.addEventListener("click",function(){
       var was=on(b);
       [].slice.call(document.querySelectorAll(".pl")).forEach(function(x){x.setAttribute("aria-checked","false")});
-      if(was){plat=null}else{b.setAttribute("aria-checked","true");plat=b.dataset.pl}
+      if(was){plat=null}else{b.setAttribute("aria-checked","true");plat=b.dataset.pl;$("abre").setAttribute("aria-checked","true")}
       calc();
     });
   });
