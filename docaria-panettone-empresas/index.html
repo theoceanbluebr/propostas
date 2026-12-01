@@ -132,7 +132,7 @@ footer a{color:var(--ouro2)}
   <div class="uses">
     <div class="use"><span class="ic">🎁</span><b>Equipe</b><span>Lembrança de Natal para funcionários e colaboradores.</span></div>
     <div class="use"><span class="ic">🥂</span><b>Confraternização</b><span>Para a mesa da festa ou para cada convidado levar para casa.</span></div>
-    <div class="use"><span class="ic">🤝</span><b>Clientes e parceiros</b><span>Um agradecimento pelo ano, com cartão da sua empresa.</span></div>
+    <div class="use"><span class="ic">🤝</span><b>Clientes e parceiros</b><span>Um agradecimento pelo ano que todo mundo gosta de receber.</span></div>
     <div class="use"><span class="ic">🏢</span><b>Condomínios e escolas</b><span>Para funcionários, professores e prestadores.</span></div>
   </div>
 </div></section>
@@ -173,7 +173,7 @@ footer a{color:var(--ouro2)}
   <div class="steps">
     <div class="st"><b>Peça no WhatsApp</b><span>Diga a quantidade, os sabores e a data.</span></div>
     <div class="st"><b>Confirme o pedido</b><span>Enviamos o resumo e combinamos o pagamento.</span></div>
-    <div class="st"><b>Personalize</b><span>Cartão de boas festas com o logo da sua empresa.</span></div>
+    <div class="st"><b>Escolha os sabores</b><span>Frutas, chocolate ou metade de cada.</span></div>
     <div class="st"><b>Retire ou receba</b><span>Retirada na loja ou entrega no ABC, com hora marcada.</span></div>
   </div>
 </div></section>
@@ -186,7 +186,6 @@ footer a{color:var(--ouro2)}
       <h2>Tudo combinado antes, para chegar no dia certo</h2>
       <div class="cond">
         <div><span class="ic">📦</span><b>Pedido mínimo de 10 unidades</b></div>
-        <div><span class="ic">🏷️</span><b>A partir de 30 unidades: cartão com o logo da sua empresa</b></div>
         <div><span class="ic">🚚</span><b>A partir de 100 unidades: entrega no ABC sem taxa</b></div>
         <div><span class="ic">📅</span><b>Encomendas com 5 dias úteis de antecedência, até 18/12</b></div>
         <div><span class="ic">🧾</span><b>Pagamento por Pix ou cartão; nota fiscal sob consulta</b></div>
@@ -220,7 +219,7 @@ const WA='https://wa.me/5511963057901?text=';
 document.querySelectorAll('a.wa[data-msg]').forEach(a=>{a.href=WA+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
 const P=9.90,q=document.getElementById('q'),r=document.getElementById('r');
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const B=[[10,'Pedido mínimo atingido'],[30,'Cartão com o logo da sua empresa'],[100,'Entrega no ABC sem taxa']];
+const B=[[10,'Pedido mínimo atingido'],[10,'Pode misturar frutas e chocolate'],[100,'Entrega no ABC sem taxa']];
 function upd(v){v=Math.max(10,Math.min(2000,Math.round(+v||10)));q.value=v;r.value=Math.min(300,v);
  document.getElementById('tot').textContent=brl(v*P);
  document.getElementById('ben').innerHTML=B.map(([n,t])=>`<li class="${v>=n?'on':''}"><i>${v>=n?'✓':n}</i><span>${t}${v>=n?'':` (a partir de ${n})`}</span></li>`).join('');
