@@ -100,6 +100,7 @@ section{padding:clamp(28px,5vw,52px) 0}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt{position:relative;text-align:left;border:2px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;background:#fff;display:flex;flex-direction:column;gap:2px;width:100%;min-width:0}
 .opt:hover{border-color:var(--az1)}
+.opt.wide{grid-column:1/-1}
 .opt[aria-checked=true]{border-color:var(--az3);box-shadow:0 0 0 3px rgba(102,157,207,.28)}
 .opt .nm{font-weight:800;font-size:1rem}
 .opt .ds{font-size:.86rem;color:var(--mut)}
@@ -297,6 +298,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
       </div>
       <div class="blk-body">
         <div class="opts">
+          <button class="opt wide" type="button" role="checkbox" aria-checked="false" data-o="Abertura da conta e criação da loja na Tray"><span class="ck"></span><span class="nm">Abertura da conta e criação da loja na Tray</span><span class="ds">Ainda não tem loja? Nós fazemos o cadastro da sua conta na Tray, cuidamos do envio da documentação e criamos a loja para você.</span></button>
           <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Organização de categorias e coleções"><span class="ck"></span><span class="nm">Organização de categorias e coleções</span><span class="ds">Estrutura de menu e agrupamento dos produtos.</span></button>
           <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Limpeza do catálogo"><span class="ck"></span><span class="nm">Limpeza do catálogo</span><span class="ds">Duplicados, produtos sem foto e descrições vazias.</span></button>
           <button class="opt" type="button" role="checkbox" aria-checked="false" data-o="Revisão de produtos já cadastrados"><span class="ck"></span><span class="nm">Revisão de produtos já cadastrados</span><span class="ds">Títulos, descrições e SEO do que já está na loja.</span></button>
@@ -348,7 +350,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
         <li>Qualquer serviço que não esteja nesta página</li>
       </ul></div>
     </div>
-    <div class="cond"><b>Para começar, precisamos de:</b> a lista dos produtos (planilha), as fotos, os códigos de barras quando existirem, e um acesso de colaborador à sua loja Tray. Preço, estoque e dados fiscais são de responsabilidade da loja; conferimos o que for enviado. O prazo é combinado depois que recebermos o material.</div>
+    <div class="cond"><b>Para começar, precisamos de:</b> a lista dos produtos (planilha), as fotos, os códigos de barras quando existirem, e um acesso de colaborador à sua loja Tray. Se você ainda não tem a loja, marque a abertura da conta no Bloco 4. Preço, estoque e dados fiscais são de responsabilidade da loja; conferimos o que for enviado. O prazo é combinado depois que recebermos o material.</div>
   </section>
 </main>
 
