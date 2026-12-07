@@ -137,6 +137,37 @@ th{font-size:.82rem;color:var(--mute);font-weight:600}
 .steps2 b{display:block}.steps2 p{font-size:.93rem;color:#4A4239}
 .ex td{color:var(--mute);font-style:italic}
 .ok{color:var(--emerald);font-weight:700}
+.fb{margin-top:26px;background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:16px 18px;display:grid;gap:12px;max-width:860px}
+.fb h4{margin:0;font-size:.95rem;color:var(--wine)}
+.fb .opts3{display:flex;flex-wrap:wrap;gap:8px}
+.fb .opts3 label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:.93rem;background:var(--paper)}
+.fb .opts3 input{accent-color:var(--emerald);width:18px;height:18px}
+.fb .opts3 label:has(input:checked){border-color:var(--emerald);background:var(--mint);font-weight:600}
+.fb textarea{font:16px/1.5 var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:80px;resize:vertical;width:100%}
+.fb textarea:focus{outline:2px solid var(--emerald);border-color:var(--emerald)}
+.fb .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb button,.who-bar button{font:600 .92rem var(--body);border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--emerald);color:#fff;cursor:pointer}
+.fb button:disabled{opacity:.6;cursor:default}
+.fb button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.fb .msg{font-size:.86rem;color:var(--mute)}
+.fb.sent{border-style:solid;border-color:var(--emerald)}
+.fb .tl{font-weight:600;font-size:.92rem}
+.fbc{margin-top:10px;padding:10px 12px;gap:8px;border-width:1px;max-width:none}
+.fbc .opts3 label{padding:6px 12px;min-height:40px;font-size:.86rem}
+.fbc .tl{font-size:.82rem;color:var(--mute)}
+.fbc textarea{min-height:52px;font-size:16px}
+.fbc button{padding:9px 18px;min-height:40px;font-size:.86rem}
+.days li.live .fbc{color:var(--ink)}
+
+.who-bar{background:var(--wine);color:#fff}
+.who-bar .wrap{padding-block:22px;display:grid;gap:12px}
+.who-bar h2{color:#fff;font-size:clamp(1.3rem,3vw,1.8rem)}
+.who-bar p{color:#F0D6D9;max-width:70ch;font-size:.97rem}
+.who-bar .opts3{display:flex;flex-wrap:wrap;gap:8px}
+.who-bar label{display:flex;align-items:center;gap:8px;border:1px solid #B5737C;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.who-bar label:has(input:checked){background:#fff;color:var(--wine);font-weight:600}
+.who-bar input{accent-color:var(--wine);width:18px;height:18px}
+.who-bar .prog{font-size:.92rem;color:#F0D6D9}
 a:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
 /* Rodapé DNA The Ocean Blue */
 .sig{background:#17324A;color:#fff;border-top:6px solid #669DCF;font-family:"Bahnschrift","Barlow",system-ui,sans-serif}
@@ -161,7 +192,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 </style></head><body>
 
 <header class="top"><div class="wrap"><span class="mark">Daisy Gouveia</span><span>Passaporte Literário · plano executável da Rota 1</span></div></header>
-<nav class="nav wrap" aria-label="Seções"><a href="#decisoes">Decisões</a><a href="#aberto-pago">Aberto x pago</a><a href="#cronograma">Cronograma</a><a href="#pautas">Pautas</a><a href="#live">Roteiro da live</a><a href="#carimbo">Carimbo</a><a href="#textos">Textos prontos</a><a href="#livro">Livro autografado</a><a href="#divulgacao">Divulgação</a><a href="#quem">Quem faz o quê</a><a href="#adendo">Adendo</a><a href="#pendencias">Pendências</a></nav>
+<nav class="nav wrap" aria-label="Seções"><a href="#opiniao">Responder</a><a href="#decisoes">Decisões</a><a href="#aberto-pago">Aberto x pago</a><a href="#cronograma">Cronograma</a><a href="#pautas">Pautas</a><a href="#live">Roteiro da live</a><a href="#carimbo">Carimbo</a><a href="#textos">Textos prontos</a><a href="#livro">Livro autografado</a><a href="#divulgacao">Divulgação</a><a href="#quem">Quem faz o quê</a><a href="#adendo">Adendo</a><a href="#pendencias">Pendências</a></nav>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -173,6 +204,17 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
     <div class="stop"><img class="cover-img" src="capas/paixao-simples.jpg" alt="Capa de Paixão Simples, de Annie Ernaux"><div><span>Fevereiro · live 23/02</span><h3>Escrever o que se sente sem enfeite</h3><p>Curto, para o mês do Carnaval.</p></div></div>
     <div class="stop"><img class="cover-img" src="capas/mulheres-leao.jpg" alt="Capa de As Mulheres-Leão de Teerã, de Marjan Kamali"><div><span>Março · live 30/03</span><h3>Amizade e liberdade em tempos difíceis</h3><p>No mês do Dia Internacional da Mulher.</p></div></div>
   </div>
+</div></div>
+
+<div class="who-bar" id="opiniao"><div class="wrap">
+  <h2>Leiam e respondam em cada parte</h2>
+  <p>Em cada data do cronograma e no fim de cada parte deste plano há um quadro de resposta. Marquem se entenderam, se não entenderam ou se está aprovado, e escrevam dúvidas, ajustes ou sugestões. Cada resposta chega direto para a The Ocean, e levamos tudo respondido para a reunião.</p>
+  <div class="opts3" role="radiogroup" aria-label="Quem está respondendo"><span style="align-self:center;font-weight:600">Quem está respondendo?</span>
+    <label><input type="radio" name="quem" value="Daisy"> Daisy</label>
+    <label><input type="radio" name="quem" value="Letícia"> Letícia</label>
+    <label><input type="radio" name="quem" value="Daisy e Letícia"> As duas juntas</label>
+  </div>
+  <p class="prog" id="fbprog"></p>
 </div></div>
 
 <section id="decisoes"><div class="wrap">
@@ -560,6 +602,41 @@ Toque em Assinar no meu perfil. Ainda dá tempo de começar A Hora da Estrela.</
 <script>
 {
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Texto selecionado: copie"}setTimeout(()=>{b.textContent="Copiar texto"},2500)}));
+
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwAGPxIIPFSEmevmeP9wdiHxzT2Om_YcNstgeMH5umfQmg5eNt5neMRYa8VqzzAkEJ1/exec";
+const PTS=[["decisoes","A ficha do Passaporte","#decisoes .wrap"],["aberto-pago","Perfil aberto x Passaporte","#aberto-pago .wrap"],["live","Roteiro da live","#live .wrap"],["carimbo","Como funciona o carimbo","#carimbo .wrap"],["textos","Textos prontos","#textos .wrap"],["livro","Livro autografado","#livro .wrap"],["divulgacao","Divulgação","#divulgacao .wrap"],["quem","Quem faz o quê","#quem .wrap"],["adendo","Adendo","#adendo .wrap"],["pendencias","O que ainda falta","#pendencias .wrap"]];
+document.querySelectorAll("#pautas .book").forEach((bk,bi)=>{const h=(bk.querySelector(".bh h3")||{}).textContent||"";PTS.push(["pm"+(bi+1),"Pautas · "+h.trim(),bk,2])});
+document.querySelectorAll("#cronograma .days li").forEach((li,i)=>{const d=li.querySelector(".d"),t=li.querySelector("b");const dt=d?d.childNodes[0].textContent.trim():"";PTS.push(["cr"+(i+1),"Cronograma "+dt+" · "+(t?t.textContent.trim():""),li,1])});
+const LS=k=>{try{return JSON.parse(localStorage.getItem("ppfb-"+k)||"null")}catch(e){return null}};
+const SS=(k,v)=>{try{localStorage.setItem("ppfb-"+k,JSON.stringify(v))}catch(e){}};
+const sent=new Set(LS("sent")||[]);
+const prog=()=>{document.getElementById("fbprog").textContent=[...sent].filter(x=>PTS.some(p=>p[0]===x)).length+" de "+PTS.length+" itens respondidos"};
+const who=LS("quem");if(who){const r=document.querySelector('input[name="quem"][value="'+who+'"]');if(r)r.checked=true}
+document.querySelectorAll('input[name="quem"]').forEach(r=>r.addEventListener("change",()=>SS("quem",r.value)));
+PTS.forEach(([id,title,sel,compact])=>{
+  const host=typeof sel==="string"?document.querySelector(sel):sel;if(!host)return;
+  const box=document.createElement("div");box.className="fb"+(compact?" fbc":"");box.id="fb-"+id;
+  box.innerHTML=(compact?'':'<h4></h4>')+'<div class="opts3" role="radiogroup" aria-label="Situação"><label><input type="radio" name="st-'+id+'" value="Entendi"> Entendi</label><label><input type="radio" name="st-'+id+'" value="Não entendi"> Não entendi</label><label><input type="radio" name="st-'+id+'" value="OK, aprovado"> OK, aprovado</label></div><label for="tx-'+id+'" class="tl">Dúvidas, ajustes e sugestões</label><textarea id="tx-'+id+'" placeholder="O que não ficou claro, o que mudariam ou o que sugerem"></textarea><div class="row"><button type="button">Enviar</button><span class="msg" aria-live="polite"></span></div>';
+  if(!compact)box.querySelector("h4").textContent="Sua resposta: "+title;
+  (compact===1?host.lastElementChild:host).appendChild(box);
+  const d=LS("d-"+id);if(d){if(d.st){const r=box.querySelector('input[value="'+d.st+'"]');if(r)r.checked=true}box.querySelector("textarea").value=d.tx||""}
+  if(sent.has(id)){box.classList.add("sent");box.querySelector(".msg").textContent="Enviado. Se mudar algo, envie de novo."}
+  const save=()=>{const r=box.querySelector('input[name="st-'+id+'"]:checked');SS("d-"+id,{st:r?r.value:"",tx:box.querySelector("textarea").value})};
+  box.addEventListener("change",save);box.querySelector("textarea").addEventListener("input",save);
+  const btn=box.querySelector("button"),msg=box.querySelector(".msg");
+  btn.addEventListener("click",async()=>{
+    const q=document.querySelector('input[name="quem"]:checked');
+    const r=box.querySelector('input[name="st-'+id+'"]:checked');const tx=box.querySelector("textarea").value.trim();
+    if(!q){msg.textContent="Escolha no topo da página quem está respondendo.";document.getElementById("opiniao").scrollIntoView({behavior:"smooth"});return}
+    if(!r&&!tx){msg.textContent="Marque uma opção ou escreva sua dúvida.";return}
+    if(!ENDPOINT){msg.textContent="O envio ainda está sendo configurado. Sua resposta ficou guardada neste aparelho.";return}
+    btn.disabled=true;msg.textContent="Enviando…";
+    try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({quem:q.value,ponto:title,status:r?r.value:"",comentario:tx})});
+      sent.add(id);SS("sent",[...sent]);box.classList.add("sent");msg.textContent="Enviado. Obrigado!";prog()}
+    catch(e){msg.textContent="Não foi possível enviar agora. Verifique a internet e tente de novo."}
+    btn.disabled=false});
+});
+prog();
 document.querySelectorAll(".chk input").forEach(c=>{try{c.checked=localStorage.getItem("pp-"+c.id)==="1"}catch(e){}c.addEventListener("change",()=>{try{localStorage.setItem("pp-"+c.id,c.checked?"1":"0")}catch(e){}})});
 }
 </script>
