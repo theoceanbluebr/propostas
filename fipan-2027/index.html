@@ -49,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 .card .cf{margin:8px 0 14px;padding:8px 12px;background:#f6f9fd}.card .cf b{font-weight:600;font-size:.85rem;color:var(--muted)}
 .enviar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 22px;background:var(--azul-profundo);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.wa{background:#1f8f4e}.btn.alt{background:#fff;color:var(--azul-profundo);border:2px solid var(--azul-profundo)}
+.btn.wa{background:#1f8f4e}.btn.alt.done{background:#1f8f4e;border-color:#1f8f4e;color:#fff}.btn.alt{background:#fff;color:var(--azul-profundo);border:2px solid var(--azul-profundo)}
 .nota-cp{font-size:.88rem;color:var(--muted)}
 .res{width:100%;min-height:150px;margin-top:12px;font:inherit;font-size:.92rem;border:1px solid var(--linha);border-radius:10px;padding:10px}.res[hidden]{display:none!important}
 .sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
@@ -241,10 +241,11 @@ footer.ob span:last-child{text-align:right}footer.ob a{color:#fff;font-weight:70
       if(s==="ok"){l.push("✔ "+t+": confere");}
       else if(s==="aj"){var v=cf.querySelector("textarea").value.trim();l.push("✎ "+t+": ajustar"+(v?" — "+v:""));}
       else{l.push("• "+t+": ainda não respondi");}}
-    var txt=l.join("\n"),r=document.getElementById("res"),mg=document.getElementById("cpn");
-    r.hidden=false;r.value=txt;
-    function ok(){mg.textContent="Copiado. Cole onde quiser enviar.";}
-    function fb(){r.focus();r.select();try{document.execCommand("copy");ok();}catch(e){mg.textContent="Selecione o texto abaixo e copie.";}}
+    var txt=l.join("\n"),r=document.getElementById("res"),mg=document.getElementById("cpn"),btn=document.getElementById("cp");
+    function ok(){r.hidden=true;btn.classList.add("done");btn.textContent="✓ Resumo copiado";mg.textContent="Copiado. É só colar onde quiser enviar.";
+      setTimeout(function(){btn.classList.remove("done");btn.textContent="Copiar resumo completo";},5000);}
+    function fb(){r.hidden=false;r.value=txt;r.focus();r.select();var done=false;try{done=document.execCommand("copy");}catch(e){}
+      if(done){ok();}else{mg.textContent="Não consegui copiar sozinho. Selecione o texto abaixo e copie.";}}
     try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(e){fb();}
   };
 })();
