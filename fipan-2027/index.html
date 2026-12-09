@@ -172,10 +172,8 @@ footer.ob span:last-child{text-align:right}footer.ob a{color:#fff;font-weight:70
 <section class="conf"><div class="wrap">
   <p class="eyebrow">08 · Resposta</p>
   <h2>Suas respostas</h2>
-  <p class="intro">Suas respostas já ficam salvas conforme você marca. Os botões abaixo só avisam o Luiz de que você respondeu.</p>
-  <div class="enviar"><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Avisar pelo WhatsApp</a><a class="btn mail" id="gm" href="#" target="_blank" rel="noopener" hidden>Avisar por e-mail</a><button class="btn alt" type="button" id="cp">Copiar resumo completo</button></div>
-  <p class="nota-cp" id="cpn">O resumo completo é opcional: tudo o que você marcou já está salvo.</p>
-  <textarea class="res" id="res" hidden readonly></textarea>
+  <p class="intro">Suas respostas já ficam salvas conforme você marca. Quando terminar, toque no botão abaixo para avisar o Luiz pelo WhatsApp.</p>
+  <div class="enviar"><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Avisar pelo WhatsApp</a></div>
 </div></section>
 
 <aside class="sig"><div class="wrap">
@@ -226,28 +224,9 @@ footer.ob span:last-child{text-align:right}footer.ob a{color:#fff;font-weight:70
     if(lista.length){var l=lista.join("\n");if(l.length>900)l=l.slice(0,900)+"…";m+="\n\nItens para ajustar:\n"+l;}
     return m;
   }
-  var WA="5511975517797",MAIL="",SUB="Briefing FIPAN 2027: respondi";
-  var wa=document.getElementById("wa"),gm=document.getElementById("gm");
+  var WA="5511975517797";
+  var wa=document.getElementById("wa");
   wa.addEventListener("click",function(){wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg());});
-  if(MAIL){gm.hidden=false;}
-  gm.addEventListener("click",function(){
-    var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),m=msg();
-    gm.href=mob?"mailto:"+MAIL+"?subject="+encodeURIComponent(SUB)+"&body="+encodeURIComponent(m)
-      :"https://mail.google.com/mail/?view=cm&fs=1&to="+MAIL+"&su="+encodeURIComponent(SUB)+"&body="+encodeURIComponent(m);
-  });
-  document.getElementById("cp").onclick=function(){
-    var l=["FIPAN 2027 · minha resposta ao briefing"];
-    for(var i=0;i<cfs.length;i++){var cf=cfs[i],s=st(cf),t=cf.getAttribute("data-t");
-      if(s==="ok"){l.push("✔ "+t+": confere");}
-      else if(s==="aj"){var v=cf.querySelector("textarea").value.trim();l.push("✎ "+t+": ajustar"+(v?" — "+v:""));}
-      else{l.push("• "+t+": ainda não respondi");}}
-    var txt=l.join("\n"),r=document.getElementById("res"),mg=document.getElementById("cpn"),btn=document.getElementById("cp");
-    function ok(){r.hidden=true;btn.classList.add("done");btn.textContent="✓ Resumo copiado";mg.textContent="Copiado. É só colar onde quiser enviar.";
-      setTimeout(function(){btn.classList.remove("done");btn.textContent="Copiar resumo completo";},5000);}
-    function fb(){r.hidden=false;r.value=txt;r.focus();r.select();var done=false;try{done=document.execCommand("copy");}catch(e){}
-      if(done){ok();}else{mg.textContent="Não consegui copiar sozinho. Selecione o texto abaixo e copie.";}}
-    try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(e){fb();}
-  };
 })();
 
 </script>
