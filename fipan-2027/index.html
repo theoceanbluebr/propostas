@@ -48,7 +48,8 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 .op .aj[aria-pressed=true]{background:#B7701A;border-color:#B7701A;color:#fff}
 .card .cf{margin:8px 0 14px;padding:8px 12px;background:#f6f9fd}.card .cf b{font-weight:600;font-size:.85rem;color:var(--muted)}
 .enviar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 22px;background:var(--azul-profundo);color:#fff;cursor:pointer}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 22px;background:var(--azul-profundo);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.wa{background:#1f8f4e}.btn.alt{background:#fff;color:var(--azul-profundo);border:2px solid var(--azul-profundo)}
 .nota-cp{font-size:.88rem;color:var(--muted)}
 .res{width:100%;min-height:150px;margin-top:12px;font:inherit;font-size:.92rem;border:1px solid var(--linha);border-radius:10px;padding:10px}.res[hidden]{display:none!important}
 .sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
@@ -171,15 +172,16 @@ footer.ob span:last-child{text-align:right}footer.ob a{color:#fff;font-weight:70
 <section class="conf"><div class="wrap">
   <p class="eyebrow">08 · Resposta</p>
   <h2>Suas respostas</h2>
-  <p class="intro">Suas respostas já ficam salvas conforme você marca. Se quiser, copie um resumo abaixo e envie também ao Luiz.</p>
-  <div class="enviar"><button class="btn" type="button" id="cp">Copiar meu resumo</button><span class="nota-cp" id="cpn">Cole no WhatsApp ou e-mail, se preferir enviar também por lá.</span></div>
+  <p class="intro">Suas respostas já ficam salvas conforme você marca. Os botões abaixo só avisam o Luiz de que você respondeu.</p>
+  <div class="enviar"><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Avisar pelo WhatsApp</a><a class="btn mail" id="gm" href="#" target="_blank" rel="noopener" hidden>Avisar por e-mail</a><button class="btn alt" type="button" id="cp">Copiar resumo completo</button></div>
+  <p class="nota-cp" id="cpn">O resumo completo é opcional: tudo o que você marcou já está salvo.</p>
   <textarea class="res" id="res" hidden readonly></textarea>
 </div></section>
 
 <aside class="sig"><div class="wrap">
   <div class="brand"><img src="logo-branco.png" alt="The Ocean Blue" width="220"><p class="eyebrow">Estratégia e criação</p><h2>DNA The Ocean Blue</h2></div>
   <div>
-    <p class="tx">Este resumo nasceu da leitura dos briefings da FIPAN 2026 que a Seven nos enviou e da forma como a cobertura acontece dentro de um evento com várias frentes ao mesmo tempo. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do comportamento do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <p class="tx">Este resumo nasceu da leitura dos briefings da FIPAN 2026 que a Seven nos enviou e de como uma feira com várias frentes acontece ao mesmo tempo: programação, campeonatos, arenas, congresso e expositores. <b style="color:#fff">Esse é o jeito The Ocean Blue de trabalhar:</b> ler o ambiente e o posicionamento de um evento, entender como o público circula e se comporta dentro dele e transformar essa leitura em um plano de cobertura validado item a item, para entregar imagem, vídeo e conteúdo que valorizam a FIPAN com eficiência e previsibilidade.</p>
     <div class="pil"><div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div><div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.</span></div></div>
     <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado &nbsp;|&nbsp; <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
   </div>
@@ -216,16 +218,33 @@ footer.ob span:last-child{text-align:right}footer.ob a{color:#fff;font-weight:70
     var r=saved[n];
     if(r){if(r.s==="ok"){setO();m.textContent="Salvo ✓";}else{setA();t.value=r.v||"";m.textContent="Salvo ✓";}}
   })(cfs[i],i+1);}
+  function msg(){
+    var ok=0,aj=0,sem=0,lista=[];
+    for(var i=0;i<cfs.length;i++){var cf=cfs[i],s=st(cf),t=cf.getAttribute("data-t");
+      if(s==="ok")ok++;else if(s==="aj"){aj++;var v=cf.querySelector("textarea").value.trim();lista.push("• "+t+(v?": "+v:""));}else sem++;}
+    var m="Oi, Luiz! Respondi o briefing da FIPAN 2027. Confere: "+ok+". Ajustar: "+aj+". Sem resposta: "+sem+". Todas as respostas já estão salvas na planilha.";
+    if(lista.length){var l=lista.join("\n");if(l.length>900)l=l.slice(0,900)+"…";m+="\n\nItens para ajustar:\n"+l;}
+    return m;
+  }
+  var WA="5511975517797",MAIL="",SUB="Briefing FIPAN 2027: respondi";
+  var wa=document.getElementById("wa"),gm=document.getElementById("gm");
+  wa.addEventListener("click",function(){wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg());});
+  if(MAIL){gm.hidden=false;}
+  gm.addEventListener("click",function(){
+    var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),m=msg();
+    gm.href=mob?"mailto:"+MAIL+"?subject="+encodeURIComponent(SUB)+"&body="+encodeURIComponent(m)
+      :"https://mail.google.com/mail/?view=cm&fs=1&to="+MAIL+"&su="+encodeURIComponent(SUB)+"&body="+encodeURIComponent(m);
+  });
   document.getElementById("cp").onclick=function(){
     var l=["FIPAN 2027 · minha resposta ao briefing"];
     for(var i=0;i<cfs.length;i++){var cf=cfs[i],s=st(cf),t=cf.getAttribute("data-t");
       if(s==="ok"){l.push("✔ "+t+": confere");}
       else if(s==="aj"){var v=cf.querySelector("textarea").value.trim();l.push("✎ "+t+": ajustar"+(v?" — "+v:""));}
       else{l.push("• "+t+": ainda não respondi");}}
-    var txt=l.join("\n"),r=document.getElementById("res"),msg=document.getElementById("cpn");
+    var txt=l.join("\n"),r=document.getElementById("res"),mg=document.getElementById("cpn");
     r.hidden=false;r.value=txt;
-    function ok(){msg.textContent="Copiado. Cole no WhatsApp ou e-mail.";}
-    function fb(){r.focus();r.select();try{document.execCommand("copy");ok();}catch(e){msg.textContent="Selecione o texto abaixo e copie.";}}
+    function ok(){mg.textContent="Copiado. Cole onde quiser enviar.";}
+    function fb(){r.focus();r.select();try{document.execCommand("copy");ok();}catch(e){mg.textContent="Selecione o texto abaixo e copie.";}}
     try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(e){fb();}
   };
 })();
