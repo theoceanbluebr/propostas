@@ -495,23 +495,31 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
   var EP="https://script.google.com/macros/s/AKfycbyAAzMEk6Tuv1ZPukGLSu5uR46uzSacwI7hYh6s2moJOPtaSTJ1deZ0CQIix5MGGs3b9w/exec";
   var btn=document.getElementById("salvar"),st=document.getElementById("st");
   var tas=Array.prototype.slice.call(document.querySelectorAll("#form textarea"));
-  var ultimo="";
+  var ultimo="",salvando=false,timer=null;
   function linhas(){
     return tas.filter(function(t){return t.value.trim();}).map(function(t){return {secao:"Perguntas para alinharmos",item:t.getAttribute("data-q"),valor:t.value.trim()};});
   }
-  function alterado(){
-    if(btn.classList.contains("ok")&&JSON.stringify(linhas())!==ultimo){btn.classList.remove("ok");btn.textContent="Salvar respostas";st.textContent="";st.className="st";}
-  }
-  tas.forEach(function(t){t.addEventListener("input",alterado);});
-  btn.addEventListener("click",function(){
+  function pendente(){return linhas().length>0&&JSON.stringify(linhas())!==ultimo;}
+  function salvar(auto){
     var L=linhas();
-    if(!L.length){st.className="st err";st.textContent="Responda ao menos uma pergunta antes de salvar.";return;}
-    btn.disabled=true;btn.textContent="Salvando…";st.className="st";st.textContent="";
+    if(salvando)return;
+    if(!L.length){if(!auto){st.className="st err";st.textContent="Responda ao menos uma pergunta antes de salvar.";}return;}
+    var sig=JSON.stringify(L);
+    if(auto&&sig===ultimo)return;
+    salvando=true;btn.disabled=true;btn.textContent="Salvando…";st.className="st";st.textContent="";
     fetch(EP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({projeto:"AmendoPRO",pagina:"Estudo de mercado",envio:Date.now().toString(36),idioma:"pt",linhas:L})})
-    .then(function(){ultimo=JSON.stringify(L);btn.disabled=false;btn.classList.add("ok");btn.textContent="Salvo ✓";st.className="st okk";st.textContent="Respostas salvas. Você pode mudar e salvar de novo.";},
-          function(){btn.disabled=false;btn.textContent="Salvar respostas";st.className="st err";st.textContent="Não foi possível salvar agora. Verifique a internet e tente de novo.";});
-  });
+    .then(function(){salvando=false;ultimo=sig;btn.disabled=false;
+        if(JSON.stringify(linhas())===sig){btn.classList.add("ok");btn.textContent="Salvo ✓";st.className="st okk";st.textContent="Respostas salvas. Você pode mudar e salvar de novo.";}
+        else{btn.classList.remove("ok");btn.textContent="Salvar respostas";st.textContent="";agendar();}},
+      function(){salvando=false;btn.disabled=false;btn.textContent="Salvar respostas";st.className="st err";st.textContent="Não foi possível salvar agora. Verifique a internet e tente de novo.";});
+  }
+  function agendar(){clearTimeout(timer);timer=setTimeout(function(){salvar(true);},4000);}
+  tas.forEach(function(t){t.addEventListener("input",function(){
+    if(JSON.stringify(linhas())!==ultimo){btn.classList.remove("ok");if(!salvando)btn.textContent="Salvar respostas";st.className="st";st.textContent="";agendar();}
+  });});
+  btn.addEventListener("click",function(){clearTimeout(timer);salvar(false);});
+  window.addEventListener("beforeunload",function(e){if(pendente()||salvando){e.preventDefault();e.returnValue="";}});
 })();
 </script>
 </body>

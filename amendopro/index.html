@@ -362,7 +362,7 @@ document.getElementById("gerar").addEventListener("click", () => {
 
 
 const EP = "https://script.google.com/macros/s/AKfycbyAAzMEk6Tuv1ZPukGLSu5uR46uzSacwI7hYh6s2moJOPtaSTJ1deZ0CQIix5MGGs3b9w/exec";
-let ultimoSalvo = "";
+let ultimoSalvo = "", salvando = false, timer = null;
 function linhasSalvar() {
   const L = [];
   selecao().forEach(i => {
@@ -374,26 +374,38 @@ function linhasSalvar() {
   if (obs) L.push({ secao: "Observações", item: "Observações", valor: obs });
   return L;
 }
-function marcarAlterado() {
-  const b = document.getElementById("salvar");
-  if (b.classList.contains("ok") && JSON.stringify(linhasSalvar()) !== ultimoSalvo) {
-    b.classList.remove("ok"); b.textContent = UI[lang].salvar;
-    document.getElementById("salvomsg").style.display = "none";
-  }
+function assinatura() {
+  return JSON.stringify([selecao().map(i => [i.codigo, i.quantidades, i.codigo === "FE-outra" ? i.servico : ""]), document.getElementById("outros").value.trim(), document.getElementById("obs").value.trim()]);
 }
-document.addEventListener("input", marcarAlterado);
-document.addEventListener("change", marcarAlterado);
-document.getElementById("salvar").addEventListener("click", () => {
+function pendente() { return assinatura() !== ultimoSalvo && linhasSalvar().length > 0; }
+function salvar(auto) {
   const b = document.getElementById("salvar"), m = document.getElementById("salvomsg");
   const L = linhasSalvar();
-  m.style.display = "block";
-  if (!selecao().length && L.length === 0) { m.className = "err"; m.textContent = UI[lang].vazio; return; }
-  b.disabled = true; b.textContent = UI[lang].salvando; m.className = ""; m.textContent = "";
+  if (salvando) return;
+  if (!L.length) { if (!auto) { m.style.display = "block"; m.className = "err"; m.textContent = UI[lang].vazio; } return; }
+  if (auto && assinatura() === ultimoSalvo) return;
+  const sig = assinatura();
+  salvando = true; b.disabled = true; b.textContent = UI[lang].salvando; m.style.display = "block"; m.className = ""; m.textContent = "";
   fetch(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ projeto: "AmendoPRO", pagina: "Seleção de serviços", envio: Date.now().toString(36), idioma: lang, linhas: L }) })
-    .then(() => { ultimoSalvo = JSON.stringify(L); b.disabled = false; b.classList.add("ok"); b.textContent = UI[lang].salvo; m.className = "okk"; m.textContent = UI[lang].salvoMsg; })
-    .catch(() => { b.disabled = false; b.textContent = UI[lang].salvar; m.className = "err"; m.textContent = UI[lang].erroMsg; });
-});
+    .then(() => { salvando = false; ultimoSalvo = sig; b.disabled = false;
+      if (assinatura() === sig) { b.classList.add("ok"); b.textContent = UI[lang].salvo; m.className = "okk"; m.textContent = UI[lang].salvoMsg; }
+      else { b.classList.remove("ok"); b.textContent = UI[lang].salvar; m.style.display = "none"; agendar(); } })
+    .catch(() => { salvando = false; b.disabled = false; b.textContent = UI[lang].salvar; m.className = "err"; m.textContent = UI[lang].erroMsg; });
+}
+function agendar() { clearTimeout(timer); timer = setTimeout(() => salvar(true), 4000); }
+function aoMudar() {
+  const b = document.getElementById("salvar");
+  if (assinatura() !== ultimoSalvo) {
+    b.classList.remove("ok"); if (!salvando) b.textContent = UI[lang].salvar;
+    document.getElementById("salvomsg").style.display = "none";
+    agendar();
+  }
+}
+document.addEventListener("input", aoMudar);
+document.addEventListener("change", aoMudar);
+document.getElementById("salvar").addEventListener("click", () => { clearTimeout(timer); salvar(false); });
+window.addEventListener("beforeunload", e => { if (pendente() || salvando) { e.preventDefault(); e.returnValue = ""; } });
 
 renderizar();
 aplicarUI();
