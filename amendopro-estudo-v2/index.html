@@ -136,6 +136,16 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 .tabela th{background:var(--marinho)}
 .tabela .tag{background:var(--nevoa);color:var(--medio)}
 .form{border-top-color:var(--azul)}
+
+.canais3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.canais3{grid-template-columns:1fr}}
+.canais3 .card .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:var(--marinho);font-weight:800;margin-bottom:8px}
+.dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:700px){.dados{grid-template-columns:1fr}}
+.dados .card ul{margin:8px 0 0;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.dados .card li{margin:5px 0}
+.aviso{background:var(--nevoa);border-left:4px solid var(--azul);border-radius:12px;padding:16px 18px;margin-top:16px;font-size:.92rem}
+.aviso b{color:var(--medio)}
 </style>
 </head>
 <body>
@@ -367,6 +377,49 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 <section>
   <div class="wrap">
     <div class="sec-head">
+      <p class="eyebrow">Canais · Varejo e distribuição</p>
+      <h2>Diagnóstico dos canais: onde a marca pode estar no mundo físico</h2>
+      <p>O projeto é online, mas o varejo e os distribuidores influenciam o reconhecimento e a recompra. Esta parte do estudo mede esse território e orienta o trade marketing e o posicionamento da marca nos pontos de venda.</p>
+    </div>
+    <div class="canais3">
+      <div class="card"><div class="n">1</div><h3>Lojas e redes de produtos naturais</h3><p class="small">Quantas lojas, redes e franquias existem, onde estão e quais já vendem proteína vegetal ou pasta e pó de amendoim.</p></div>
+      <div class="card"><div class="n">2</div><h3>Quem lidera o mercado de proteína</h3><p class="small">Marcas líderes em proteína em geral (whey) e as mais parecidas com a AmendoPRO: proteína vegetal e à base de amendoim.</p></div>
+      <div class="card"><div class="n">3</div><h3>Quantidade de lojas no varejo</h3><p class="small">Tamanho de cada canal: lojas de naturais, lojas de suplementos, farmácias e supermercados, para dimensionar o alcance de distribuidores.</p></div>
+    </div>
+    <div class="dados">
+      <div class="card soft">
+        <h3>Primeiros números encontrados</h3>
+        <ul>
+          <li><b>Varejo alimentar:</b> 439.728 lojas no Brasil e R$ 1,145 trilhão de faturamento em 2025 (Ranking ABRAS 2026).</li>
+          <li><b>Mundo Verde:</b> mais de 170 lojas e presença em cerca de 1.500 pontos de venda (setembro de 2026).</li>
+          <li><b>Bio Mundo:</b> projeta chegar a 200 lojas até o fim de 2026, em 23 estados.</li>
+          <li><b>Divina Terra:</b> projetava 100 lojas até o fim de 2025.</li>
+          <li><b>Farmácias:</b> pesquisa da Febrafar (2º trimestre de 2026) aponta farmácias e drogarias como principal canal de compra de suplementos.</li>
+        </ul>
+        <p class="fonte">Fontes na lista de referências. Números de redes são os divulgados por elas e pela imprensa do setor.</p>
+      </div>
+      <div class="card">
+        <h3>Quem aparece como líder</h3>
+        <ul>
+          <li><b>Whey:</b> as marcas mais citadas em rankings de 2026 são Max Titanium, Integralmédica, Growth, Dux e Optimum Nutrition. São rankings editoriais, não de vendas.</li>
+          <li><b>Grupos:</b> GBR (Integralmédica) e Supley (Max Titanium) chegam a R$ 1 bilhão em receita. A Supley também é dona da Dr. Peanut, a pasta de amendoim líder do segmento.</li>
+          <li><b>Proteína vegetal:</b> rankings citam Vitafor, True Source, Nutrify e Sunrize. Não há ranking público de vendas.</li>
+        </ul>
+        <p class="fonte">Rankings de lojas de comparação e imprensa econômica. Indicam presença e lembrança, não participação de mercado.</p>
+      </div>
+    </div>
+    <div class="aviso"><b>O que ainda não existe de forma pública:</b> não há número consolidado de lojas de produtos naturais no Brasil (a associação do setor, criada em junho de 2026, aponta essa lacuna) nem ranking de vendas por marca de proteína. Para fechar esses dois pontos, propomos mapear as lojas por cidade e por região, usando dados públicos, e, se fizer sentido, contratar dados de vendas de institutos como NielsenIQ ou Scanntech.</div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><h3>Trade marketing</h3><p class="small">Material de ponto de venda, exposição e argumento de prateleira para lojas de naturais, suplementos e farmácias.</p></div>
+      <div class="card"><h3>Posicionamento no varejo</h3><p class="small">Onde a AmendoPRO fica na prateleira: ao lado do whey, da proteína vegana ou das pastas de amendoim.</p></div>
+      <div class="card"><h3>Distribuidores</h3><p class="small">Kit de apresentação para distribuidores e representantes, com preço, margem e plano de giro por canal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
       <p class="eyebrow">05 · Frentes de trabalho</p>
       <h2>Quatro frentes, uma linha de comunicação</h2>
       <p>Abaixo estão as frentes discutidas na reunião. Cada uma pode ser contratada em conjunto ou separada, conforme prioridade.</p>
@@ -510,6 +563,14 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
       <li>Gironews, Almond Breeze Proteico (agosto de 2026). <a href="https://gironews.com/lancamentos/almond-breeze-lanca-bebida-vegetal-com-15g-de-proteina/" target="_blank" rel="noopener">gironews.com</a></li>
       <li>Analisa Melhor, proteína vegana (maio de 2026). <a href="https://analisamelhor.com.br/melhor-proteina-vegana" target="_blank" rel="noopener">analisamelhor.com.br</a></li>
       <li>PB2 Foods, ficha de produto Performance. <a href="https://www.kroger.com/p/p/0085178400765" target="_blank" rel="noopener">kroger.com</a></li>
+      <li>ABRAS, Ranking ABRAS 2026, via Central do Varejo. <a href="https://centraldovarejo.com.br/?p=40168" target="_blank" rel="noopener">centraldovarejo.com.br</a></li>
+      <li>Mercado&amp;Consumo, Mundo Verde e suplementação (setembro de 2026). <a href="https://mercadoeconsumo.com.br/08/09/2026/franquias/canetinhas-ja-mudam-cesta-no-mundo-verde-e-abrem-nova-onda-de-suplementacao/" target="_blank" rel="noopener">mercadoeconsumo.com.br</a></li>
+      <li>Gironews, Bio Mundo (julho de 2026). <a href="https://gironews.com/franchising/bio-mundo-cresce-10-e-projeta-chegar-a-200-lojas-ate-o-fim-de-2026/" target="_blank" rel="noopener">gironews.com</a></li>
+      <li>Mercado&amp;Consumo, Divina Terra (fevereiro de 2025). <a href="https://mercadoeconsumo.com.br/10/02/2025/franquias/divina-terra-projeta-100-lojas-e-presenca-nos-27-estados-brasileiros-ate-o-final-de-2025/" target="_blank" rel="noopener">mercadoeconsumo.com.br</a></li>
+      <li>Mercado&amp;Consumo, associação do varejo de produtos naturais (junho de 2026). <a href="https://mercadoeconsumo.com.br/11/06/2026/noticias-varejo/varejo-saudavel-ganha-associacao-para-organizar-setor-e-focar-em-vigilancia-sobre-marketplaces/" target="_blank" rel="noopener">mercadoeconsumo.com.br</a></li>
+      <li>Febrafar, Pesquisa Nacional Suplementos Alimentares 2026. <a href="https://febrafar.com.br/wp-content/uploads/2026/07/Pesquisa-Suplementos-Alimentares.pdf" target="_blank" rel="noopener">febrafar.com.br</a></li>
+      <li>Buscapé, melhores marcas de whey protein (2026). <a href="https://www.buscape.com.br/suplementos/conteudo/melhores-marcas-de-whey" target="_blank" rel="noopener">buscape.com.br</a></li>
+      <li>mybest, melhores proteínas veganas (2026). <a href="https://br.my-best.com/18627" target="_blank" rel="noopener">br.my-best.com</a></li>
       <li>Site oficial da AmendoPRO e marketplaces (coletado em novembro de 2026). <a href="https://amendopro.com.br/" target="_blank" rel="noopener">amendopro.com.br</a></li>
     </ol>
   </div>
