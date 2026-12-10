@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>AmendoPRO · Mercado e comunicação digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#F6AA00;--medio:#6B3F32;--profundo:#5C3B1E;--marinho:#3A2218;--nevoa:#FFF3D1;--creme:#FFF9E6;--bege:#ECDBAF;--texto:#2b2018;--muted:#6e5d52;--linha:#eadfc2}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Outfit","Barlow",system-ui,sans-serif;color:var(--texto);background:#FFFDF7;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+.topo{background:var(--bege);border-bottom:4px solid var(--azul)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.topo img{height:44px;width:auto}
+.topo .tipo{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--profundo)}
+.hero{background:linear-gradient(180deg,var(--bege) 0%,#FFFDF7 100%);padding-top:clamp(40px,7vw,80px);padding-bottom:clamp(32px,5vw,56px)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--medio);margin:0 0 10px}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;color:var(--marinho);margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);color:var(--marinho);margin:0 0 10px;line-height:1.2}
+h3{font-size:1.15rem;color:var(--profundo);margin:0 0 6px}
+.lead{font-size:clamp(1.02rem,1.8vw,1.18rem);color:var(--muted);max-width:760px;margin:0}
+.hero-art{margin-top:28px;background:var(--marinho);border-radius:18px;overflow:hidden;display:block;width:100%;height:auto}
+section{padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(8px,2vw,16px)}
+.sec-head{margin-bottom:22px;max-width:780px}
+.sec-head p{color:var(--muted);margin:0}
+.grid2,.grid3,.grid4{display:grid;gap:16px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.card{border:1px solid var(--linha);border-radius:14px;padding:18px 18px 16px;background:#fff}
+.card.dark{background:var(--marinho);border-color:var(--marinho);color:#DCE6F1}
+.card.dark h3{color:#F6D27A}
+.card.soft{background:var(--nevoa);border-color:var(--nevoa)}
+.num{font-size:2.1rem;font-weight:800;color:var(--medio);line-height:1}
+.card.dark .num{color:#fff}
+.small{font-size:.86rem;color:var(--muted);margin:6px 0 0}
+.card.dark .small{color:#B9CADB}
+.fonte{font-size:.76rem;color:var(--muted);margin-top:10px}
+.chart{border:1px solid var(--linha);border-radius:14px;padding:20px 20px 16px;background:#fff}
+.chart h3{margin-bottom:4px}
+.chart .sub{font-size:.86rem;color:var(--muted);margin:0 0 16px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr minmax(60px,auto);gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+.bar .lbl{color:var(--texto);font-weight:600}
+.bar .track{background:var(--nevoa);border-radius:6px;height:20px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--azul),var(--medio));border-radius:6px}
+.bar .fill.alt{background:linear-gradient(90deg,#F6D27A,#B9772B)}
+.bar .fill.hi{background:linear-gradient(90deg,var(--medio),var(--marinho))}
+.bar .val{font-weight:700;color:var(--profundo);text-align:right;white-space:nowrap}
+@media(max-width:560px){.bar{grid-template-columns:1fr auto;row-gap:4px}.bar .track{grid-column:1/-1}}
+.tabela{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.tabela th{background:var(--marinho);color:#fff;text-align:left;padding:11px 12px;font-weight:700;font-size:.85rem}
+.tabela td{padding:11px 12px;border-top:1px solid var(--linha);vertical-align:top}
+.tabela tr:nth-child(even) td{background:#f7fafd}
+.tabela .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--nevoa);color:var(--profundo);white-space:nowrap}
+.wrapT{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.frente{border-top:4px solid var(--azul);border-radius:14px;padding:20px;background:#fff;border-left:1px solid var(--linha);border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.frente ul{margin:8px 0 12px;padding-left:18px}
+.frente li{margin:4px 0;color:var(--texto)}
+.kpi{background:var(--nevoa);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.kpi b{color:var(--profundo)}
+.funil{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.steps{counter-reset:s}
+.step{position:relative;padding-left:56px;margin-bottom:14px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--medio);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1rem}
+.step h3{margin-top:4px}
+.nota{background:var(--nevoa);border-left:4px solid var(--medio);border-radius:10px;padding:16px 18px;font-size:.92rem;color:var(--texto)}
+.nota ul{margin:6px 0 0;padding-left:18px}
+.nota li{margin:4px 0}
+/* formulário de perguntas */
+.form{background:#fff;border:1px solid var(--linha);border-top:4px solid var(--medio);border-radius:14px;padding:20px}
+.form .q{margin:0 0 16px}
+.form label{display:block;font-weight:700;color:var(--marinho);margin-bottom:6px;font-size:.95rem}
+.form textarea{width:100%;min-height:74px;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;font-size:.95rem;color:var(--texto);resize:vertical;background:#fbfdff}
+.form textarea:focus{outline:2px solid var(--azul);border-color:var(--azul)}
+.form .acoes{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.form button{background:var(--medio);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
+.form button.ok{background:#1f8a4c}
+.form button[disabled]{opacity:.7;cursor:wait}
+.form .st{font-weight:700;font-size:.92rem}
+.form .st.okk{color:#1f8a4c}
+.form .st.err{color:#b3261e}
+ol.fontes{font-size:.86rem;color:var(--muted);padding-left:20px}
+ol.fontes li{margin:6px 0;word-break:break-word}
+ol.fontes a{color:var(--profundo)}
+.ondas{display:block;width:100%;height:auto;margin-top:48px}
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
+.sig .wrap{padding-top:clamp(32px,6vw,56px);padding-bottom:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}}
+.sig .brand img{width:min(220px,70%);height:auto;display:block;margin-bottom:14px}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0}
+.sig .eyebrow{color:#9CC3E8}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem}
+footer.ob .wrap{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+footer.ob span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+@media(max-width:640px){footer.ob .wrap{grid-template-columns:1fr;text-align:center}footer.ob span:last-child{text-align:center}}
+
+.topo img.cl{height:40px}
+.topo .by{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--profundo)}
+.topo .by img{height:34px;width:auto}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.herogrid{grid-template-columns:1fr}}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fotos .ph{background:var(--creme);border:1px solid var(--linha);border-radius:18px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}
+.fotos .ph.big{grid-column:1/-1;aspect-ratio:16/9}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--medio);font-size:.92rem}
+.chip b{color:var(--azul);font-size:1.15rem;margin-right:6px}
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.galeria{grid-template-columns:1fr}}
+.galeria figure{margin:0;background:#fff;border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+.galeria .ph{background:var(--creme);aspect-ratio:1/1;display:grid;place-items:center}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria figcaption{padding:12px 14px;font-size:.9rem;color:var(--muted)}
+.galeria figcaption b{display:block;color:var(--medio)}
+.card{border-radius:18px}.chart{border-radius:18px}.frente{border-radius:18px;border-top-color:var(--azul)}
+.num{color:var(--azul)}
+.card.dark .num{color:#F6AA00}
+.step::before{background:var(--azul);color:var(--marinho)}
+.nota{border-left-color:var(--azul)}
+.tabela th{background:var(--marinho)}
+.tabela .tag{background:var(--nevoa);color:var(--medio)}
+.form{border-top-color:var(--azul)}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <img class="cl" src="https://amendopro.com.br/cdn/shop/files/Logo-Marrom-Amendopro.png?v=1717161226&width=480" alt="AmendoPRO" onerror="this.outerHTML='<b style=&quot;font-size:1.4rem;color:#6B3F32&quot;>AmendoPRO</b>'">
+    <span class="by">Estudo de mercado · por <img src="logo-cor.png" alt="The Ocean Blue"></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <p class="eyebrow">AmendoPRO · Sugestão inicial para alinhamento</p>
+      <h1>Proteína com sabor de sobremesa precisa de comunicação que prove a rotina.</h1>
+      <p class="lead">A AmendoPRO está em um nicho em crescimento: proteína de origem vegetal com sabor e praticidade. Esta página reúne o que o mercado mostra, onde a marca se posiciona e como o marketing e a comunicação digital podem sustentar distribuição, lançamentos e vendas online.</p>
+      <div class="chips">
+        <span class="chip"><b>20 g</b>proteína por porção de 40 g, declarada pela marca</span>
+        <span class="chip"><b>+7%</b>ao ano no mercado de whey</span>
+        <span class="chip"><b>0,29%</b>fatia das proteínas vegetais</span>
+      </div>
+    </div>
+    <div class="fotos">
+      <div class="ph big"><img src="https://amendopro.com.br/cdn/shop/files/AME_2610_BANNERNOVO_1600_x_1000_px_2_-kompres.webp?v=1793384453&width=1000" alt="AmendoPRO" onerror="this.remove()"></div>
+      <div class="ph"><img src="https://amendopro.com.br/cdn/shop/files/AmendoPRO_Senior_50_em_fundo_creme-kompres.webp?v=1795453249&width=600" alt="AmendoPRO Senior 50+" onerror="this.remove()"></div>
+      <div class="ph"><img src="https://amendopro.com.br/cdn/shop/files/kit-surpresa_afa58199-2f9d-45cd-a132-639a41931d88.webp?v=1784755876&width=600" alt="Kit Descubra AmendoPRO" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Resumo</p>
+      <h2>Três conclusões para o plano</h2>
+    </div>
+    <div class="grid3">
+      <div class="card dark">
+        <div class="num">+7%</div>
+        <h3>Crescimento anual previsto</h3>
+        <p class="small">O mercado de whey no Brasil dobrou entre 2021 e 2025, e a projeção é de até 7% ao ano em volume. Ele é a referência de proteína do país.</p>
+      </div>
+      <div class="card soft">
+        <div class="num">0,29%</div>
+        <h3>Fatia das proteínas vegetais</h3>
+        <p class="small">O nicho vegetal ainda representa pouco do consumo total de proteína. O crescimento é real, mas exige mais esforço para converter quem ainda não conhece o produto.</p>
+      </div>
+      <div class="card">
+        <div class="num">Rotina</div>
+        <h3>O consumidor compra pela rotina</h3>
+        <p class="small">Pela pesquisa, não há falta de proteína no Brasil. O que move a compra é praticidade, sabor e saciedade. Por isso a comunicação deve mostrar uso no dia a dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">A marca</p>
+      <h2>A linha que a comunicação vai sustentar</h2>
+      <p>Produtos do site oficial da AmendoPRO, usados aqui como referência do estudo.</p>
+    </div>
+    <div class="galeria">
+      <figure><div class="ph"><img src="https://amendopro.com.br/cdn/shop/files/AmendoPRO_Senior_50_em_fundo_creme-kompres.webp?v=1795453249&width=600" alt="" onerror="this.remove()"></div><figcaption><b>AmendoPRO Senior 50+</b>Paçoca, 400 g</figcaption></figure>
+      <figure><div class="ph"><img src="https://amendopro.com.br/cdn/shop/files/kit-surpresa_afa58199-2f9d-45cd-a132-639a41931d88.webp?v=1784755876&width=600" alt="" onerror="this.remove()"></div><figcaption><b>Kit Descubra AmendoPRO</b>120 g, com 4 sachês de 30 g</figcaption></figure>
+      <figure><div class="ph"><img src="https://amendopro.com.br/cdn/shop/files/1_6293e30a-d103-43e7-a4b1-fd26888fb18e.png?v=1790206806&width=600" alt="" onerror="this.remove()"></div><figcaption><b>Paçoca com Mel</b>Display com 12 unidades de 23 g</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">01 · Mercado</p>
+      <h2>Proteína cresce em todas as categorias</h2>
+      <p>O movimento é amplo. Produtos com proteína declarada ganham espaço em bebidas, lácteos, cereais e snacks, o que aumenta a disputa por prateleira e pela atenção do consumidor.</p>
+    </div>
+    <div class="grid2">
+      <div class="chart">
+        <h3>Mercado brasileiro de whey protein</h3>
+        <p class="sub">Concentrados e isolados, em US$ milhões</p>
+        <div class="bar"><span class="lbl">2021</span><div class="track"><div class="fill alt" style="width:46%"></div></div><span class="val">165</span></div>
+        <div class="bar"><span class="lbl">2025</span><div class="track"><div class="fill hi" style="width:100%"></div></div><span class="val">360</span></div>
+        <p class="fonte">Fonte: Bain &amp; Company, setembro de 2026.</p>
+      </div>
+      <div class="chart">
+        <h3>Crescimento de vendas por categoria</h3>
+        <p class="sub">Variação no período analisado pela Scanntech/McKinsey (2025)</p>
+        <div class="bar"><span class="lbl">Whey</span><div class="track"><div class="fill hi" style="width:100%"></div></div><span class="val">+124%</span></div>
+        <div class="bar"><span class="lbl">Creatina</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="val">+89%</span></div>
+        <div class="bar"><span class="lbl">Cereais proteicos</span><div class="track"><div class="fill alt" style="width:17%"></div></div><span class="val">+21%</span></div>
+        <div class="bar"><span class="lbl">Iogurtes proteicos</span><div class="track"><div class="fill alt" style="width:13%"></div></div><span class="val">+16%</span></div>
+        <div class="bar"><span class="lbl">Pré e pós-treino</span><div class="track"><div class="fill alt" style="width:13%"></div></div><span class="val">+16%</span></div>
+        <div class="bar"><span class="lbl">Leite com proteína</span><div class="track"><div class="fill alt" style="width:11%"></div></div><span class="val">+14%</span></div>
+        <p class="fonte">Fonte: Scanntech e McKinsey, via Band (janeiro de 2026).</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="chart">
+        <h3>Participação das proteínas vegetais</h3>
+        <p class="sub">Substitutos vegetais no consumo total de proteína</p>
+        <div class="bar"><span class="lbl">2023</span><div class="track"><div class="fill alt" style="width:59%"></div></div><span class="val">0,17%</span></div>
+        <div class="bar"><span class="lbl">2025</span><div class="track"><div class="fill hi" style="width:100%"></div></div><span class="val">0,29%</span></div>
+        <p class="fonte">Fonte: GFI Brasil (dados Euromonitor), via Supervarejo, maio de 2026.</p>
+      </div>
+      <div class="chart">
+        <h3>Ritmo do mercado de plant-based</h3>
+        <p class="sub">Leitura de duas fontes do setor</p>
+        <p class="small" style="margin:0 0 10px">A projeção de vendas acima de R$ 2,2 bilhões até 2026 é do GFI, com base na Euromonitor. Reportagens de 2026 apontam que o crescimento perdeu fôlego em relação aos anos da pandemia.</p>
+        <p class="small" style="margin:0">Por isso, a estratégia deve crescer com o público já convertido e com ocasiões de uso, sem depender de expansão rápida do nicho.</p>
+        <p class="fonte">Fontes: GFI/Euromonitor e Beef Point (fevereiro de 2026).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">02 · Consumidor</p>
+      <h2>Compra-se rotina, saciedade e sabor</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">18%</div>
+        <h3>Energia vinda de proteína</h3>
+        <p class="small">A média dos brasileiros, segundo a USP. A OMS sugere de 10% a 15%. Não há déficit proteico generalizado, então a proteína precisa ser vendida como escolha de rotina, não como necessidade.</p>
+      </div>
+      <div class="card">
+        <div class="num">11%</div>
+        <h3>Já usaram GLP-1</h3>
+        <p class="small">Parcela da população que já usou ou usa canetas emagrecedoras, segundo a Bain. Pesquisa da L.E.K. aponta que, no tratamento, as pessoas reduzem lanches e dão mais peso à proteína.</p>
+      </div>
+      <div class="card">
+        <div class="num">38%</div>
+        <h3>Motivo principal: saúde</h3>
+        <p class="small">Entre quem reduziu carne vermelha, 38% citam a saúde e 35% citam o custo, segundo o GFI. O público vegetal compra por benefício e preço, além do sabor.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card soft">
+        <h3>Ações de saciedade e controle de porção</h3>
+        <p class="small">Proteína e fibra são argumentos naturais para quem busca saciedade. A comunicação pode mostrar uso como lanche e substituto de sobremesa, com porção clara.</p>
+      </div>
+      <div class="card soft">
+        <h3>Queda de gastos com petiscos</h3>
+        <p class="small">Estudo da Strategy&amp; com 150 mil domicílios registrou queda de 5,3% em supermercado após seis meses de tratamento com GLP-1. Salgados recuaram 10,1%. Para o consumidor que reduz petiscos, a proteína doce pode ser alternativa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">03 · Concorrência</p>
+      <h2>Poucos concorrentes dedicados ao amendoim em pó</h2>
+      <p>O mercado tem três grupos: pós de amendoim, proteínas veganas de ervilha e arroz, e formatos de pasta ou bebida com proteína. O grupo vegano disputa o mesmo consumidor com preço mais baixo por grama de proteína.</p>
+    </div>
+    <div class="wrapT">
+    <table class="tabela">
+      <thead><tr><th>Marca ou produto</th><th>Tipo</th><th>Proteína</th><th>Leitura para a AmendoPRO</th></tr></thead>
+      <tbody>
+        <tr><td><b>Atomic Labs Peanut Protein</b></td><td><span class="tag">Pó de amendoim</span></td><td>Não confirmada</td><td>Concorrente nacional mais próximo. Lançado em 2024. Disponibilidade atual não confirmada.</td></tr>
+        <tr><td><b>PB2 Performance</b></td><td><span class="tag">Pó de amendoim</span></td><td>20 g por porção</td><td>Referência internacional do formato. Não confirmei distribuição oficial no Brasil.</td></tr>
+        <tr><td><b>Dr. Peanut</b></td><td><span class="tag">Pasta com whey</span></td><td>2,8 g por porção (Banoffee); 25% de proteína isolada em outras linhas</td><td>Líder de pasta gourmet. Faturamento saltou de R$ 64 mi para R$ 160 mi em 2024, após aquisição pelo Grupo Supley.</td></tr>
+        <tr><td><b>Almond Breeze Proteico</b></td><td><span class="tag">Bebida pronta</span></td><td>15 g por 250 ml</td><td>Lançamento da Piracanjuba em agosto de 2026. Concorre por ocasião de consumo.</td></tr>
+        <tr><td><b>Vitafor ISOFORT Plant</b></td><td><span class="tag">Vegano ervilha e arroz</span></td><td>Não verificada neste SKU</td><td>Referência de custo-benefício, com R$ 109,99 por 750 g em listagem de maio de 2026.</td></tr>
+        <tr><td><b>Piracanjuba Vital Care</b></td><td><span class="tag">Linha 50+</span></td><td>Não verificada</td><td>Concorrente direto da linha Senior 50+, lançado pela Piracanjuba.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Preço</p>
+      <h2>Custo por 100 g: o vegano é mais barato</h2>
+      <p>Comparação simples do preço do produto. A AmendoPRO declara cerca de 50% de proteína, enquanto isolados veganos costumam ter teor maior. Por isso, o custo por grama de proteína é outro cálculo, e a marca não compete nele.</p>
+    </div>
+    <div class="chart">
+      <h3>Preço por 100 g de produto</h3>
+      <p class="sub">Valores de varejo e do site, em reais. Cálculo nosso.</p>
+      <div class="bar"><span class="lbl">Essential Nutrition Veggie</span><div class="track"><div class="fill alt" style="width:100%"></div></div><span class="val">R$ 69,10</span></div>
+      <div class="bar"><span class="lbl">AmendoPRO 400 g</span><div class="track"><div class="fill" style="width:42%"></div></div><span class="val">R$ 28,98</span></div>
+      <div class="bar"><span class="lbl">AmendoPRO 900 g</span><div class="track"><div class="fill hi" style="width:31%"></div></div><span class="val">R$ 21,10</span></div>
+      <div class="bar"><span class="lbl">Vitafor ISOFORT 750 g</span><div class="track"><div class="fill alt" style="width:21%"></div></div><span class="val">R$ 14,67</span></div>
+      <p class="fonte">Preços de site e listagens coletados entre novembro de 2026. Podem mudar. O 900 g da AmendoPRO custa cerca de 27% menos por grama que o 400 g.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">04 · Diagnóstico</p>
+      <h2>O que a marca já tem e onde a comunicação pode avançar</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Pontos fortes</h3>
+        <ul class="small" style="padding-left:18px;margin:8px 0 0">
+          <li>História com origem: a marca nasce de uma indústria de amendoim com mais de 20 anos.</li>
+          <li>Linha ampla: 400 g, 900 g, sachês, kits e uma linha 50+.</li>
+          <li>Conteúdo de receitas e um programa para compartilhar receitas com produtos de prêmio.</li>
+          <li>Canais de parceria já estruturados: revenda, creators, afiliados e nutricionistas.</li>
+          <li>Avaliações com nota máxima na página da linha 50+.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pontos de atenção</h3>
+        <ul class="small" style="padding-left:18px;margin:8px 0 0">
+          <li>Descontos com percentuais diferentes entre home, produtos e campanha (20%, 22%, 25% e 26%).</li>
+          <li>Preço do mesmo produto varia entre site e marketplaces.</li>
+          <li>Alegações de saúde sem fonte publicada, como energia, sono e imunidade.</li>
+          <li>Linha 50+ combina proteína com vitaminas e adoçantes, o que conflita com o discurso de "limpo".</li>
+          <li>Atendimento sem cobertura aos fins de semana, justamente na Black Friday.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fonte" style="margin-top:12px">Diagnóstico feito a partir do site, de páginas de produto, políticas e marketplaces. Não incluiu dados internos de vendas.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">05 · Frentes de trabalho</p>
+      <h2>Quatro frentes, uma linha de comunicação</h2>
+      <p>Abaixo estão as frentes discutidas na reunião. Cada uma pode ser contratada em conjunto ou separada, conforme prioridade.</p>
+    </div>
+    <div class="grid2">
+      <div class="frente">
+        <h3>Marketing para distribuição</h3>
+        <p class="small" style="margin:0">Atrair e apoiar quem vende a marca: revendedores, lojistas, distribuidores e nutricionistas prescritores.</p>
+        <ul>
+          <li>Kit de apresentação para revendedores</li>
+          <li>Materiais para nutricionistas, com cupons e conteúdo técnico</li>
+          <li>Campanhas de recrutamento de revenda e de parceiros</li>
+        </ul>
+        <div class="kpi"><b>Indicadores:</b> novos revendedores ativos, pedidos por canal, vendas por parceiro.</div>
+      </div>
+      <div class="frente">
+        <h3>Lançamento de produtos</h3>
+        <p class="small" style="margin:0">Planejar a entrada de cada produto novo, da expectativa à recompra, usando a Paçoca com Mel e a linha 50+ como referência.</p>
+        <ul>
+          <li>Plano de pré-lançamento, lançamento e pós-lançamento</li>
+          <li>Conteúdo de lançamento para redes, e-mail e marketplaces</li>
+          <li>Acompanhamento de vendas nas primeiras semanas</li>
+        </ul>
+        <div class="kpi"><b>Indicadores:</b> alcance do lançamento, taxa de conversão, vendas da primeira semana, recompra em 60 dias.</div>
+      </div>
+      <div class="frente">
+        <h3>Estudo de mercado contínuo</h3>
+        <p class="small" style="margin:0">Acompanhar concorrência, preço por canal e consumidor, com dados públicos e leitura de território.</p>
+        <ul>
+          <li>Monitoramento trimestral de preço nos principais canais</li>
+          <li>Mapa de concorrentes e de novos lançamentos</li>
+          <li>Pesquisa de consumidor e cruzamento com dados do IBGE</li>
+        </ul>
+        <div class="kpi"><b>Indicadores:</b> posição de preço por canal, participação dos concorrentes, novos produtos no segmento.</div>
+      </div>
+      <div class="frente">
+        <h3>Comunicação digital</h3>
+        <p class="small" style="margin:0">Mídias sociais, vendas online e produção de conteúdo, com um calendário único.</p>
+        <ul>
+          <li><b>Mídias sociais:</b> Instagram, Facebook e TikTok, com receitas, rotina e creators</li>
+          <li><b>E-commerce:</b> loja própria e marketplaces, com páginas de produto e promoções unificadas</li>
+          <li><b>Vídeo e foto:</b> fotos de produto e receitas, reels de rotina e vídeos de creators</li>
+        </ul>
+        <div class="kpi"><b>Indicadores:</b> alcance e engajamento, conversão do site, ticket médio, volume de conteúdo produzido.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">06 · Jornada</p>
+      <h2>Do descobrimento à recomendação</h2>
+      <p>As frentes acima se conectam em uma jornada. Cada etapa tem um tipo de conteúdo e um canal principal.</p>
+    </div>
+    <svg class="funil" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jornada em quatro etapas">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#F6D27A"/><stop offset="1" stop-color="#F6AA00"/></linearGradient>
+        <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#F6AA00"/><stop offset="1" stop-color="#B9772B"/></linearGradient>
+        <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#B9772B"/><stop offset="1" stop-color="#6B3F32"/></linearGradient>
+        <linearGradient id="g4" x1="0" x2="1"><stop offset="0" stop-color="#6B3F32"/><stop offset="1" stop-color="#3A2218"/></linearGradient>
+      </defs>
+      <rect x="20" y="30" width="860" height="56" rx="28" fill="url(#g1)"/>
+      <rect x="60" y="106" width="780" height="56" rx="28" fill="url(#g2)"/>
+      <rect x="100" y="182" width="700" height="56" rx="28" fill="url(#g3)"/>
+      <rect x="140" y="250" width="620" height="44" rx="22" fill="url(#g4)"/>
+      <g font-family="Barlow,system-ui,sans-serif" fill="#fff" text-anchor="middle">
+        <text x="450" y="54" font-size="20" font-weight="700">Descoberta · mídias sociais, creators e marketplaces</text>
+        <text x="450" y="130" font-size="20" font-weight="700">Experimentação · kits, sachês e Caixa Surpresa</text>
+        <text x="450" y="206" font-size="20" font-weight="700">Recompra · tamanhos de 400 g e 900 g, com frete grátis</text>
+        <text x="450" y="277" font-size="18" font-weight="700">Recomendação · receitas, avaliações e programa de receitas</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">07 · Próximos passos</p>
+      <h2>Como avançar</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Alinhar escopo e prioridades</h3><p class="small" style="margin:0">Definir quais frentes entram agora, o que é prioridade e o que fica para depois. Esta página serve de base para a conversa.</p></div>
+      <div class="step"><h3>Diagnóstico dos canais</h3><p class="small" style="margin:0">Auditar loja, marketplaces e redes sociais, com dados de vendas internos da AmendoPRO.</p></div>
+      <div class="step"><h3>Plano de lançamento e calendário de conteúdo</h3><p class="small" style="margin:0">Montar o primeiro ciclo de conteúdo e de campanhas, com fotos e vídeos alinhados ao calendário de vendas.</p></div>
+      <div class="step"><h3>Orçamento sob medida</h3><p class="small" style="margin:0">O orçamento será montado com base no escopo aprovado. Não apresentamos valores antes do alinhamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Perguntas para alinharmos</p>
+      <h2>Conte para a gente</h2>
+      <p>Responda no seu tempo. Suas respostas ficam salvas e você pode mudar e salvar de novo quando quiser.</p>
+    </div>
+    <div class="form" id="form">
+      <div class="q"><label for="q1">Quais metas de vendas e de alcance a marca tem para os próximos 6 meses?</label><textarea id="q1" data-q="Metas de vendas e de alcance para os próximos 6 meses"></textarea></div>
+      <div class="q"><label for="q2">Quais canais são prioritários: loja própria, marketplaces ou revendedores?</label><textarea id="q2" data-q="Canais prioritários (loja própria, marketplaces ou revendedores)"></textarea></div>
+      <div class="q"><label for="q3">Há orçamento de mídia paga definido? Qual é o teto?</label><textarea id="q3" data-q="Orçamento de mídia paga e teto"></textarea></div>
+      <div class="q"><label for="q4">Quais lançamentos estão previstos para o próximo ano?</label><textarea id="q4" data-q="Lançamentos previstos para o próximo ano"></textarea></div>
+      <div class="q"><label for="q5">Já existe banco de fotos, vídeos e receitas que podemos aproveitar?</label><textarea id="q5" data-q="Banco de fotos, vídeos e receitas que podemos aproveitar"></textarea></div>
+      <div class="acoes"><button type="button" id="salvar">Salvar respostas</button><span class="st" id="st"></span></div>
+    </div>
+    <div class="nota" style="margin-top:16px">
+      <b>Premissas e limitações</b>
+      <ul>
+        <li>Esta página é uma sugestão inicial, feita com dados públicos.</li>
+        <li>Dados de relatórios de baixa confiança foram descartados.</li>
+        <li>Não confirmamos a distribuição atual de concorrentes importados no Brasil.</li>
+        <li>Preços de concorrentes podem mudar e foram coletados em novembro de 2026.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Fontes</p>
+      <h2>Referências</h2>
+    </div>
+    <ol class="fontes">
+      <li>Bain &amp; Company, mercado de whey protein no Brasil (setembro de 2026). <a href="https://www.bain.com/pt-br/about/media-center/press-releases/south-america/2026/mercado-de-whey-protein-dobra-de-tamanho-com-avanco-do-glp-1-e-busca-por-longevidade/" target="_blank" rel="noopener">bain.com</a></li>
+      <li>Abenutri, via Movimento Econômico (2026). <a href="https://movimentoeconomico.com.br/?p=127595" target="_blank" rel="noopener">movimentoeconomico.com.br</a></li>
+      <li>Euromonitor, via Bloomberg Línea (2026). <a href="https://www.bloomberglinea.com.br/negocios/alem-de-frangos-e-marombas-mercado-de-suplementos-amplia-publico-e-gera-bilhoes/" target="_blank" rel="noopener">bloomberglinea.com.br</a></li>
+      <li>Scanntech e McKinsey, via Band (janeiro de 2026). <a href="https://www.band.com.br/saude/noticias/consumo-de-produtos-proteicos-cresce-e-muda-habitos-alimentares-no-brasil-202601210856" target="_blank" rel="noopener">band.com.br</a></li>
+      <li>GFI Brasil e Euromonitor, via Supervarejo (maio de 2026). <a href="https://supervarejo.com.br/varejo/jovens-puxam-consumo-de-proteina-vegetal-no-lugar-das-de-origem-animal" target="_blank" rel="noopener">supervarejo.com.br</a></li>
+      <li>GFI Brasil, via Mercado&amp;Consumo (2024). <a href="https://mercadoeconsumo.com.br/28/05/2024/economia/carnes-vegetais-estao-no-prato-de-26-dos-brasileiros-das-classes-abc-uma-vez-por-mes/" target="_blank" rel="noopener">mercadoeconsumo.com.br</a></li>
+      <li>USP, Jornal da USP, consumo de proteína. <a href="https://jornal.usp.br/?p=921322" target="_blank" rel="noopener">jornal.usp.br</a></li>
+      <li>L.E.K. Consulting, GLP-1 e consumo no Brasil (2026). <a href="https://www.lek.com/insights/consumer-products/inflection-point-weight-loss-injections-how-glp-1s-are-reshaping" target="_blank" rel="noopener">lek.com</a></li>
+      <li>Strategy&amp;/PwC Brasil, canetas emagrecedoras (2026). <a href="https://www.strategyand.pwc.com/br/pt/relatorios/o-peso-das-canetas-emagrecedoras.html" target="_blank" rel="noopener">strategyand.pwc.com</a></li>
+      <li>Serasa Experian, via Movimento Econômico (2026). <a href="https://movimentoeconomico.com.br/?p=127595" target="_blank" rel="noopener">movimentoeconomico.com.br</a></li>
+      <li>Correio de Hoje, preço do whey protein (maio de 2026). <a href="https://agorarn.com.br/?p=1019711" target="_blank" rel="noopener">agorarn.com.br</a></li>
+      <li>Ipsos e EscolhaVeg, pesquisa de plant-based (2023). <a href="https://ohoje.com/2023/05/27/plant-based-70-dos-brasileiros-defendem-alimentos-a-base-de-plantas-diz-pesquisa-ipsos/" target="_blank" rel="noopener">ohoje.com</a></li>
+      <li>Stack3d, Atomic Labs Peanut Protein (novembro de 2024). <a href="https://www.stack3d.com/2024/11/atomic-labs-peanut-protein.html" target="_blank" rel="noopener">stack3d.com</a></li>
+      <li>Gironews, Dr. Peanut e Grupo Supley. <a href="https://gironews.com/tag/dr-peanut/" target="_blank" rel="noopener">gironews.com</a></li>
+      <li>Gironews, Almond Breeze Proteico (agosto de 2026). <a href="https://gironews.com/lancamentos/almond-breeze-lanca-bebida-vegetal-com-15g-de-proteina/" target="_blank" rel="noopener">gironews.com</a></li>
+      <li>Analisa Melhor, proteína vegana (maio de 2026). <a href="https://analisamelhor.com.br/melhor-proteina-vegana" target="_blank" rel="noopener">analisamelhor.com.br</a></li>
+      <li>PB2 Foods, ficha de produto Performance. <a href="https://www.kroger.com/p/p/0085178400765" target="_blank" rel="noopener">kroger.com</a></li>
+      <li>Site oficial da AmendoPRO e marketplaces (coletado em novembro de 2026). <a href="https://amendopro.com.br/" target="_blank" rel="noopener">amendopro.com.br</a></li>
+    </ol>
+  </div>
+</section>
+
+<div style="height:48px"></div>
+
+<aside class="sig"><div class="wrap">
+  <div class="brand">
+    <img src="logo-branco.png" alt="The Ocean Blue">
+    <p class="eyebrow">Estratégia e criação</p>
+    <h2>DNA The Ocean Blue</h2>
+  </div>
+  <div>
+    <p class="tx">Esta análise segue a metodologia de geomarketing que faz parte da nossa trajetória, cruzando dados públicos de população, renda e deslocamento para entender onde e como o consumo acontece. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do comportamento do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <div class="pil">
+      <div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+      <div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que dão cara, voz e movimento aos anúncios.</span></div>
+    </div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado &nbsp;|&nbsp; <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap"><span>AmendoPRO · estudo de mercado</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+
+<script>
+(function(){
+  var EP="https://script.google.com/macros/s/AKfycbyAAzMEk6Tuv1ZPukGLSu5uR46uzSacwI7hYh6s2moJOPtaSTJ1deZ0CQIix5MGGs3b9w/exec";
+  var btn=document.getElementById("salvar"),st=document.getElementById("st");
+  var tas=Array.prototype.slice.call(document.querySelectorAll("#form textarea"));
+  var ultimo="",salvando=false,timer=null;
+  function linhas(){
+    return tas.filter(function(t){return t.value.trim();}).map(function(t){return {secao:"Perguntas para alinharmos",item:t.getAttribute("data-q"),valor:t.value.trim()};});
+  }
+  function pendente(){return linhas().length>0&&JSON.stringify(linhas())!==ultimo;}
+  function salvar(auto){
+    var L=linhas();
+    if(salvando)return;
+    if(!L.length){if(!auto){st.className="st err";st.textContent="Responda ao menos uma pergunta antes de salvar.";}return;}
+    var sig=JSON.stringify(L);
+    if(auto&&sig===ultimo)return;
+    salvando=true;btn.disabled=true;btn.textContent="Salvando…";st.className="st";st.textContent="";
+    fetch(EP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({projeto:"AmendoPRO",pagina:"Estudo de mercado",envio:Date.now().toString(36),idioma:"pt",linhas:L})})
+    .then(function(){salvando=false;ultimo=sig;btn.disabled=false;
+        if(JSON.stringify(linhas())===sig){btn.classList.add("ok");btn.textContent="Salvo ✓";st.className="st okk";st.textContent="Respostas salvas. Você pode mudar e salvar de novo.";}
+        else{btn.classList.remove("ok");btn.textContent="Salvar respostas";st.textContent="";agendar();}},
+      function(){salvando=false;btn.disabled=false;btn.textContent="Salvar respostas";st.className="st err";st.textContent="Não foi possível salvar agora. Verifique a internet e tente de novo.";});
+  }
+  function agendar(){clearTimeout(timer);timer=setTimeout(function(){salvar(true);},4000);}
+  tas.forEach(function(t){t.addEventListener("input",function(){
+    if(JSON.stringify(linhas())!==ultimo){btn.classList.remove("ok");if(!salvando)btn.textContent="Salvar respostas";st.className="st";st.textContent="";agendar();}
+  });});
+  btn.addEventListener("click",function(){clearTimeout(timer);salvar(false);});
+  window.addEventListener("beforeunload",function(e){if(pendente()||salvando){e.preventDefault();e.returnValue="";}});
+})();
+</script>
+</body>
+</html>
