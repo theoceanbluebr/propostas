@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daisy Gouveia · Análise de concorrentes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Great+Vibes&display=swap">
+<style>
+/* Layout: relatório The Ocean em uma coluna; tabela e gráfico como evidência; cartões só para os perfis */
+:root{
+  --bg:#FFFFFF; --mist:#E3EAF5; --fg:#17324A; --muted:#4B6378; --line:#D3DEEA;
+  --c1:#669DCF; --c2:#3D739F; --c3:#39688C; --card:#F5F8FC; --hl:#FFF6D6; --hlb:#E7C75A;
+  --good:#2E7D5B; --warn:#B26A00;
+  --body:"Bahnschrift","Barlow",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F2233; --mist:#17324A; --fg:#E6EEF6; --muted:#A9BACB; --line:#2A4763;
+  --c1:#8DB9E2; --c2:#7FAEDA; --c3:#9CC3E8; --card:#14293C; --hl:#3A3214; --hlb:#8E7A2E;
+  --good:#6FCB9F; --warn:#E3A54A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F2233; --mist:#17324A; --fg:#E6EEF6; --muted:#A9BACB; --line:#2A4763;
+  --c1:#8DB9E2; --c2:#7FAEDA; --c3:#9CC3E8; --card:#14293C; --hl:#3A3214; --hlb:#8E7A2E;
+  --good:#6FCB9F; --warn:#E3A54A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:linear-gradient(180deg,var(--bg),var(--mist))}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
+.bar img{height:40px;width:auto}
+:root[data-theme="dark"] .bar .lc{display:none}
+.bar .lb{display:none}
+:root[data-theme="dark"] .bar .lb{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar .lc{display:none}:root:not([data-theme="light"]) .bar .lb{display:block}}
+.tag{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c2);font-weight:700}
+.hero .wrap{padding-block:28px 48px;display:grid;gap:18px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--c2);margin:0}
+h1{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.12;margin:0;text-wrap:balance;max-width:24ch}
+h1 em{font-style:normal;color:var(--c2)}
+.lead{font-size:clamp(1.02rem,1.8vw,1.18rem);color:var(--muted);max-width:68ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.kpi b{font-size:clamp(1.4rem,3vw,2rem);color:var(--c3);font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:.88rem;color:var(--muted)}
+section{padding-block:clamp(36px,6vw,64px);border-top:1px solid var(--line)}
+h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h3{font-size:1.15rem;margin:0}
+p{margin:0 0 12px;max-width:72ch}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr.daisy td{background:var(--hl)}
+tr:last-child td{border-bottom:0}
+.note{font-size:.85rem;color:var(--muted)}
+.chart{display:grid;gap:10px;margin-top:18px;max-width:760px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:.92rem}
+@media(max-width:520px){.row{grid-template-columns:96px minmax(0,1fr) 54px;font-size:.84rem}}
+.track{background:var(--card);border-radius:6px;height:22px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--c1);border-radius:6px 0 0 6px}
+.row.d .fill{background:var(--hlb)}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;font-size:.75rem;color:var(--muted)}
+@media(max-width:520px){.axis{grid-template-columns:96px minmax(0,1fr) 54px}}
+.axis div{display:flex;justify-content:space-between}
+.prof{display:grid;gap:18px;margin-top:18px}
+.p{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);background:var(--card);display:grid;gap:12px}
+.ph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.ph .h{font-size:.92rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--c1);color:var(--c2)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px}
+@media(max-width:720px){.g2{grid-template-columns:1fr}}
+.g2 h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c2)}
+ul{margin:0;padding-left:18px;display:grid;gap:4px}
+li{max-width:70ch}
+.quote{font-size:.95rem;border-left:3px solid var(--c1);padding-left:12px;color:var(--muted)}
+.pat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:720px){.pat{grid-template-columns:1fr}}
+.pat div{border-top:3px solid var(--c1);padding-top:10px}
+.pat b{display:block;margin-bottom:4px}
+.diag{background:var(--hl);border:1px solid var(--hlb);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:16px;display:grid;gap:10px}
+.recs{display:grid;gap:12px;margin-top:16px;counter-reset:r}
+.rec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.rec::before{counter-increment:r;content:counter(r);width:36px;height:36px;border-radius:50%;background:var(--c2);color:#fff;display:grid;place-items:center;font-weight:700}
+.rec b{display:block}
+.rec .why{font-size:.88rem;color:var(--muted)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:820px){.plan{grid-template-columns:1fr}}
+.plan .c{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.plan .c .d{font-weight:700;color:var(--c2)}
+.plan .meta{font-size:.88rem;background:var(--card);border-radius:8px;padding:8px 10px}
+.src li{font-size:.9rem;word-break:break-word}
+a{color:var(--c2)}
+.waves{display:block;width:100%;height:90px;object-fit:cover}
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
+.sig .wrap{padding-block:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}}
+.sig .brand img{width:min(220px,70%);height:auto;display:block;margin-bottom:14px}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0}
+.sig .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9CC3E8}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem}
+footer.ob .wrap{padding-block:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+footer.ob span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+@media(max-width:640px){footer.ob .wrap{grid-template-columns:1fr;text-align:center}footer.ob span:last-child{text-align:center}}
+</style>
+</head><body>
+
+<div class="top">
+  <div class="bar"><div class="wrap">
+    <img class="lc" src="logo-cor.png" alt="The Ocean Blue"><img class="lb" src="logo-branco.png" alt="The Ocean Blue">
+    <span class="tag">Análise de concorrentes · 14/12/2026</span>
+  </div></div>
+  <header class="hero"><div class="wrap">
+    <p class="eyebrow">@daisygouveiaoficial × 5 perfis literários</p>
+    <h1>Os perfis que crescem no nicho literário engajam de <em>2 a 10 vezes mais</em> que a Daisy, com o mesmo ritmo de postagem</h1>
+    <p class="lead">Analisamos os três perfis que a Daisy indicou (@roberto.menegat, @leitor_oculto, @gab_negi) e mais dois que escolhemos pelo modelo de negócio parecido com o Passaporte Literário (@tatianafeltrin e @lerantesdemorrer). A diferença não está em quanto se posta. Está no gancho de cada post, na pergunta que puxa comentário, na comunidade com nome e no uso do anúncio com um objetivo só.</p>
+    <div class="kpis">
+      <div class="kpi"><b>≈ 0,1%</b><span>engajamento por post da Daisy (estimativa)</span></div>
+      <div class="kpi"><b>0,24% a 1,06%</b><span>faixa dos 5 perfis analisados</span></div>
+      <div class="kpi"><b>4 de 5</b><span>têm clube do livro ou comunidade com link na bio</span></div>
+      <div class="kpi"><b>R$ 755/ano</b><span>preço do clube da Tatiana Feltrin (12 livros)</span></div>
+    </div>
+  </div></header>
+</div>
+
+<main>
+<section><div class="wrap">
+  <p class="eyebrow">Comparativo geral</p>
+  <h2>Números lado a lado</h2>
+  <p>Curtidas e comentários são médias dos posts mais recentes de cada perfil (amostra de 3 a 8 posts, de 19/11 a 13/12/2026). Engajamento = (curtidas + comentários) ÷ seguidores. Não temos acesso a alcance e salvamentos de contas de terceiros.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Perfil</th><th>Seguidores</th><th>Posts</th><th>Formato que mais aparece</th><th>Média de curtidas</th><th>Média de comentários</th><th>Engajamento</th><th>Comunidade / produto</th><th>Anúncios encontrados</th></tr></thead>
+    <tbody>
+      <tr class="daisy"><td><b>@daisygouveiaoficial</b></td><td>84,1 mil</td><td>7.639</td><td>Reels, ~9 posts/semana</td><td>25 a 100 (pico de 1.972)</td><td>baixo</td><td><b>≈ 0,1%</b></td><td>Passaporte Literário (assinatura Instagram, R$ 7,90) em lançamento</td><td>607 impulsionamentos no histórico; 1 reprovado em dez/2026</td></tr>
+      <tr><td><b>@leitor_oculto</b></td><td>155 mil</td><td>1.596</td><td>Reels de 60–90 s e carrosséis de lista, 1/dia</td><td>1.056</td><td>119</td><td><b>0,76%</b></td><td>Canal "Clube do Livro" e bate-papo no Linktree; link de compra</td><td>1 ativo desde 10/12 (resenha impulsionada)</td></tr>
+      <tr><td><b>@gab_negi</b></td><td>133 mil</td><td>476</td><td>Reels falados de 2,5 a 3,7 min, 1/dia</td><td>801</td><td>45</td><td><b>0,64%</b></td><td>Clube do livro no Telegram, lista anual 2027 fixada</td><td>nenhum pela busca</td></tr>
+      <tr><td><b>@roberto.menegat</b></td><td>109 mil</td><td>895</td><td>Carrosséis com pergunta e reels de 40–70 s, 1/dia</td><td>238</td><td>18</td><td><b>0,24%</b></td><td>Não tem; vende publicidade (e-mail de agência na bio)</td><td>1 ativo desde 11/12; 1 de out/2026 sem rótulo obrigatório</td></tr>
+      <tr><td><b>@tatianafeltrin</b></td><td>241 mil</td><td>2.787</td><td>Reels convidando para o clube + fotos pessoais</td><td>2.466</td><td>47</td><td><b>1,04%</b></td><td>Clubão Ano 4 (12 livros, R$ 755 ou 12× R$ 78,08), curso de mitologia, masterclass</td><td>~14 (pré-inscrição grátis e inscrições abertas, nov–dez)</td></tr>
+      <tr><td><b>@lerantesdemorrer</b></td><td>169 mil</td><td>3.340</td><td>Posts espaçados, pessoais; foco no YouTube</td><td>1.758</td><td>37</td><td><b>1,06%</b></td><td>YouTube, podcast e Apoia.se</td><td>nenhum próprio pela busca</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px">Engajamento da Daisy estimado a partir da amostra de novembro/dezembro já analisada (curtidas típicas entre 25 e 100 sobre 84,1 mil seguidores).</p>
+
+  <div class="chart" role="img" aria-label="Engajamento por post: Lubrano 1,06%, Tatiana 1,04%, Leitor Oculto 0,76%, Gab 0,64%, Roberto 0,24%, Daisy cerca de 0,1%">
+    <div class="row"><span>@lerantesdemorrer</span><div class="track"><div class="fill" style="width:88.3%"></div></div><span class="v">1,06%</span></div>
+    <div class="row"><span>@tatianafeltrin</span><div class="track"><div class="fill" style="width:86.7%"></div></div><span class="v">1,04%</span></div>
+    <div class="row"><span>@leitor_oculto</span><div class="track"><div class="fill" style="width:63.3%"></div></div><span class="v">0,76%</span></div>
+    <div class="row"><span>@gab_negi</span><div class="track"><div class="fill" style="width:53.3%"></div></div><span class="v">0,64%</span></div>
+    <div class="row"><span>@roberto.menegat</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="v">0,24%</span></div>
+    <div class="row d"><span><b>Daisy</b></span><div class="track"><div class="fill" style="width:8.3%"></div></div><span class="v">≈0,1%</span></div>
+    <div class="axis"><span></span><div><span>0%</span><span>0,6%</span><span>1,2%</span></div><span></span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Perfil a perfil</p>
+  <h2>O que cada um faz e o que não faz</h2>
+  <p>Os cinco perfis já são seguidos pela Daisy. Para cada um, separamos o que funciona, o que falta e o que pode ser adaptado.</p>
+  <div class="prof">
+
+    <article class="p">
+      <div class="ph"><h3>@leitor_oculto · Leitor Oculto</h3><span class="h">155 mil seguidores · 1.596 posts · indicado pela Daisy</span></div>
+      <p class="quote">Bio: "Resenhas diretas (sem spoiler) · Para quem tem rotina corrida e quer ler mais · Só livros que valem seu tempo · Clube, canais e links"</p>
+      <div class="g2">
+        <div><h4>O que faz</h4><ul>
+          <li>Nicho fechado: suspense e thriller. Quem chega sabe o que vai receber.</li>
+          <li>Títulos em caixa alta com promessa ou alerta: "NÃO ESCOLHA O SEU PRÓXIMO SUSPENSE ANTES DE LER ISSO".</li>
+          <li>Listas em série: "5 livros que me fizeram perder o sono, parte 2" teve 1.483 curtidas e 164 comentários.</li>
+          <li>Maior proporção de comentários da amostra (11% das curtidas): sempre fecha com pergunta.</li>
+          <li>Linktree com canal "Clube do Livro", grupo de bate-papo, link de compra (afiliado), TikTok, Skoob e lista de desejos.</li>
+        </ul></div><div><h4>Aceleradores</h4><ul>
+          <li>Destaques de 8 editoras (Aleph, Trama, Avec, Excelsior, Astral Cultural, Cia das Letras, Harper Collins, Faro) e um destaque "PARCERIA".</li>
+          <li>Posts em collab com editora (Astral Cultural).</li>
+          <li>Impulsiona a resenha que já performou no orgânico (anúncio ativo desde 10/12, mesmo texto do post de 09/12 com 1.687 curtidas).</li>
+        </ul><h4 style="margin-top:10px">O que não faz</h4><ul>
+          <li>Não mostra a pessoa: o perfil é anônimo. A Daisy tem a vantagem do rosto e da voz.</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="p">
+      <div class="ph"><h3>@gab_negi · Gabriela Neves</h3><span class="h">133 mil seguidores · 476 posts · indicada pela Daisy</span></div>
+      <p class="quote">Bio: "Tô aqui para te fazer ler mais livros… e ver mais filmes. Sua musa fitness nos stories" + link do Telegram</p>
+      <div class="g2">
+        <div><h4>O que faz</h4><ul>
+          <li>Promessa em uma frase, com humor. A bio já diz o que o seguidor ganha.</li>
+          <li>Reels longos (2,5 a 3,7 min), falando para a câmera, como conversa. Livros e filmes no mesmo perfil.</li>
+          <li>Comunidade com nome ("Gabiversers") e clube no Telegram.</li>
+          <li>Post fixado com a lista do clube de 2027: 1.502 curtidas e 122 comentários, o melhor da amostra.</li>
+          <li>Poucos posts no total (476) e cada um rende bem: qualidade acima de volume.</li>
+        </ul></div><div><h4>Aceleradores</h4><ul>
+          <li>Anúncio da lista anual cria data marcada e motivo para seguir.</li>
+          <li>Destaques simples: Clube, viagem, apresentação.</li>
+        </ul><h4 style="margin-top:10px">O que não faz</h4><ul>
+          <li>Não encontramos anúncios na Biblioteca.</li>
+          <li>Não usa carrossel com frequência nem ganchos escritos na capa.</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="p">
+      <div class="ph"><h3>@roberto.menegat · Alan Roberto Menegat</h3><span class="h">109 mil seguidores · 895 posts · indicado pela Daisy</span></div>
+      <p class="quote">Bio: "Escritor · publicidade: e-mail de agência · Leitor em tempo integral · Médico nas horas vagas · Escritor nos períodos de euforia"</p>
+      <div class="g2">
+        <div><h4>O que faz</h4><ul>
+          <li>Carrossel com pergunta é o formato que mais rende: "Qual livro mais destruiu você emocionalmente?" (618 curtidas) e "livros que causam discórdia" (364 curtidas, 66 comentários).</li>
+          <li>Reels de 40 a 70 s têm desempenho bem menor (49 a 105 curtidas).</li>
+          <li>Enquete no post ("vota aí se dezembro começa com livro brasileiro ou português").</li>
+          <li>Posta todo dia.</li>
+        </ul></div><div><h4>Aceleradores</h4><ul>
+          <li>Destaques de editoras (Record, Intrínseca, Cia das Letras, VIDA) e comentários de editoras nos posts (DarkSide).</li>
+          <li>Collab com @todavialivros. Publicidade agenciada.</li>
+          <li>Anúncio ativo desde 11/12: "E se o livro publicado no ano em que você nasceu estiver esperando por você até hoje?".</li>
+        </ul><h4 style="margin-top:10px">O que não faz</h4><ul>
+          <li>Não tem clube nem produto próprio. Engajamento baixo para o tamanho (0,24%).</li>
+          <li>Um anúncio de outubro saiu do ar por falta do rótulo obrigatório, o mesmo tipo de problema que a Daisy teve.</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="p">
+      <div class="ph"><h3>@tatianafeltrin · Tatiana Feltrin</h3><span class="h">241 mil seguidores · 2.787 posts · <span class="pill">escolhido por nós</span></span></div>
+      <p class="quote">Bio: "TLT – Ligando livros às pessoas" + canal no YouTube. Por que escolhemos: é o modelo mais parecido com o Passaporte Literário (clube pago, curadoria, encontros).</p>
+      <div class="g2">
+        <div><h4>O que faz</h4><ul>
+          <li>Clubão Ano 4: 12 livros no ano, R$ 755 à vista ou 12× R$ 78,08. Também vende curso de mitologia e masterclass.</li>
+          <li>Reels curtos que convidam para o clube: "Excelente pergunta :) Venha ler com a gente" teve 3.997 curtidas e mais de 300 compartilhamentos.</li>
+          <li>Mistura conteúdo do clube com vida pessoal (foto de viagem: 4.574 curtidas).</li>
+          <li>Apresenta cada livro do clube em um post próprio.</li>
+        </ul></div><div><h4>Aceleradores e anúncios</h4><ul>
+          <li>Funil de lançamento na Biblioteca de Anúncios (~14 anúncios): <b>pré-inscrição gratuita</b> de 06 a 13/11, depois <b>inscrições abertas</b> de 16/11 a 07/12.</li>
+          <li>YouTube é o canal principal; o Instagram leva para o site.</li>
+        </ul><h4 style="margin-top:10px">O que não faz</h4><ul>
+          <li>Pouca pergunta no texto: comentários baixos (1,9% das curtidas).</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="p">
+      <div class="ph"><h3>@lerantesdemorrer · Isabella Lubrano</h3><span class="h">169 mil seguidores · 3.340 posts · <span class="pill">escolhido por nós</span></span></div>
+      <p class="quote">Bio: "Apaixonada por livros · USP e Cásper Líbero · Links dos conteúdos novos". Por que escolhemos: mediadora de leitura coletiva de clássicos, com autoridade construída fora do Instagram.</p>
+      <div class="g2">
+        <div><h4>O que faz</h4><ul>
+          <li>O Instagram é vitrine do YouTube, do podcast e do Apoia.se.</li>
+          <li>Posta pouco; os posts pessoais e de família rendem mais (2.360 e 2.668 curtidas).</li>
+          <li>Destaques organizados por livro (Moby Dick, Emma, Buddenbrook…): funcionam como biblioteca de resenhas.</li>
+          <li>Collab com podcast (Os Três Elementos).</li>
+        </ul></div><div><h4>O que não faz</h4><ul>
+          <li>Não encontramos anúncios próprios.</li>
+          <li>Instagram com ritmo irregular; o crescimento vem do YouTube.</li>
+        </ul></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Padrões</p>
+  <h2>O que os perfis que engajam têm em comum</h2>
+  <div class="pat">
+    <div><b>1. Promessa clara na bio</b>"Te fazer ler mais livros", "só livros que valem seu tempo", "ligando livros às pessoas". A bio responde por que seguir.</div>
+    <div><b>2. Comunidade com nome e endereço</b>Clubão, Gabiversers, canal Clube do Livro. O link da bio leva para entrar em algo, não só para ler.</div>
+    <div><b>3. Pergunta no fim de cada post</b>Os posts com mais comentários terminam com pergunta direta ou enquete.</div>
+    <div><b>4. Gancho escrito na capa</b>Título curto em letra grande, com curiosidade, alerta ou número. O rosto sozinho não segura o scroll.</div>
+    <div><b>5. Editoras como prova de autoridade</b>Destaques com o nome de cada editora parceira e posts em collab. Isso atrai mais parcerias.</div>
+    <div><b>6. Anúncio com um objetivo só</b>Impulsionar o post que já funcionou ou fazer o funil do clube (pré-inscrição → abertura). Não impulsionar tudo.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Sorteios: não encontramos sorteios nos posts recentes dos cinco perfis. Os aceleradores que aparecem são collabs com editoras, listas anuais e clube.</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Diagnóstico da Daisy</p>
+  <h2>A Daisy posta tanto quanto eles, mas cada post rende menos</h2>
+  <div class="diag">
+    <p><b>Volume não é o problema.</b> São cerca de 9 posts por semana, ritmo parecido com Leitor Oculto, Gab e Roberto. A média de 25 a 100 curtidas em 84,1 mil seguidores mostra que o post não está segurando quem passa pelo feed.</p>
+    <p><b>Anúncio sem foco.</b> Foram 607 impulsionamentos no histórico. Os concorrentes usam poucos anúncios com objetivo definido. Em dezembro, um anúncio foi reprovado por mencionar marca sem o rótulo de parceria paga.</p>
+    <p><b>O ativo que eles não têm.</b> A Daisy é escritora e mediadora de clube de leitura com rosto, voz e o Passaporte Literário. Leitor Oculto é anônimo, Roberto não tem produto e Gab não tem curadoria paga. O caminho mais próximo é o da Tatiana: comunidade paga, com lançamento organizado.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Recomendações para o perfil</p>
+  <h2>Sete ajustes no Instagram, sem compromisso</h2>
+  <div class="recs">
+    <div class="rec"><div><b>Reescrever a bio com promessa + convite</b>Três linhas: quem ela é (escritora e mediadora de clube de leitura), o que o seguidor ganha (ex.: "Leio com você, um livro por vez") e o convite para o Passaporte Literário. Link para uma página única com Passaporte, clube e livros.<div class="why">Base: Gab, Leitor Oculto e Tatiana.</div></div></div>
+    <div class="rec"><div><b>Dar nome à comunidade</b>Um nome curto para quem lê junto com a Daisy, usado em legendas, lives e no Passaporte. Cria pertencimento e motivo para seguir.<div class="why">Base: "Gabiversers", "Clubão".</div></div></div>
+    <div class="rec"><div><b>Capa com gancho escrito em todo Reels</b>Frase de até 8 palavras nos 2 primeiros segundos, com curiosidade, alerta ou número ("3 livros para quem não termina nenhum").<div class="why">Base: títulos do Leitor Oculto.</div></div></div>
+    <div class="rec"><div><b>Dois carrosséis por semana com pergunta</b>Listas e perguntas abertas ("qual livro te mudou?"), fechando com uma pergunta direta. É o formato que mais gera comentário na amostra.<div class="why">Base: Roberto (carrossel rende 3 a 6 vezes mais que o reels dele) e Leitor Oculto.</div></div></div>
+    <div class="rec"><div><b>Séries com nome e número</b>"Parte 1, 2, 3" e quadros fixos por dia da semana fazem o seguidor voltar.<div class="why">Base: "5 livros que me fizeram perder o sono, parte 2".</div></div></div>
+    <div class="rec"><div><b>Trocar volume por qualidade</b>Passar de ~9 para 5 a 7 posts por semana e usar o tempo em capa, roteiro e resposta aos comentários na primeira hora.<div class="why">Base: Gab tem 476 posts e engaja seis vezes mais.</div></div></div>
+    <div class="rec"><div><b>Destaques de autoridade e collabs</b>Destaques: Passaporte, Clube, Editoras, Livros por tema, Sobre. Posts em collab com editoras, autores e outros perfis literários, inclusive lives conjuntas.<div class="why">Base: destaques de editoras de Roberto e Leitor Oculto.</div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Recomendações para campanhas</p>
+  <h2>Menos anúncios, cada um com um objetivo</h2>
+  <div class="recs">
+    <div class="rec"><div><b>Impulsionar só o que já funcionou</b>Esperar 48 h. O post que passar da média orgânica recebe verba com objetivo de visitas ao perfil ou seguidores. No máximo 1 a 2 por semana.<div class="why">Base: Leitor Oculto impulsiona a resenha que já tinha 1.687 curtidas.</div></div></div>
+    <div class="rec"><div><b>Funil do Passaporte Literário em três etapas</b>(1) Lista de espera gratuita com um brinde simples (lista de leituras, aula curta); (2) abertura com prazo; (3) lembrete para quem engajou e não assinou.<div class="why">Base: anúncios da Tatiana, com pré-inscrição gratuita de 06 a 13/11 e inscrições abertas de 16/11 a 07/12.</div></div></div>
+    <div class="rec"><div><b>Rótulo de parceria paga sempre que citar marca</b>Qualquer menção a marca, loja ou editora em post impulsionado precisa do rótulo. Evita nova reprovação e restrição na conta.<div class="why">Base: o anúncio reprovado da Daisy e o anúncio do Roberto removido em outubro.</div></div></div>
+    <div class="rec"><div><b>Públicos por comportamento</b>Remarketing de quem assistiu 50% dos reels e de quem interagiu com o perfil; público semelhante a esses engajados; interesse em leitura e clubes do livro.<div class="why">Recomendação técnica The Ocean Blue.</div></div></div>
+    <div class="rec"><div><b>Medir custo por seguidor e por inscrição</b>Acompanhar custo por seguidor novo, visitas ao perfil, entradas na lista de espera e assinaturas do Passaporte. Pausar o que não converte em 7 dias.<div class="why">Recomendação técnica The Ocean Blue.</div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Como testar</p>
+  <h2>Plano de 90 dias</h2>
+  <div class="plan">
+    <div class="c"><span class="d">Dias 1 a 30 · até meados de jan/2027</span><ul><li>Nova bio, destaques e link único.</li><li>Nome da comunidade.</li><li>Capas com gancho em todos os reels.</li><li>2 carrosséis com pergunta por semana.</li><li>Parar impulsionamentos sem objetivo.</li></ul><span class="meta">Meta de teste: dobrar a média de comentários por post.</span></div>
+    <div class="c"><span class="d">Dias 31 a 60 · fev/2027</span><ul><li>Lista de espera gratuita do Passaporte com anúncio.</li><li>Primeira série com nome e número.</li><li>2 collabs com editoras ou autores.</li><li>Impulsionar só os posts acima da média.</li></ul><span class="meta">Meta de teste: engajamento por post acima de 0,3%.</span></div>
+    <div class="c"><span class="d">Dias 61 a 90 · mar/2027</span><ul><li>Abertura do Passaporte com prazo e lembrete.</li><li>Live conjunta com outro perfil literário.</li><li>Revisão do que funcionou e novo ciclo.</li></ul><span class="meta">Meta de teste: custo por seguidor e assinaturas medidos por campanha.</span></div>
+  </div>
+  <p class="note" style="margin-top:12px">As metas são sugestões de referência para o teste, não previsões de resultado.</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Metodologia e limites</p>
+  <h2>Como fizemos</h2>
+  <ul>
+    <li>Leitura dos perfis públicos no Instagram em 14/12/2026, sem curtir, seguir ou comentar.</li>
+    <li>Amostra dos posts mais recentes: 8 do Roberto, 6 do Leitor Oculto, 6 da Gab, 4 da Tatiana, 3 da Isabella (um deles é collab com podcast). Números mudam a cada hora.</li>
+    <li>Biblioteca de Anúncios da Meta pesquisada pelo nome de cada perfil. A busca por palavra-chave mostra só anúncios que citam o nome, então pode haver outros. A Biblioteca não mostra o valor investido.</li>
+    <li>Números da Daisy vêm da análise feita em dezembro neste mesmo projeto.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Fontes</p>
+  <h2>Onde conferir</h2>
+  <ul class="src">
+    <li>Perfis: <a href="https://www.instagram.com/leitor_oculto/" target="_blank" rel="noopener">@leitor_oculto</a>, <a href="https://www.instagram.com/gab_negi/" target="_blank" rel="noopener">@gab_negi</a>, <a href="https://www.instagram.com/roberto.menegat/" target="_blank" rel="noopener">@roberto.menegat</a>, <a href="https://www.instagram.com/tatianafeltrin/" target="_blank" rel="noopener">@tatianafeltrin</a>, <a href="https://www.instagram.com/lerantesdemorrer/" target="_blank" rel="noopener">@lerantesdemorrer</a></li>
+    <li><a href="https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=BR&q=Tatiana%20Feltrin&search_type=keyword_exact_phrase" target="_blank" rel="noopener">Biblioteca de Anúncios da Meta (exemplo: Tatiana Feltrin)</a></li>
+    <li><a href="https://new.tatianafeltrin.com.br/clube" target="_blank" rel="noopener">Clube de Literatura Tatiana Feltrin, Ano 4 (preço e livros)</a></li>
+    <li><a href="https://linktr.ee/leitor_oculto" target="_blank" rel="noopener">Linktree do Leitor Oculto</a></li>
+    <li><a href="https://sistemas.intercom.org.br/pdf/submissao/nacional/17/06272024085429667d52f597c5e.pdf" target="_blank" rel="noopener">Intercom 2024: leitura coletiva no canal Ler Antes de Morrer (700 mil inscritos na época)</a></li>
+  </ul>
+</div></section>
+</main>
+
+<img class="waves" src="ondas-rodape.jpg" alt="">
+<aside class="sig"><div class="wrap">
+  <div class="brand">
+    <img src="logo-branco.png" alt="The Ocean Blue">
+    <p class="eyebrow">Estratégia e criação</p>
+    <h2>DNA The Ocean Blue</h2>
+  </div>
+  <div>
+    <p class="tx">Esta análise compara o perfil da Daisy com cinco referências do nicho literário, a partir do que cada uma publica, de como o público responde e de como usa anúncios. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do comportamento do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <div class="pil">
+      <div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+      <div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam o estudo em campanhas, experiência e divulgação.</span></div>
+    </div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado  |  <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap"><span>Daisy Gouveia · análise de concorrentes</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+</body></html>
