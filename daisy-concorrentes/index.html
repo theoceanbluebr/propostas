@@ -89,6 +89,24 @@ li{max-width:70ch}
 .plan .c .d{font-weight:700;color:var(--c2)}
 .plan .meta{font-size:.88rem;background:var(--card);border-radius:8px;padding:8px 10px}
 .src li{font-size:.9rem;word-break:break-word}
+
+.feedwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:720px){.feedwrap{grid-template-columns:1fr}}
+.phone{border:1px solid var(--line);border-radius:22px;background:var(--bg);padding:12px;display:grid;gap:10px;max-width:300px;width:100%}
+.ig{display:flex;gap:10px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c3));flex:none;font-size:.95rem}
+.ig b{display:block;font-size:.92rem;line-height:1.2}
+.ig span{font-size:.75rem;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.t{aspect-ratio:4/5;border-radius:4px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;font-size:.6rem;line-height:1.2;font-weight:700;overflow:hidden;color:#fff;position:relative;min-width:0}
+.t.r{background:#3D739F}.t.c{background:#17324A}.t.f{background:#7A8C9E}
+.t .k{font-size:.55rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8;font-weight:600}
+.t .x{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.t .l{font-variant-numeric:tabular-nums;font-size:.62rem}
+.t.top{outline:3px solid var(--hlb);outline-offset:-3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.75rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.go{display:inline-block;font-size:.85rem;font-weight:700;text-decoration:none;border:1px solid var(--c1);border-radius:99px;padding:5px 12px;color:var(--c2);justify-self:start}
 a{color:var(--c2)}
 .waves{display:block;width:100%;height:90px;object-fit:cover}
 .sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
@@ -163,12 +181,12 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 <section><div class="wrap">
   <p class="eyebrow">Perfil a perfil</p>
   <h2>O que cada um faz e o que não faz</h2>
-  <p>Os cinco perfis já são seguidos pela Daisy. Para cada um, separamos o que funciona, o que falta e o que pode ser adaptado.</p>
+  <p>Os cinco perfis já são seguidos pela Daisy. Para cada um, mostramos o feed recente em esquema (formato, gancho real do post e curtidas em 14/12/2026), com o mais curtido em destaque, e separamos o que funciona, o que falta e o que pode ser adaptado.</p>
   <div class="prof">
 
     <article class="p">
       <div class="ph"><h3>@leitor_oculto · Leitor Oculto</h3><span class="h">155 mil seguidores · 1.596 posts · indicado pela Daisy</span></div>
-      <p class="quote">Bio: "Resenhas diretas (sem spoiler) · Para quem tem rotina corrida e quer ler mais · Só livros que valem seu tempo · Clube, canais e links"</p>
+      <div class="feedwrap"><div class="phone"><div class="ig"><div class="av" aria-hidden="true">LO</div><div><b>@leitor_oculto</b><span>Leitor Oculto · 155 mil · 1.596 posts</span></div></div><div class="grid3"><div class="t r"><span class="k">Reels</span><span class="x">NÃO ESCOLHA O SEU PRÓXIMO SUSPENSE ANTES DE LER ISSO</span><span class="l">♥ 553</span></div><div class="t c"><span class="k">Carrossel</span><span class="x">5 LIVROS QUE ME FIZERAM PERDER O SONO — PARTE 2</span><span class="l">♥ 1.483</span></div><div class="t r"><span class="k">Reels</span><span class="x">6 LIVROS PARA PRESENTEAR QUEM AMA SUSPENSE</span><span class="l">♥ 1.006</span></div><div class="t c"><span class="k">Carrossel</span><span class="x">A POPULAÇÃO BRASILEIRA ESTÁ LENDO MAIS?</span><span class="l">♥ 814</span></div><div class="t r top"><span class="k">Reels</span><span class="x">A AUTORA ESCREVEU O PRÓPRIO CRIME E FICOU FAMOSA</span><span class="l">♥ 1.687</span></div><div class="t c"><span class="k">Carrossel</span><span class="x">5 LIVROS QUE EU NÃO INDICO PARA QUEM TEM MEDO DE SANGUE</span><span class="l">♥ 795</span></div></div><div class="legend"><span><i style="background:#3D739F"></i>Reels</span><span><i style="background:#17324A"></i>Carrossel</span><span><i style="background:#7A8C9E"></i>Foto</span><span><i style="background:var(--hlb)"></i>mais curtido</span></div></div><div style="display:grid;gap:10px;min-width:0"><p class="quote">Bio: "Resenhas diretas (sem spoiler) · Para quem tem rotina corrida e quer ler mais · Só livros que valem seu tempo · Clube, canais e links"</p>
       <div class="g2">
         <div><h4>O que faz</h4><ul>
           <li>Nicho fechado: suspense e thriller. Quem chega sabe o que vai receber.</li>
@@ -183,12 +201,12 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
         </ul><h4 style="margin-top:10px">O que não faz</h4><ul>
           <li>Não mostra a pessoa: o perfil é anônimo. A Daisy tem a vantagem do rosto e da voz.</li>
         </ul></div>
-      </div>
+      </div><a class="go" href="https://www.instagram.com/leitor_oculto/" target="_blank" rel="noopener">Abrir @leitor_oculto no Instagram</a></div></div>
     </article>
 
     <article class="p">
       <div class="ph"><h3>@gab_negi · Gabriela Neves</h3><span class="h">133 mil seguidores · 476 posts · indicada pela Daisy</span></div>
-      <p class="quote">Bio: "Tô aqui para te fazer ler mais livros… e ver mais filmes. Sua musa fitness nos stories" + link do Telegram</p>
+      <div class="feedwrap"><div class="phone"><div class="ig"><div class="av" aria-hidden="true">GN</div><div><b>@gab_negi</b><span>Gabriela Neves · 133 mil · 476 posts</span></div></div><div class="grid3"><div class="t r top"><span class="k">Reels</span><span class="x">Lista do Clube do Livro 2027 (fixado)</span><span class="l">♥ 1.502</span></div><div class="t r"><span class="k">Reels</span><span class="x">Os meus melhores filmes da vida</span><span class="l">♥ 529</span></div><div class="t r"><span class="k">Reels</span><span class="x">Relações familiares complexas: amo!</span><span class="l">♥ 702</span></div><div class="t r"><span class="k">Reels</span><span class="x">Dezembro tá no fim e eu esqueci de falar dos meus livros</span><span class="l">♥ 742</span></div><div class="t f"><span class="k">Foto</span><span class="x">Nosso último livro do ano</span><span class="l">♥ 136</span></div><div class="t r"><span class="k">Reels</span><span class="x">Filmes gostosinhos para o fim de semana</span><span class="l">♥ 1.194</span></div></div><div class="legend"><span><i style="background:#3D739F"></i>Reels</span><span><i style="background:#17324A"></i>Carrossel</span><span><i style="background:#7A8C9E"></i>Foto</span><span><i style="background:var(--hlb)"></i>mais curtido</span></div></div><div style="display:grid;gap:10px;min-width:0"><p class="quote">Bio: "Tô aqui para te fazer ler mais livros… e ver mais filmes. Sua musa fitness nos stories" + link do Telegram</p>
       <div class="g2">
         <div><h4>O que faz</h4><ul>
           <li>Promessa em uma frase, com humor. A bio já diz o que o seguidor ganha.</li>
@@ -203,12 +221,12 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
           <li>Não anuncia: a conta não aparece como anunciante na Biblioteca, nem pelo @ nem pelo nome.</li>
           <li>Não usa carrossel com frequência nem ganchos escritos na capa.</li>
         </ul></div>
-      </div>
+      </div><a class="go" href="https://www.instagram.com/gab_negi/" target="_blank" rel="noopener">Abrir @gab_negi no Instagram</a></div></div>
     </article>
 
     <article class="p">
       <div class="ph"><h3>@roberto.menegat · Alan Roberto Menegat</h3><span class="h">109 mil seguidores · 895 posts · indicado pela Daisy</span></div>
-      <p class="quote">Bio: "Escritor · publicidade: e-mail de agência · Leitor em tempo integral · Médico nas horas vagas · Escritor nos períodos de euforia"</p>
+      <div class="feedwrap"><div class="phone"><div class="ig"><div class="av" aria-hidden="true">RM</div><div><b>@roberto.menegat</b><span>Alan Roberto Menegat · 109 mil · 895 posts</span></div></div><div class="grid3"><div class="t c"><span class="k">Carrossel</span><span class="x">Vamos falar de livros que causam discórdia?</span><span class="l">♥ 364</span></div><div class="t r"><span class="k">Reels</span><span class="x">Quando a liberdade é proibida. até ler é coragem</span><span class="l">♥ 105</span></div><div class="t r"><span class="k">Reels</span><span class="x">Isabel Allende: A Palavra Mágica</span><span class="l">♥ 77</span></div><div class="t c top"><span class="k">Carrossel</span><span class="x">Qual livro mais destruiu você emocionalmente?</span><span class="l">♥ 618</span></div><div class="t r"><span class="k">Reels</span><span class="x">#tbt Luto Sem Medo</span><span class="l">♥ 60</span></div><div class="t c"><span class="k">Carrossel</span><span class="x">Sobre os Ossos dos Mortos: você já leu Tokarczuk?</span><span class="l">♥ 293</span></div></div><div class="legend"><span><i style="background:#3D739F"></i>Reels</span><span><i style="background:#17324A"></i>Carrossel</span><span><i style="background:#7A8C9E"></i>Foto</span><span><i style="background:var(--hlb)"></i>mais curtido</span></div></div><div style="display:grid;gap:10px;min-width:0"><p class="quote">Bio: "Escritor · publicidade: e-mail de agência · Leitor em tempo integral · Médico nas horas vagas · Escritor nos períodos de euforia"</p>
       <div class="g2">
         <div><h4>O que faz</h4><ul>
           <li>Carrossel com pergunta é o formato que mais rende: "Qual livro mais destruiu você emocionalmente?" (618 curtidas) e "livros que causam discórdia" (364 curtidas, 66 comentários).</li>
@@ -223,12 +241,12 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
           <li>Não tem clube nem produto próprio. Engajamento baixo para o tamanho (0,24%).</li>
           <li>Um anúncio de outubro saiu do ar por falta do rótulo obrigatório, o mesmo tipo de problema que a Daisy teve.</li>
         </ul></div>
-      </div>
+      </div><a class="go" href="https://www.instagram.com/roberto.menegat/" target="_blank" rel="noopener">Abrir @roberto.menegat no Instagram</a></div></div>
     </article>
 
     <article class="p">
       <div class="ph"><h3>@tatianafeltrin · Tatiana Feltrin</h3><span class="h">241 mil seguidores · 2.787 posts · <span class="pill">escolhido por nós</span></span></div>
-      <p class="quote">Bio: "TLT – Ligando livros às pessoas" + canal no YouTube. Por que escolhemos: é o modelo mais parecido com o Passaporte Literário (clube pago, curadoria, encontros).</p>
+      <div class="feedwrap"><div class="phone"><div class="ig"><div class="av" aria-hidden="true">TF</div><div><b>@tatianafeltrin</b><span>Tatiana Feltrin · 241 mil · 2.787 posts</span></div></div><div class="grid3"><div class="t r"><span class="k">Reels</span><span class="x">Inscreva-se já no Clubão Ano 4!</span><span class="l">♥ 796</span></div><div class="t r"><span class="k">Reels</span><span class="x">Ópera dos mortos. um dos livraços do Clubão</span><span class="l">♥ 495</span></div><div class="t f top"><span class="k">Foto</span><span class="x">Atravessando a Brooklyn Bridge</span><span class="l">♥ 4.574</span></div><div class="t r"><span class="k">Reels</span><span class="x">Excelente pergunta :) Venha ler com a gente!</span><span class="l">♥ 3.997</span></div></div><div class="legend"><span><i style="background:#3D739F"></i>Reels</span><span><i style="background:#17324A"></i>Carrossel</span><span><i style="background:#7A8C9E"></i>Foto</span><span><i style="background:var(--hlb)"></i>mais curtido</span></div></div><div style="display:grid;gap:10px;min-width:0"><p class="quote">Bio: "TLT – Ligando livros às pessoas" + canal no YouTube. Por que escolhemos: é o modelo mais parecido com o Passaporte Literário (clube pago, curadoria, encontros).</p>
       <div class="g2">
         <div><h4>O que faz</h4><ul>
           <li>Clubão Ano 4: 12 livros no ano, R$ 755 à vista ou 12× R$ 78,08. Também vende curso de mitologia e masterclass.</li>
@@ -242,12 +260,12 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
         </ul><h4 style="margin-top:10px">O que não faz</h4><ul>
           <li>Pouca pergunta no texto: comentários baixos (1,9% das curtidas).</li>
         </ul></div>
-      </div>
+      </div><a class="go" href="https://www.instagram.com/tatianafeltrin/" target="_blank" rel="noopener">Abrir @tatianafeltrin no Instagram</a></div></div>
     </article>
 
     <article class="p">
       <div class="ph"><h3>@lerantesdemorrer · Isabella Lubrano</h3><span class="h">169 mil seguidores · 3.340 posts · <span class="pill">escolhido por nós</span></span></div>
-      <p class="quote">Bio: "Apaixonada por livros · USP e Cásper Líbero · Links dos conteúdos novos". Por que escolhemos: mediadora de leitura coletiva de clássicos, com autoridade construída fora do Instagram.</p>
+      <div class="feedwrap"><div class="phone"><div class="ig"><div class="av" aria-hidden="true">LM</div><div><b>@lerantesdemorrer</b><span>Isabella Lubrano · 169 mil · 3.340 posts</span></div></div><div class="grid3"><div class="t f top"><span class="k">Foto</span><span class="x">Toda natalina ela (foto de família)</span><span class="l">♥ 2.668</span></div><div class="t r"><span class="k">Reels</span><span class="x">O Natal aqui é animado</span><span class="l">♥ 2.360</span></div><div class="t r"><span class="k">Reels</span><span class="x">Collab com podcast: real ou artificial?</span><span class="l">♥ 247</span></div></div><div class="legend"><span><i style="background:#3D739F"></i>Reels</span><span><i style="background:#17324A"></i>Carrossel</span><span><i style="background:#7A8C9E"></i>Foto</span><span><i style="background:var(--hlb)"></i>mais curtido</span></div></div><div style="display:grid;gap:10px;min-width:0"><p class="quote">Bio: "Apaixonada por livros · USP e Cásper Líbero · Links dos conteúdos novos". Por que escolhemos: mediadora de leitura coletiva de clássicos, com autoridade construída fora do Instagram.</p>
       <div class="g2">
         <div><h4>O que faz</h4><ul>
           <li>O Instagram é vitrine do YouTube, do podcast e do Apoia.se.</li>
@@ -258,7 +276,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
           <li>Não tem anúncios na Biblioteca: a página "Ler Antes de Morrer" está cadastrada como anunciante, mas sem nenhum anúncio listado.</li>
           <li>Instagram com ritmo irregular; o crescimento vem do YouTube.</li>
         </ul></div>
-      </div>
+      </div><a class="go" href="https://www.instagram.com/lerantesdemorrer/" target="_blank" rel="noopener">Abrir @lerantesdemorrer no Instagram</a></div></div>
     </article>
   </div>
 </div></section>
