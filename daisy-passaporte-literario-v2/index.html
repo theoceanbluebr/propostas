@@ -222,345 +222,150 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 .slides small{font-size:.78rem;font-weight:600;color:var(--wine)}
 .slides p{font-size:.93rem}
 mark{background:#FFE58F;color:var(--ink);padding:0 3px;border-radius:3px}
+#carimbo .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:640px){#carimbo .grid3{grid-template-columns:1fr 1fr}}
+#carimbo .grid3 figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px}
+#carimbo .grid3 img{width:100%;height:auto;border-radius:8px;display:block}
+#carimbo figcaption{font-size:.86rem}#carimbo figcaption b{display:block}
 </style></head><body>
 
-<header class="top"><div class="wrap"><span class="mark">Daisy Gouveia</span><span>Passaporte Literário · plano executável · versão 2</span></div></header>
-<nav class="nav wrap" aria-label="Seções"><a href="#status">Status</a><a href="#atualizacoes">O que muda</a><a href="#opiniao">Responder</a><a href="#ano">2027 por países</a><a href="#decisoes">Ficha</a><a href="#gravacao">Gravação 15/12</a><a href="#cronograma">Cronograma</a><a href="#pautas">Pautas</a><a href="#dossie">Dossiê</a><a href="#live">Roteiro da live</a><a href="#carimbo">Carimbos</a><a href="#textos">Textos prontos</a><a href="#divulgacao">Divulgação</a><a href="#quem">Quem faz o quê</a><a href="#pendencias">Pendências</a><a href="#capa">Capa</a></nav>
+<header class="top"><div class="wrap"><span class="mark">Daisy Gouveia</span><span>Passaporte Literário · versão 2</span></div></header>
+<nav class="nav wrap" aria-label="Seções"><a href="#atualizacoes">O que muda</a><a href="#gravacao">Gravação 15/12</a><a href="#cronograma">Cronograma</a><a href="#dossie">Dossiê</a><a href="#carimbo">Artes</a><a href="#textos">Textos</a><a href="#pendencias">Pendências</a></nav>
 
 <main>
 <div class="hero"><div class="wrap">
   <p class="kick">Versão 2 · com as sugestões da Daisy de 14/12</p>
   <h1>Passaporte Literário 2027: <em>um país por trimestre, começando pelo Brasil</em></h1>
-  <p class="lead">Esta versão junta o plano aprovado em 08/12 com o que a Daisy enviou em 14/12: os livros novos, o plano de leitura de Quando, o conteúdo do canal e os vídeos para atrair assinantes. A Daisy e a Letícia criam os materiais. A The Ocean orienta o caminho, revisa e corrige ao longo da viagem.</p>
   <div class="route">
-    <div class="stop"><div class="cover c1"><small>Carla Madeira</small><b>Quando</b><small>Record</small></div><div><span>Janeiro · live 26/01</span><h3>O que a gente cala pesa mais</h3><p>O lançamento mais visceral da autora mais lida do país.</p></div></div>
-    <div class="stop"><div class="cover c2"><small>Mariana Salomão Carrara</small><b>Não fossem as sílabas do sábado</b><small>&nbsp;</small></div><div><span>Fevereiro · live 23/02</span><h3>Baixar o volume</h3><p>Uma amizade que nasce no meio do luto.</p></div></div>
-    <div class="stop"><div class="cover c3"><small>Eliana Alves Cruz</small><b>Meridiana</b><small>Companhia das Letras</small></div><div><span>Março · live 30/03</span><h3>Três gerações de uma família</h3><p>Vencedor do Jabuti 2026, lido junto pela primeira vez.</p></div></div>
+    <div class="stop"><div class="cover c1"><small>Carla Madeira</small><b>Quando</b><small>Record</small></div><div><span>Janeiro · live 26/01, 15h</span><h3>Quando</h3><p>Carla Madeira</p></div></div>
+    <div class="stop"><div class="cover c2"><small>Mariana Salomão Carrara</small><b>Não fossem as sílabas do sábado</b><small>&nbsp;</small></div><div><span>Fevereiro · live 23/02, 15h</span><h3>Não fossem as sílabas do sábado</h3><p>Mariana Salomão Carrara</p></div></div>
+    <div class="stop"><div class="cover c3"><small>Eliana Alves Cruz</small><b>Meridiana</b><small>Companhia das Letras</small></div><div><span>Março · live 30/03, 15h</span><h3>Meridiana</h3><p>Eliana Alves Cruz</p></div></div>
   </div>
-</div></div>
-
-<section id="status" style="border-top:0;padding-block:0 30px"><div class="wrap">
-  <div class="pend" style="background:#FFF3C4;border:1px solid #E7C75A">
-    <b>Status: rascunho para confirmar na reunião de 15/12, às 11h.</b> Esta página considera que a Daisy confirma os três pontos: a troca dos livros, a lista de gravação de 15/12 e o ritmo de 2 conteúdos fixos por semana. A <a href="https://propostas.theoceanblue.com.br/daisy-passaporte-literario/">versão 1</a> continua no ar, sem alterações, até a confirmação.
-  </div>
-</div></section>
-
-<div class="who-bar" id="opiniao"><div class="wrap">
-  <h2>Leiam e respondam em cada parte</h2>
-  <p>Em cada data do cronograma e no fim de cada parte há um quadro de resposta. Marquem se entenderam, se não entenderam ou se está aprovado, e escrevam dúvidas, ajustes ou sugestões. Cada resposta chega direto para a The Ocean, marcada como versão 2.</p>
-  <div class="opts3" role="radiogroup" aria-label="Quem está respondendo"><span style="align-self:center;font-weight:600">Quem está respondendo?</span>
-    <label><input type="radio" name="quem" value="Daisy"> Daisy</label>
-    <label><input type="radio" name="quem" value="Letícia"> Letícia</label>
-    <label><input type="radio" name="quem" value="Daisy e Letícia"> As duas juntas</label>
-  </div>
-  <p class="prog" id="fbprog"></p>
+  <p class="cap">Depois: França (abr a jun), Espanha (jul a set) e Itália (out a dez), com os livros que a Daisy enviou.</p>
+  <div class="pend" style="background:#FFF3C4;border:1px solid #E7C75A"><b>Rascunho para confirmar na reunião de 15/12, às 11h.</b> A <a href="https://propostas.theoceanblue.com.br/daisy-passaporte-literario/">versão 1</a> continua no ar até a confirmação.</div>
 </div></div>
 
 <section class="capa" id="atualizacoes"><div class="wrap">
-  <p class="kick">Da versão 1 para a versão 2</p>
-  <h2>O que muda no plano</h2>
+  <h2>O que muda</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Item</th><th>Versão 1 (08/12)</th><th>Versão 2 (14/12)</th><th>Origem</th></tr></thead>
+    <thead><tr><th>Item</th><th>Antes (08/12)</th><th>Agora (14/12)</th></tr></thead>
     <tbody>
-      <tr><td><b>Conceito</b></td><td>Rota 1 · Vozes femininas</td><td>Um país por trimestre: Brasil, França, Espanha e Itália</td><td>"Um passaporte que não exige visto"</td></tr>
-      <tr><td><b>Livros de jan a mar</b></td><td>A Hora da Estrela, Paixão Simples, As Mulheres-Leão de Teerã</td><td>Quando, Não fossem as sílabas do sábado, Meridiana</td><td>"Um passaporte que não exige visto"</td></tr>
-      <tr><td><b>Início da leitura</b></td><td>07/01</td><td>01/01, com o plano de leitura por semana</td><td>PDF "Quando"</td></tr>
-      <tr><td><b>Conteúdo por semana</b></td><td>1 kit por semana</td><td>2 conteúdos fixos (vídeo e carrossel) e extras quando der tempo</td><td>PDF "Quando" + proposta The Ocean</td></tr>
-      <tr><td><b>Gravação de 15/12</b></td><td>Vídeos de Clarice e spoiler</td><td>3 vídeos abertos e 2 vídeos do canal sobre Quando</td><td>PDFs "Vídeos" e "Para o canal"</td></tr>
-      <tr><td><b>Carrossel da semana 1</b></td><td>Não havia</td><td>Dossiê Carla Madeira, feito pelo Giovani, com 2 correções</td><td>PDF "Para o canal"</td></tr>
-      <tr><td><b>Carimbos e certificado</b></td><td>Rota 1 · Vozes femininas</td><td>Carimbo Brasil · 1º trimestre, com os 3 livros novos</td><td>Refeitos pela The Ocean</td></tr>
-      <tr><td><b>Capa do Passaporte</b></td><td>"Rota 1 · Vozes femininas"</td><td>"2027 · Um país por trimestre"</td><td>Refeita pela The Ocean</td></tr>
-      <tr><td><b>Abril</b></td><td>Rota 2 votada pelas assinantes</td><td>França: Três, de Valérie Perrin</td><td>"Um passaporte que não exige visto"</td></tr>
+      <tr><td><b>Conceito</b></td><td>Rota Vozes femininas</td><td>Um país por trimestre</td></tr>
+      <tr><td><b>Livros</b></td><td>A Hora da Estrela, Paixão Simples, Mulheres-Leão de Teerã</td><td>Quando, Não fossem as sílabas do sábado, Meridiana</td></tr>
+      <tr><td><b>Início da leitura</b></td><td>07/01</td><td>01/01</td></tr>
+      <tr><td><b>Conteúdo</b></td><td>1 kit por semana</td><td>2 fixos por semana (vídeo e carrossel) + extras</td></tr>
+      <tr><td><b>Artes</b></td><td>Carimbos "Rota 1"</td><td>Carimbos "Brasil · 1º trimestre" e capa nova</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">Continuam iguais: assinatura de R$ 7,90, lives às 15h na última terça do mês (26/01, 23/02 e 30/03), gravação às terças, sem livro autografado, a Daisy faz as boas-vindas de 30/12 a 06/01 e as gravações retomam em 07/01.</p>
-</div></section>
-
-<section id="ano"><div class="wrap">
-  <p class="kick">A viagem de 2027</p>
-  <h2>Quatro países, doze livros</h2>
-  <p class="intro">A cada três meses o canal carimba um novo país, com três leituras contemporâneas que mostram faces diferentes daquela cultura. A viagem começa em casa, pelo Brasil atual. Lista enviada pela Daisy.</p>
-  <div class="countries">
-    <div class="ct"><span>1º trimestre · jan a mar</span><h3>Brasil</h3><ol><li><b>Quando</b> · Carla Madeira</li><li><b>Não fossem as sílabas do sábado</b> · Mariana Salomão Carrara</li><li><b>Meridiana</b> · Eliana Alves Cruz</li></ol></div>
-    <div class="ct"><span>2º trimestre · abr a jun</span><h3>França</h3><ol><li><b>Três</b> · Valérie Perrin</li><li><b>Paixão Simples</b> · Annie Ernaux</li><li><b>A Elegância do Ouriço</b> · Muriel Barbery</li></ol></div>
-    <div class="ct"><span>3º trimestre · jul a set</span><h3>Espanha</h3><ol><li><b>A Sombra do Vento</b> · Carlos Ruiz Zafón</li><li><b>A Boa Sorte</b> · Rosa Montero</li><li><b>Pátria</b> · Fernando Aramburu</li></ol></div>
-    <div class="ct"><span>4º trimestre · out a dez</span><h3>Itália</h3><ol><li><b>O Colibri</b> · Sandro Veronesi</li><li><b>A Amiga Genial</b> · Elena Ferrante</li><li><b>Caderno Proibido</b> · Alba de Céspedes</li></ol></div>
-  </div>
-  <p class="cap">Paixão Simples, que estava em fevereiro na versão 1, passa para maio, no trimestre da França.</p>
-</div></section>
-
-<section id="decisoes"><div class="wrap">
-  <p class="kick">O que está decidido</p>
-  <h2>A ficha do Passaporte</h2>
-  <div class="scroll"><table class="facts"><tbody>
-    <tr><td>Plataforma</td><td>Assinatura do Instagram, já ativa. Canal fechado (chat de assinantes) para os conteúdos e um grupo de avisos no WhatsApp.</td></tr>
-    <tr><td>Preço</td><td>R$ 7,90 por mês, com revisão em julho de 2027.</td></tr>
-    <tr><td>Viagem 2027</td><td>Um país por trimestre: Brasil, França, Espanha e Itália, com 3 livros cada.</td></tr>
-    <tr><td>Conteúdo</td><td>Plano de leitura por semana, feito para cada livro. 2 conteúdos fixos por semana (um vídeo e um carrossel) e extras quando houver tempo: trechos lidos, caixinha de perguntas, entrevistas.</td></tr>
-    <tr><td>Live</td><td>Última terça do mês, às 15h: 30 minutos sobre a obra, 15 minutos de perguntas e o anúncio do próximo livro. 26/01, 23/02 e 30/03.</td></tr>
-    <tr><td>Gravação</td><td>Terças. Em 15/12, tudo o que sai até a primeira semana de janeiro. As gravações retomam em 07/01. Acervo com todas as lives para as assinantes ativas.</td></tr>
-    <tr><td>Produção e gestão</td><td>Daisy e Letícia. Carrosséis com o designer Giovani, via Daisy ou Letícia. A The Ocean orienta, estrutura e corrige, sem custo extra.</td></tr>
-    <tr><td>Benefício</td><td>Um carimbo por livro concluído e um certificado por país. Sem brinde físico.</td></tr>
-  </tbody></table></div>
+  <p class="cap">Continua igual: R$ 7,90 por mês, lives às 15h na última terça do mês (30 min sobre a obra + 15 min de perguntas), gravação às terças, boas-vindas da Daisy de 30/12 a 06/01.</p>
 </div></section>
 
 <section id="gravacao"><div class="wrap">
-  <p class="kick">Terça, 15/12 · antes da viagem da Daisy</p>
+  <p class="kick">Terça, 15/12</p>
   <h2>O que gravar amanhã</h2>
-  <p class="intro">A Daisy fica fora até 07/01. Esta gravação deixa pronto tudo o que sai no perfil aberto até o lançamento e as duas primeiras semanas do canal.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Vídeo</th><th>Onde aparece</th><th>Quando sai</th><th>Quem publica</th></tr></thead>
+    <thead><tr><th>Vídeo</th><th>Onde</th><th>Sai em</th></tr></thead>
     <tbody>
-      <tr><td><b>1. "Você já sentiu vontade de viajar sem fazer malas?"</b></td><td>Perfil aberto</td><td>22/12 · spoiler</td><td>Letícia</td></tr>
-      <tr><td><b>2. "Como assinar"</b> (a Letícia grava a tela do celular)</td><td>Perfil aberto e destaque "Passaporte"</td><td>29/12 · lançamento</td><td>Letícia</td></tr>
-      <tr><td><b>3. "Já está com seu passaporte? Livro na mão?"</b></td><td>Perfil aberto</td><td>02/01 · Quando nas mãos</td><td>Letícia</td></tr>
-      <tr><td><b>4. "Você já ouviu falar em engrama?"</b></td><td>Canal fechado</td><td>01/01 · semana 1</td><td>Letícia</td></tr>
-      <tr><td><b>5. "Por que a gente não consegue parar de ler Quando?"</b></td><td>Canal fechado</td><td>08/01 · semana 2</td><td>Letícia</td></tr>
-      <tr><td><b>6. Trecho lido</b>: a definição de engrama no início do livro</td><td>Canal fechado (extra)</td><td>03/01 · semana 1</td><td>Letícia</td></tr>
+      <tr><td><b>"Vontade de viajar sem fazer malas?"</b></td><td>Perfil aberto</td><td>22/12</td></tr>
+      <tr><td><b>"Como assinar"</b> (Letícia grava a tela)</td><td>Perfil aberto e destaque</td><td>29/12</td></tr>
+      <tr><td><b>"Livro na mão? Começamos com Quando"</b></td><td>Perfil aberto</td><td>02/01</td></tr>
+      <tr><td><b>"Você já ouviu falar em engrama?"</b></td><td>Canal fechado</td><td>01/01</td></tr>
+      <tr><td><b>"Por que a gente não consegue parar de ler Quando?"</b></td><td>Canal fechado</td><td>08/01</td></tr>
+      <tr><td><b>Trecho lido:</b> a definição de engrama</td><td>Canal fechado (extra)</td><td>03/01</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">Os roteiros dos vídeos 1, 3 e 4 foram escritos pela Daisy, e o do vídeo 2 é o da versão 1. Todos estão em <a href="#textos">Textos prontos</a>. O vídeo 5 segue o texto "Mais um vídeo para o meio da semana" do PDF "Para o canal".</p>
 </div></section>
 
 <section id="cronograma"><div class="wrap">
-  <p class="kick">Dia a dia</p>
-  <h2>Cronograma do trimestre Brasil</h2>
-  <div class="legend"><span class="w-d" style="font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px">Daisy</span><span class="w-l" style="font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px">Letícia</span><span class="w-o" style="font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px">The Ocean</span><span class="w-a" style="font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px">Assinantes</span></div>
-
-  <div class="month"><h3>Dezembro <small>gravação e anúncio</small></h3><ol class="days">
-    <li><div class="d">15/12<small>terça</small></div><div><b>Reunião às 11h e gravação</b><p>Confirmação desta versão. Depois, gravação dos 6 vídeos da lista acima. A Daisy ou a Letícia passam ao Giovani as correções do Dossiê Carla Madeira.</p><div class="who"><span class="w-d">Daisy</span><span class="w-l">Letícia</span><span class="w-o">The Ocean</span></div></div></li>
-    <li><div class="d">18/12<small>sexta</small></div><div><b>Materiais revisados</b><p>A The Ocean revisa os vídeos gravados, o carrossel do Giovani e as legendas, e devolve os ajustes. A Letícia agenda o que puder.</p><div class="who"><span class="w-l">Letícia</span><span class="w-o">The Ocean revisa</span></div></div></li>
-    <li><div class="d">22/12<small>terça</small></div><div><b>Spoiler no perfil aberto</b><p>Vídeo "viajar sem fazer malas". Convite para quem quiser já comprar Quando antes do Ano-Novo.</p><div class="who"><span class="w-l">Letícia</span></div></div></li>
-    <li><div class="d">29/12<small>terça</small></div><div><b>Lançamento</b><p>Post de lançamento com a capa do Passaporte e o anúncio de Quando. Stories com o vídeo "como assinar", depois fixado no destaque. Impulsionar este post.</p><div class="who"><span class="w-l">Letícia</span><span class="w-o">The Ocean indica o impulsionamento</span></div></div></li>
-    <li><div class="d">30/12 a 06/01<small>boas-vindas</small></div><div><b>Boas-vindas</b><p>A Daisy faz as chamadas de boas-vindas. A Letícia envia no chat a mensagem de boas-vindas com o plano de leitura de Quando.</p><div class="who"><span class="w-d">Daisy</span><span class="w-l">Letícia</span><span class="w-a">Assinantes</span></div></div></li>
+  <h2>Cronograma</h2>
+  <div class="month"><h3>Dezembro</h3><ol class="days">
+    <li><div class="d">15/12</div><div><b>Reunião e gravação</b><p>Correções do Dossiê passadas ao Giovani.</p></div></li>
+    <li><div class="d">22/12</div><div><b>Spoiler</b><p>Vídeo "viajar sem fazer malas" no perfil aberto.</p></div></li>
+    <li><div class="d">29/12</div><div><b>Lançamento</b><p>Post com a capa e o anúncio de Quando + vídeo "como assinar". Impulsionar.</p></div></li>
+    <li><div class="d">30/12 a 06/01</div><div><b>Boas-vindas</b><p>Chamadas da Daisy e plano de leitura no chat.</p></div></li>
   </ol></div>
-
-  <div class="month"><h3>Janeiro <small>Quando · Carla Madeira</small></h3><ol class="days">
-    <li><div class="d">01/01<small>sexta</small></div><div><b>Semana 1 · páginas 9 a 74</b><p>No canal: vídeo "Você já ouviu falar em engrama?" (fixo) e carrossel Dossiê Carla Madeira (fixo). Extra em 03/01: a Daisy lê a definição de engrama do início do livro.</p><div class="who"><span class="w-l">Letícia publica</span><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">02/01<small>sábado</small></div><div><b>Quando nas mãos</b><p>No perfil aberto: vídeo "Já está com seu passaporte? Livro na mão?". Ainda dá tempo de assinar e começar.</p><div class="who"><span class="w-l">Letícia</span></div></div></li>
-    <li><div class="d">07/01<small>quinta</small></div><div><b>Dia do Leitor e volta da gravação</b><p>No perfil aberto: 1 minuto do vídeo do engrama como amostra grátis, com o convite para assinar. A Daisy volta a gravar: semanas 3 e 4 de Quando e o bastidor de fevereiro.</p><div class="who"><span class="w-d">Daisy</span><span class="w-l">Letícia</span></div></div></li>
-    <li><div class="d">08/01<small>sexta</small></div><div><b>Semana 2 · por que a leitura prende tanto?</b><p>No canal: vídeo sobre o ritmo do livro (fixo) e carrossel "Os engramas" (fixo). Extra: pergunta "Qual memória te deu um nó na garganta?" e trechos lidos.</p><div class="who"><span class="w-l">Letícia</span><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">14/01<small>quinta</small></div><div><b>Semana 3 · o peso de Quando</b><p>No canal: carrossel comparativo dos 4 romances da autora (fixo) e vídeo de reflexão "Como está o peso do Quando na sua leitura?" (fixo). Extra: entrevistas relevantes da Carla Madeira.</p><div class="who"><span class="w-l">Letícia</span><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">21/01<small>quinta</small></div><div><b>Semana 4 · fim da leitura</b><p>No canal: vídeo "Coração apertado ou em paz? Como os fatos mudam o nosso julgamento" (fixo) e caixinha de perguntas para a live (fixo). Extra: a resenha da Daisy e a leitura dos trechos mais tocantes. Lembrete da live no grupo de avisos.</p><div class="who"><span class="w-l">Letícia</span><span class="w-a">Assinantes</span></div></div></li>
-    <li class="live"><div class="d">26/01<small>terça, 15h</small></div><div><b>Live 1 · Quando</b><p>30 minutos sobre a obra, 15 minutos de perguntas, carimbo de janeiro e anúncio de Não fossem as sílabas do sábado.</p></div></li>
-    <li><div class="d">27/01<small>quarta</small></div><div><b>Acervo e prova social</b><p>Gravação no acervo. No perfil aberto: stories de bastidores da live, sem entregar o conteúdo, com o botão de assinar. Enquete do carimbo no chat.</p><div class="who"><span class="w-l">Letícia</span></div></div></li>
+  <div class="month"><h3>Janeiro <small>Quando</small></h3><ol class="days">
+    <li><div class="d">01/01</div><div><b>Semana 1 · pág. 9 a 74</b><p>Vídeo do engrama + carrossel Dossiê Carla Madeira.</p></div></li>
+    <li><div class="d">07/01</div><div><b>Dia do Leitor · volta da gravação</b><p>Amostra de 1 min do engrama no perfil aberto. A Daisy grava as semanas 3 e 4.</p></div></li>
+    <li><div class="d">08/01</div><div><b>Semana 2 · por que a leitura prende?</b><p>Vídeo do ritmo do livro + carrossel dos engramas.</p></div></li>
+    <li><div class="d">14/01</div><div><b>Semana 3 · o peso de Quando</b><p>Carrossel dos 4 romances + vídeo de reflexão.</p></div></li>
+    <li><div class="d">21/01</div><div><b>Semana 4 · fim da leitura</b><p>Vídeo "coração apertado ou em paz?" + caixinha de perguntas.</p></div></li>
+    <li class="live"><div class="d">26/01</div><div><b>Live 1 · Quando</b><p>Carimbo de janeiro e anúncio de fevereiro.</p></div></li>
   </ol></div>
-
-  <div class="month"><h3>Fevereiro <small>Não fossem as sílabas do sábado · Mariana Salomão Carrara</small></h3><ol class="days">
-    <li><div class="d">02/02<small>terça</small></div><div><b>Gravação de fevereiro</b><p>Vídeos e trechos lidos das semanas 1 e 2. Nada de fevereiro aparece para a assinante antes da live de 26/01.</p><div class="who"><span class="w-d">Daisy</span><span class="w-l">Letícia</span></div></div></li>
-    <li><div class="d">04/02<small>quinta</small></div><div><b>Semana 1 · quem é Mariana Salomão Carrara</b><p>Vídeo sobre a autora (fixo) e carrossel "Da intensidade de Quando para a delicadeza" (fixo).</p><div class="who"><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">11/02<small>quinta</small></div><div><b>Semana 2 · trecho lido</b><p>Vídeo da Daisy lendo um trecho (fixo) e carrossel com as chaves de leitura (fixo).</p><div class="who"><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">18/02<small>quinta</small></div><div><b>Semana 3 · luto e amizade</b><p>Vídeo de reflexão (fixo) e caixinha de perguntas para a live (fixo).</p><div class="who"><span class="w-a">Assinantes</span></div></div></li>
-    <li class="live"><div class="d">23/02<small>terça, 15h</small></div><div><b>Live 2 · Não fossem as sílabas do sábado</b><p>Fechamento, carimbo de fevereiro e anúncio de Meridiana.</p></div></li>
+  <div class="month"><h3>Fevereiro e março</h3><ol class="days">
+    <li><div class="d">02/02</div><div><b>Gravação de fevereiro</b><p>Semanas 1 a 3: a autora, trecho lido, luto e amizade.</p></div></li>
+    <li class="live"><div class="d">23/02</div><div><b>Live 2 · Não fossem as sílabas do sábado</b><p>Carimbo de fevereiro e anúncio de Meridiana.</p></div></li>
+    <li><div class="d">02/03</div><div><b>Gravação de março</b><p>Semanas 1 a 3: a autora e os prêmios, lendo pela primeira vez, três gerações.</p></div></li>
+    <li class="live"><div class="d">30/03</div><div><b>Live 3 · Meridiana</b><p>Carimbo de março, certificado "Viagem: Brasil" e anúncio da França.</p></div></li>
   </ol></div>
-
-  <div class="month"><h3>Março <small>Meridiana · Eliana Alves Cruz</small></h3><ol class="days">
-    <li><div class="d">02/03<small>terça</small></div><div><b>Gravação de março</b><p>Vídeos das semanas 1 e 2. Nada é publicado neste dia.</p><div class="who"><span class="w-d">Daisy</span><span class="w-l">Letícia</span></div></div></li>
-    <li><div class="d">04/03<small>quinta</small></div><div><b>Semana 1 · quem é Eliana Alves Cruz</b><p>Vídeo sobre a autora e os prêmios de Meridiana (fixo) e carrossel "Três gerações" (fixo).</p><div class="who"><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">11/03<small>quinta</small></div><div><b>Semana 2 · lendo pela primeira vez</b><p>A Daisy conta as impressões de quem lê junto pela primeira vez (fixo) e lê um trecho (fixo).</p><div class="who"><span class="w-a">Assinantes</span></div></div></li>
-    <li><div class="d">18/03<small>quinta</small></div><div><b>Semana 3 · os temas</b><p>Ascensão social, casa e família. Vídeo (fixo) e caixinha de perguntas (fixo). Teaser da França no chat.</p><div class="who"><span class="w-a">Assinantes</span></div></div></li>
-    <li class="live"><div class="d">30/03<small>terça, 15h</small></div><div><b>Live 3 · fim do trimestre Brasil</b><p>Carimbo de março, certificado "Viagem: Brasil" e anúncio da França, começando por Três, de Valérie Perrin.</p></div></li>
-  </ol></div>
-</div></section>
-
-<section id="pautas"><div class="wrap">
-  <p class="kick">O que a Daisy fala</p>
-  <h2>Pautas do trimestre Brasil</h2>
-  <p class="intro">Janeiro segue o plano de leitura que a Daisy escreveu. Fevereiro e março são uma proposta da The Ocean a partir das descrições dela, para a Daisy ajustar.</p>
-
-  <article class="book"><div class="bh"><h3>Janeiro · Quando</h3><span>Carla Madeira · Record · 280 páginas</span></div><div class="wk">
-    <div><small>Semana 1 · 01 a 06/01 · páginas 9 a 74</small><b>O que é um engrama</b><p>Como a autora constrói o romance com fragmentos de lembranças. Dossiê da autora em carrossel. Leitura de trechos.</p></div>
-    <div><small>Semana 2 · 07 a 13/01</small><b>Por que a leitura prende tanto?</b><p>A divisão em engramas, a memória que deu um nó na garganta, trechos e contextualização da leitura até ali.</p></div>
-    <div><small>Semana 3 · 14 a 20/01</small><b>O peso de Quando</b><p>Comparativo com os outros romances, entrevistas da autora e a pergunta "como está o peso do livro na sua leitura?".</p></div>
-    <div><small>Semana 4 · 21 a 25/01</small><b>Coração apertado ou em paz?</b><p>Como os fatos mudam o nosso julgamento. Caixinha com os trechos mais tocantes e a resenha.</p></div>
-  </div><p class="q">Pergunta da live: "O que você calaria para proteger alguém da sua família?"</p></article>
-
-  <article class="book"><div class="bh"><h3>Fevereiro · Não fossem as sílabas do sábado</h3><span>Mariana Salomão Carrara</span></div><div class="wk">
-    <div><small>Semana 1</small><b>A autora e a virada de tom</b><p>Depois da intensidade de Quando, a gente baixa o volume para ouvir a delicadeza.</p></div>
-    <div><small>Semana 2</small><b>Trecho lido</b><p>Uma amizade que nasce no meio do luto. A Daisy lê um trecho em voz alta.</p></div>
-    <div><small>Semana 3</small><b>O cotidiano transformado</b><p>Como a amizade muda o jeito de olhar para os dias comuns. Caixinha de perguntas.</p></div>
-  </div><p class="q">Pergunta da live: "Que amizade apareceu na sua vida quando você mais precisava?"</p></article>
-
-  <article class="book"><div class="bh"><h3>Março · Meridiana</h3><span>Eliana Alves Cruz · Companhia das Letras · Jabuti 2026</span></div><div class="wk">
-    <div><small>Semana 1</small><b>A autora e os prêmios</b><p>Jabuti 2026 de Romance Literário e Prêmio Guimarães Rosa da ABL. A primeira mulher negra a vencer o Jabuti de Romance.</p></div>
-    <div><small>Semana 2</small><b>Lendo junto pela primeira vez</b><p>A Daisy lê o livro pela primeira vez com as assinantes e conta o que está sentindo. Trecho lido.</p></div>
-    <div><small>Semana 3</small><b>Três gerações</b><p>A ascensão social de uma família negra, da intimidade da casa para a história do país. Caixinha de perguntas.</p></div>
-  </div><p class="q">Pergunta da live: "O que a sua família conquistou que a geração anterior não teve?"</p></article>
+  <p class="cap">As pautas de fevereiro e março são uma proposta da The Ocean, para a Daisy ajustar.</p>
 </div></section>
 
 <section id="dossie"><div class="wrap">
-  <p class="kick">Semana 1 · carrossel do Giovani</p>
-  <h2>Dossiê Carla Madeira, com as correções</h2>
-  <p class="intro">Texto da Daisy. Os trechos em amarelo são as duas correções que a Daisy ou a Letícia passam ao Giovani.</p>
-  <div class="slides">
-    <div><small>Slide 1 · capa</small><p>DOSSIÊ CARLA MADEIRA: o fenômeno literário que conquistou milhões de leitores, mas ainda divide a crítica.</p></div>
-    <div><small>Slide 2 · os números</small><p>Antes de Quando, ela publicou Tudo é Rio (2014), <mark>A Natureza da Mordida (2018) e Véspera (2021)</mark>. Juntos, seus livros já passaram de <mark>1,2 milhão de exemplares</mark> vendidos no Brasil.</p></div>
-    <div><small>Slide 3 · a trajetória</small><p>Mineira de Belo Horizonte, publicou o primeiro romance de forma independente. O sucesso veio do boca a boca de leitores e clubes de leitura.</p></div>
-    <div><small>Slide 4 · o contraste</small><p>Uma das autoras mais lidas do país ainda não venceu os grandes prêmios literários do Brasil, como Jabuti, Oceanos ou São Paulo de Literatura.</p></div>
-    <div><small>Slide 5 · por quê?</small><p>Parte da crítica aponta o apelo emocional das tramas; os defensores destacam o ritmo da frase, a construção psicológica e a força poética da prosa.</p></div>
-    <div><small>Slide 6 · Quando</small><p>No quarto romance, a estrutura fragmentada dos engramas fala de luto, culpa, maternidade e dos silêncios que atravessam gerações.</p></div>
+  <h2>Dossiê Carla Madeira: 2 correções</h2>
+  <p class="intro">Para a Daisy ou a Letícia passarem ao Giovani:</p>
+  <div class="slides" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><small>Slide 2</small><p>Tudo é Rio (2014), <mark>A Natureza da Mordida (2018)</mark> e Véspera (2021).</p></div>
+    <div><small>Slide 2</small><p>"Mais de <mark>1,2 milhão</mark> de exemplares", no lugar de "1 milhão".</p></div>
   </div>
-  <p class="cap">No slide 4, "dos grandes prêmios do Brasil" evita confusão: Tudo é Rio recebeu um prêmio da livraria Bertrand, em Portugal.</p>
-</div></section>
-
-<section id="live"><div class="wrap">
-  <p class="kick">Toda última terça, 15h</p>
-  <h2>Roteiro da live de 45 minutos</h2>
-  <ol class="run">
-    <li><b>0 a 3 min</b><span>Boas-vindas, quem está chegando de onde e o carimbo do mês na tela.</span></li>
-    <li><b>3 a 30 min</b><span>A obra: o que o livro conta, como foi escrito e o que ele diz sobre nós.</span></li>
-    <li><b>30 a 42 min</b><span>Perguntas da caixinha e do chat. A Letícia seleciona e lê.</span></li>
-    <li><b>42 a 45 min</b><span>Anúncio do próximo livro, link da Amazon e data da próxima live.</span></li>
-  </ol>
 </div></section>
 
 <section id="carimbo"><div class="wrap">
-  <p class="kick">Guia para a Daisy e a Letícia</p>
-  <h2>Os carimbos do Brasil</h2>
-  <p class="intro">Cada livro lido até o fim vale um carimbo. Quem junta os 3 carimbos do trimestre recebe o certificado "Viagem: Brasil". O passo a passo de cada mês continua o mesmo da versão 1: enquete "Terminei o livro" depois da live, story para quem terminou e planilha de controle.</p>
+  <h2>Artes refeitas</h2>
   <div class="stamps3">
-    <figure><img src="carimbos/carimbo-jan.png" alt="Carimbo de janeiro: Quando, Carla Madeira"><figcaption>Janeiro · Quando<br><a href="carimbos/carimbo-jan.png" target="_blank" rel="noopener">Abrir o arquivo</a></figcaption></figure>
-    <figure><img src="carimbos/carimbo-fev.png" alt="Carimbo de fevereiro: Não fossem as sílabas do sábado, Mariana Salomão Carrara"><figcaption>Fevereiro · Não fossem as sílabas do sábado<br><a href="carimbos/carimbo-fev.png" target="_blank" rel="noopener">Abrir o arquivo</a></figcaption></figure>
-    <figure><img src="carimbos/carimbo-mar.png" alt="Carimbo de março: Meridiana, Eliana Alves Cruz"><figcaption>Março · Meridiana<br><a href="carimbos/carimbo-mar.png" target="_blank" rel="noopener">Abrir o arquivo</a></figcaption></figure>
+    <figure><img src="carimbos/carimbo-jan.png" alt="Carimbo de janeiro: Quando"><figcaption>Janeiro · <a href="carimbos/carimbo-jan.png" target="_blank" rel="noopener">abrir</a></figcaption></figure>
+    <figure><img src="carimbos/carimbo-fev.png" alt="Carimbo de fevereiro: Não fossem as sílabas do sábado"><figcaption>Fevereiro · <a href="carimbos/carimbo-fev.png" target="_blank" rel="noopener">abrir</a></figcaption></figure>
+    <figure><img src="carimbos/carimbo-mar.png" alt="Carimbo de março: Meridiana"><figcaption>Março · <a href="carimbos/carimbo-mar.png" target="_blank" rel="noopener">abrir</a></figcaption></figure>
   </div>
-  <p class="cap">PNG de 1080 × 1080 px com fundo transparente. A Letícia pode recriar ou ajustar no Canva, mantendo cores e textos.</p>
-  <div class="stamps3" style="margin-top:24px">
-    <figure><img src="carimbos/story-jan.png" alt="Story Carimbei meu passaporte de janeiro"><figcaption>Story "Carimbei meu passaporte" · 1080 × 1920 px · <a href="carimbos/story-jan.png" target="_blank" rel="noopener">jan</a> · <a href="carimbos/story-fev.png" target="_blank" rel="noopener">fev</a> · <a href="carimbos/story-mar.png" target="_blank" rel="noopener">mar</a></figcaption></figure>
-    <figure><img src="carimbos/certificado-brasil.png" alt="Certificado de Viagem: Brasil"><figcaption>Certificado "Viagem: Brasil" · 1080 × 1350 px · <a href="carimbos/certificado-brasil.png" target="_blank" rel="noopener">abrir</a></figcaption></figure>
+  <div class="grid3" style="margin-top:20px">
+    <figure><img src="carimbos/capa-passaporte-feed.png" alt="Capa do Passaporte para o feed"><figcaption><b>Capa · feed</b><a href="carimbos/capa-passaporte-feed.png" target="_blank" rel="noopener">abrir</a> · <a href="carimbos/capa-passaporte-story.png" target="_blank" rel="noopener">versão stories</a></figcaption></figure>
+    <figure><img src="carimbos/story-jan.png" alt="Story Carimbei meu passaporte"><figcaption><b>Story "Carimbei"</b><a href="carimbos/story-jan.png" target="_blank" rel="noopener">jan</a> · <a href="carimbos/story-fev.png" target="_blank" rel="noopener">fev</a> · <a href="carimbos/story-mar.png" target="_blank" rel="noopener">mar</a></figcaption></figure>
+    <figure><img src="carimbos/certificado-brasil.png" alt="Certificado Viagem: Brasil"><figcaption><b>Certificado</b><a href="carimbos/certificado-brasil.png" target="_blank" rel="noopener">abrir</a></figcaption></figure>
   </div>
 </div></section>
 
 <section id="textos"><div class="wrap">
-  <p class="kick">Para copiar e usar</p>
   <h2>Textos prontos</h2>
   <div class="txt">
-    <div class="copy"><h3>Página do canal e descrição da assinatura</h3><pre id="t1">Passaporte Literário: um passaporte que não exige visto, nem mala pronta.
-
-📖 1 livro por mês, com plano de leitura semana a semana
-🎥 Vídeos sobre a autora e a obra, com trechos lidos
-💬 Live exclusiva na última terça do mês, às 15h
-🎟️ Um carimbo a cada livro concluído
-
-Em 2027 visitamos 4 países: Brasil, França, Espanha e Itália. Começamos pelo Brasil, com Quando, de Carla Madeira.
-
-R$ 7,90 por mês. Cancele quando quiser.</pre><button type="button" data-copy="t1">Copiar texto</button></div>
-
-    <div class="copy"><h3>Vídeo 1 · spoiler de 22/12 (roteiro da Daisy)</h3><pre id="t2">Você já sentiu vontade de viajar sem precisar fazer malas?
-
-Criei um canal com um passaporte literário. Prepare-se para embarcar em janeiro!
-
-Um espaço pensado para quem ama boas histórias e quer ir além da superfície, com curadoria, conversas e profundidade.
-
-O embarque está prestes a começar. Salve este post e vem carimbar seu passaporte!</pre><button type="button" data-copy="t2">Copiar texto</button></div>
-
-    <div class="copy"><h3>Legenda do post de lançamento (29/12)</h3><pre id="t3">Um passaporte que não exige visto, nem mala pronta: só vontade de atravessar fronteiras através das histórias. ✈️📚
+    <div class="copy"><h3>Legenda do lançamento (29/12)</h3><pre id="t3">Um passaporte que não exige visto, nem mala pronta: só vontade de atravessar fronteiras através das histórias. ✈️📚
 
 Nasce o Passaporte Literário. Em 2027, vamos ler juntos um livro por mês e visitar 4 países: Brasil, França, Espanha e Itália.
 
-A viagem começa em casa, com Quando, o lançamento mais visceral da Carla Madeira. Tem plano de leitura semana a semana para chegarmos juntos ao final, vídeos, trechos lidos e uma live por mês.
+A viagem começa em casa, com Quando, o lançamento mais visceral da Carla Madeira. Tem plano de leitura semana a semana, vídeos, trechos lidos e uma live por mês.
 
 Toque em Assinar no meu perfil. Embarcamos em 1º de janeiro!</pre><button type="button" data-copy="t3">Copiar texto</button></div>
+    <div class="copy"><h3>Boas-vindas no chat</h3><pre id="t5">Seja bem-vinda ao Passaporte Literário! 🎟️
+Nosso primeiro destino é o Brasil, com Quando, de Carla Madeira.
 
-    <div class="copy"><h3>Vídeo 3 · "Livro na mão?" (roteiro da Daisy)</h3><pre id="t4">Já está com seu passaporte literário? Livro na mão?
-
-Começamos pelo Brasil, com Quando, o romance mais recente de Carla Madeira, da Editora Record.
-
-Para ninguém ficar pelo caminho, montei um plano de leitura dividido em semanas, para chegarmos juntos ao final, destrinchando cada camada dessa história.
-
-Assine o canal e prepare-se para a viagem!</pre><button type="button" data-copy="t4">Copiar texto</button></div>
-
-    <div class="copy"><h3>Vídeo 2 · "Como assinar" (a Letícia grava a tela)</h3><pre id="t9">1. Abra o perfil @daisygouveiaoficial.
-2. Toque no botão Assinar, logo abaixo da bio.
-3. Confira o valor: R$ 7,90 por mês. Cancele quando quiser.
-4. Confirme o pagamento.
-5. Pronto: o canal das assinantes já aparece nas suas mensagens.
-
-Legenda: "Muita gente me perguntou como entrar no Passaporte Literário. É assim, em menos de um minuto. Embarcamos em 1º de janeiro."</pre><button type="button" data-copy="t9">Copiar texto</button></div>
-
-    <div class="copy"><h3>Boas-vindas no chat de assinantes</h3><pre id="t5">Seja bem-vinda ao Passaporte Literário! 🎟️
-
-Nosso primeiro destino é o Brasil, e o primeiro livro é Quando, de Carla Madeira.
-
-Plano de leitura de janeiro:
 • 01 a 06/01: páginas 9 a 74
 • 07 a 13/01: por que a leitura prende tanto?
 • 14 a 20/01: o peso de Quando
 • 21 a 25/01: fim da leitura
 • 26/01, 15h: nossa live
 
-Qualquer edição vale: livro físico, e-book ou emprestado.
-
-Me conta: você já leu Carla Madeira?</pre><button type="button" data-copy="t5">Copiar texto</button></div>
-
-    <div class="copy"><h3>Vídeo 4 · engrama (roteiro da Daisy, resumido)</h3><pre id="t6">Você já ouviu falar em engrama?
-
-Na neurociência, um engrama é o traço deixado por uma experiência no cérebro: a marca de uma lembrança que não se apaga com o tempo.
-
-Carla Madeira intercala capítulos com engramas. A forma do livro imita a memória: fragmentada, insistente e fora de ordem.
-
-O que aconteceu em 1986 continua pulsando vinte anos depois, como um engrama ativo na cabeça dos personagens.
-
-[A Daisy lê a definição de engrama do início do livro.]</pre><button type="button" data-copy="t6">Copiar texto</button></div>
-
-    <div class="copy"><h3>Aviso de live no grupo do WhatsApp</h3><pre id="t7">Terça, 15h, é dia de live do Passaporte! 🎥
-Livro do mês: Quando, de Carla Madeira.
-Ainda dá tempo de mandar a sua pergunta na caixinha.
-Até lá!</pre><button type="button" data-copy="t7">Copiar texto</button></div>
-
-    <div class="copy"><h3>Como ganhar o carimbo</h3><pre id="t8">Como funciona o carimbo do Passaporte 🎟️
-Terminou o livro do mês? Na noite da live eu posto aqui uma enquete. É só marcar "Terminei o livro" até o domingo seguinte e você ganha o carimbo do mês.
-Quem juntar os 3 carimbos do Brasil recebe o certificado "Viagem: Brasil".</pre><button type="button" data-copy="t8">Copiar texto</button></div>
+Qualquer edição vale. Me conta: você já leu Carla Madeira?</pre><button type="button" data-copy="t5">Copiar texto</button></div>
+    <div class="copy"><h3>Descrição da assinatura</h3><pre id="t1">Passaporte Literário: um passaporte que não exige visto, nem mala pronta.
+📖 1 livro por mês, com plano de leitura semana a semana
+🎥 Vídeos sobre a autora e a obra, com trechos lidos
+💬 Live exclusiva na última terça do mês, às 15h
+🎟️ Um carimbo a cada livro concluído
+Em 2027: Brasil, França, Espanha e Itália.
+R$ 7,90 por mês. Cancele quando quiser.</pre><button type="button" data-copy="t1">Copiar texto</button></div>
   </div>
-</div></section>
-
-<section id="divulgacao"><div class="wrap">
-  <p class="kick">Impulsionamento orientado</p>
-  <h2>Onde colocar a verba de dezembro e janeiro</h2>
-  <p class="intro">A verba vai para os momentos que trazem assinantes, em vez de posts soltos. Sugestão sobre os R$ 700 que a Daisy já usa por mês.</p>
-  <div class="bars">
-    <div class="bar"><div class="lb">Post de lançamento<small>29/12 a 06/01</small></div><div class="tr"><span class="fl" style="width:100%"></span></div><div class="vl">R$ 250</div></div>
-    <div class="bar"><div class="lb">Vídeo "livro na mão?"<small>02 a 06/01</small></div><div class="tr"><span class="fl" style="width:60%"></span></div><div class="vl">R$ 150</div></div>
-    <div class="bar"><div class="lb">Amostra do engrama · Dia do Leitor<small>07 a 13/01</small></div><div class="tr"><span class="fl" style="width:60%"></span></div><div class="vl">R$ 150</div></div>
-    <div class="bar"><div class="lb">Bastidores da live 1<small>27 a 31/01</small></div><div class="tr"><span class="fl" style="width:60%"></span></div><div class="vl">R$ 150</div></div>
-  </div>
-  <p class="cap">A The Ocean indica o post, o público, o valor e as datas; a Daisy ou a Letícia impulsionam. Qualquer post que cite marca, loja ou editora precisa do rótulo "Parceria paga".</p>
-</div></section>
-
-<section id="quem"><div class="wrap">
-  <p class="kick">Responsáveis</p>
-  <h2>Quem faz o quê</h2>
-  <div class="roles">
-    <div style="background:var(--rose)"><b>Daisy</b><ul><li>Escolhe os livros e escreve os planos de leitura e roteiros.</li><li>Grava nas terças e conduz as lives.</li><li>Faz as boas-vindas de 30/12 a 06/01.</li></ul></div>
-    <div style="background:var(--sand)"><b>Letícia</b><ul><li>Publica e agenda os conteúdos.</li><li>Passa os pedidos ao Giovani.</li><li>Cuida do chat, do grupo de avisos, da enquete do carimbo e da planilha.</li></ul></div>
-    <div style="background:#E3EAF5"><b>The Ocean</b><ul><li>Estrutura o plano e esta página.</li><li>Artes base dos carimbos, do story, do certificado e da capa.</li><li>Revisa materiais e orienta o impulsionamento.</li></ul></div>
-  </div>
+  <p class="cap">Os roteiros dos vídeos são os que a Daisy já escreveu nos PDFs "Vídeos" e "Para o canal". O roteiro do "como assinar" continua o da <a href="https://propostas.theoceanblue.com.br/daisy-passaporte-literario/#adendo">versão 1</a>.</p>
 </div></section>
 
 <section id="pendencias"><div class="wrap">
-  <p class="kick">Antes do lançamento</p>
   <h2>O que ainda falta</h2>
   <div class="chk">
-    <label><input type="checkbox" id="v2p1"><span>Confirmar a versão 2 na reunião de 15/12<small>Livros, lista de gravação e 2 conteúdos fixos por semana.</small></span></label>
-    <label><input type="checkbox" id="v2p2"><span>Correções do Dossiê passadas ao Giovani<small>Datas do slide 2 e número de exemplares.</small></span></label>
-    <label><input type="checkbox" id="v2p3"><span>Links da Amazon dos 3 livros<small>Quando, Não fossem as sílabas do sábado e Meridiana.</small></span></label>
-    <label><input type="checkbox" id="v2p4"><span>Para que são os prints da Amazon?<small>O Pacto da Água e Uma Questão de Química.</small></span></label>
-    <label><input type="checkbox" id="v2p5"><span>Carrossel "Encontro com autores e especialistas"<small>Confirmar se vai para o perfil aberto. Funciona como prova de autoridade antes do lançamento.</small></span></label>
-  </div>
-  <p class="cap">As marcações desta lista ficam só no seu navegador.</p>
-</div></section>
-
-<section class="capa" id="capa"><div class="wrap">
-  <p class="kick">Refeita para a versão 2</p>
-  <h2>A capa do Passaporte</h2>
-  <p class="intro">Mesmo desenho aprovado, agora com "2027 · Um país por trimestre" no lugar de "Rota 1 · Vozes femininas".</p>
-  <div class="grid3">
-    <figure><img src="carimbos/capa-passaporte-feed.png" alt="Capa do Passaporte Literário para o feed"><figcaption><b>Post e página da assinatura</b>1080 × 1350 px · <a href="carimbos/capa-passaporte-feed.png" target="_blank" rel="noopener">abrir o arquivo</a></figcaption></figure>
-    <figure><img src="carimbos/capa-passaporte-story.png" alt="Capa do Passaporte Literário para stories"><figcaption><b>Stories do lançamento</b>1080 × 1920 px · <a href="carimbos/capa-passaporte-story.png" target="_blank" rel="noopener">abrir o arquivo</a></figcaption></figure>
-    <figure><img src="carimbos/capa-destaque.png" alt="Ícone do destaque Passaporte"><figcaption><b>Capa do destaque "Passaporte"</b>1080 × 1080 px · <a href="carimbos/capa-destaque.png" target="_blank" rel="noopener">abrir o arquivo</a></figcaption></figure>
+    <label><input type="checkbox" id="v2p1"><span>Confirmar esta versão na reunião de 15/12</span></label>
+    <label><input type="checkbox" id="v2p2"><span>Correções do Dossiê passadas ao Giovani</span></label>
+    <label><input type="checkbox" id="v2p3"><span>Links da Amazon dos 3 livros</span></label>
+    <label><input type="checkbox" id="v2p4"><span>Para que são os prints da Amazon (O Pacto da Água e Uma Questão de Química)?</span></label>
+    <label><input type="checkbox" id="v2p5"><span>O carrossel "Encontro com autores" vai para o perfil aberto?</span></label>
   </div>
 </div></section>
 </main>
-
 
 
 <aside class="sig"><div class="wrap">
@@ -583,41 +388,6 @@ Quem juntar os 3 carimbos do Brasil recebe o certificado "Viagem: Brasil".</pre>
 <script>
 {
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Texto selecionado: copie"}setTimeout(()=>{b.textContent="Copiar texto"},2500)}));
-
-const ENDPOINT="https://script.google.com/macros/s/AKfycbwAGPxIIPFSEmevmeP9wdiHxzT2Om_YcNstgeMH5umfQmg5eNt5neMRYa8VqzzAkEJ1/exec";
-const PTS=[["atualizacoes","O que muda no plano","#atualizacoes .wrap"],["ano","2027 por países","#ano .wrap"],["decisoes","A ficha do Passaporte","#decisoes .wrap"],["gravacao","Gravação de 15/12","#gravacao .wrap"],["dossie","Dossiê Carla Madeira","#dossie .wrap"],["live","Roteiro da live","#live .wrap"],["carimbo","Carimbos do Brasil","#carimbo .wrap"],["textos","Textos prontos","#textos .wrap"],["divulgacao","Divulgação","#divulgacao .wrap"],["quem","Quem faz o quê","#quem .wrap"],["pendencias","O que ainda falta","#pendencias .wrap"],["capa","Capa do Passaporte","#capa .wrap"]];
-document.querySelectorAll("#pautas .book").forEach((bk,bi)=>{const h=(bk.querySelector(".bh h3")||{}).textContent||"";PTS.push(["pm"+(bi+1),"Pautas · "+h.trim(),bk,2])});
-document.querySelectorAll("#cronograma .days li").forEach((li,i)=>{const d=li.querySelector(".d"),t=li.querySelector("b");const dt=d?d.childNodes[0].textContent.trim():"";PTS.push(["cr"+(i+1),"Cronograma "+dt+" · "+(t?t.textContent.trim():""),li,1])});
-const LS=k=>{try{return JSON.parse(localStorage.getItem("pp2fb-"+k)||"null")}catch(e){return null}};
-const SS=(k,v)=>{try{localStorage.setItem("pp2fb-"+k,JSON.stringify(v))}catch(e){}};
-const sent=new Set(LS("sent")||[]);
-const prog=()=>{document.getElementById("fbprog").textContent=[...sent].filter(x=>PTS.some(p=>p[0]===x)).length+" de "+PTS.length+" itens respondidos"};
-const who=LS("quem");if(who){const r=document.querySelector('input[name="quem"][value="'+who+'"]');if(r)r.checked=true}
-document.querySelectorAll('input[name="quem"]').forEach(r=>r.addEventListener("change",()=>SS("quem",r.value)));
-PTS.forEach(([id,title,sel,compact])=>{
-  const host=typeof sel==="string"?document.querySelector(sel):sel;if(!host)return;
-  const box=document.createElement("div");box.className="fb"+(compact?" fbc":"");box.id="fb-"+id;
-  box.innerHTML=(compact?'':'<h4></h4>')+'<div class="opts3" role="radiogroup" aria-label="Situação"><label><input type="radio" name="st-'+id+'" value="Entendi"> Entendi</label><label><input type="radio" name="st-'+id+'" value="Não entendi"> Não entendi</label><label><input type="radio" name="st-'+id+'" value="OK, aprovado"> OK, aprovado</label></div><label for="tx-'+id+'" class="tl">Dúvidas, ajustes e sugestões</label><textarea id="tx-'+id+'" placeholder="O que não ficou claro, o que mudariam ou o que sugerem"></textarea><div class="row"><button type="button">Enviar</button><span class="msg" aria-live="polite"></span></div>';
-  if(!compact)box.querySelector("h4").textContent="Sua resposta: "+title;
-  (compact===1?host.lastElementChild:host).appendChild(box);
-  const d=LS("d-"+id);if(d){if(d.st){const r=box.querySelector('input[value="'+d.st+'"]');if(r)r.checked=true}box.querySelector("textarea").value=d.tx||""}
-  if(sent.has(id)){box.classList.add("sent");box.querySelector(".msg").textContent="Enviado. Se mudar algo, envie de novo."}
-  const save=()=>{const r=box.querySelector('input[name="st-'+id+'"]:checked');SS("d-"+id,{st:r?r.value:"",tx:box.querySelector("textarea").value})};
-  box.addEventListener("change",save);box.querySelector("textarea").addEventListener("input",save);
-  const btn=box.querySelector("button"),msg=box.querySelector(".msg");
-  btn.addEventListener("click",async()=>{
-    const q=document.querySelector('input[name="quem"]:checked');
-    const r=box.querySelector('input[name="st-'+id+'"]:checked');const tx=box.querySelector("textarea").value.trim();
-    if(!q){msg.textContent="Escolha no topo da página quem está respondendo.";document.getElementById("opiniao").scrollIntoView({behavior:"smooth"});return}
-    if(!r&&!tx){msg.textContent="Marque uma opção ou escreva sua dúvida.";return}
-    if(!ENDPOINT){msg.textContent="O envio ainda está sendo configurado. Sua resposta ficou guardada neste aparelho.";return}
-    btn.disabled=true;msg.textContent="Enviando…";
-    try{await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({quem:q.value,ponto:"V2 · "+title,status:r?r.value:"",comentario:tx})});
-      sent.add(id);SS("sent",[...sent]);box.classList.add("sent");msg.textContent="Enviado. Obrigado!";prog()}
-    catch(e){msg.textContent="Não foi possível enviar agora. Verifique a internet e tente de novo."}
-    btn.disabled=false});
-});
-prog();
 document.querySelectorAll(".chk input").forEach(c=>{try{c.checked=localStorage.getItem("pp2-"+c.id)==="1"}catch(e){}c.addEventListener("change",()=>{try{localStorage.setItem("pp2-"+c.id,c.checked?"1":"0")}catch(e){}})});
 }
 </script>
