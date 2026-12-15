@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prompter da Daisy</title>
+<style>
+:root{--bg:#0E0E10;--fg:#F4F1EA;--muted:#9A958C;--cue:#F2C94C;--acc:#E0596B;--bar:#1B1B1F;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif}
+.ctl{position:fixed;inset:auto 0 0 0;background:var(--bar);border-top:1px solid #2A2A30;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font:600 15px system-ui,sans-serif;z-index:5}
+.ctl button{font:inherit;background:#2C2C33;color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.ctl button.main{background:var(--acc);min-width:120px}
+.ctl label{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.ctl input[type=range]{width:120px;accent-color:var(--acc)}
+.guide{position:fixed;left:0;right:0;top:34vh;height:0;border-top:2px dashed rgba(224,89,107,.55);pointer-events:none;z-index:4}
+.guide::before{content:"▶";position:absolute;left:6px;top:-14px;color:var(--acc);font-size:20px}
+#txt{padding:34vh max(28px,env(safe-area-inset-right,0px)) 70vh max(28px,env(safe-area-inset-left,0px));max-width:1100px;margin:0 auto;font-size:var(--fs,48px);line-height:1.45}
+#txt.mirror{transform:scaleX(-1)}
+#txt p{margin:0 0 .9em}
+#txt b{color:#fff}
+.cue{font:600 .5em system-ui,sans-serif;color:var(--cue);border:1px solid rgba(242,201,76,.5);border-radius:10px;padding:.5em .8em;margin:0 0 1em;display:block}
+.vid{font:700 .45em system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:1.6em 0 .6em;display:block}
+.book{color:var(--cue);font-weight:bold}
+.end{font:600 .45em system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:2em}
+@media(max-width:600px){.ctl input[type=range]{width:90px}}
+</style></head><body>
+<div class="guide" aria-hidden="true"></div>
+<div id="txt">
+  <span class="cue">Toque em ▶ Rolar para começar. Toque no texto para pausar. A linha vermelha marca onde ler.</span>
+
+  <span class="vid">Vídeo 1 · Livros rejeitados</span>
+  <p>Você sabia que alguns dos livros <b>mais vendidos da história</b> foram rejeitados <b>dezenas de vezes</b> antes de serem publicados?</p>
+
+  <p><span class="book">Carrie, a Estranha</span>, de Stephen King.</p>
+  <p>Depois de mais de <b>30 recusas</b>, o escritor jogou o manuscrito no lixo. Mas a mulher dele o convenceu a tentar <b>mais uma vez</b>.</p>
+
+  <p><span class="book">O Diário de Anne Frank</span>.</p>
+  <p>Antes de se tornar um dos documentos históricos mais lidos do mundo, o relato de Anne Frank foi recusado por <b>15 editoras</b>.</p>
+
+  <p><span class="book">A Revolução dos Bichos</span>.</p>
+  <p>O clássico de Orwell enfrentou uma censura velada na Inglaterra durante a Segunda Guerra, por medo de criticar a União Soviética, que era aliada dos britânicos contra a Alemanha.</p>
+
+  <p><b>A importância da persistência!</b></p>
+  <p>Salva este vídeo para lembrar que a persistência muda tudo.</p>
+
+  <span class="cue">Óticas Carol: mencionar aqui, como anotado. Se for parceria, publicar com o rótulo "Parceria paga".</span>
+
+  <span class="vid">Vídeo 2 · Adivinhe o livro</span>
+  <span class="cue">Ideia anotada pela Daisy: gravar 3 trechos de livros para o público descobrir o autor e o livro. Escolha os 3 trechos na hora e leia cada um, pausando para a pergunta.</span>
+  <p>Vou ler um trecho. Você consegue descobrir <b>qual é o livro</b> e <b>quem escreveu</b>?</p>
+  <p><span class="book">Trecho 1</span>.</p>
+  <span class="cue">Ler o trecho 1.</span>
+  <p><span class="book">Trecho 2</span>.</p>
+  <span class="cue">Ler o trecho 2.</span>
+  <p><span class="book">Trecho 3</span>.</p>
+  <span class="cue">Ler o trecho 3.</span>
+  <p>Deixa nos comentários o seu palpite. A resposta eu conto no próximo vídeo!</p>
+
+  <span class="cue">Lembrete da Daisy: precisa deixar mais 2 ou 3 vídeos gravados.</span>
+  <p class="end">Fim do roteiro · toque em ↺ Início para voltar</p>
+</div>
+
+<div class="ctl">
+  <button type="button" class="main" id="play">▶ Rolar</button>
+  <label for="spd">Velocidade <input type="range" id="spd" min="10" max="160" value="45"></label>
+  <button type="button" id="fsm" aria-label="Diminuir letra">A−</button>
+  <button type="button" id="fsp" aria-label="Aumentar letra">A+</button>
+  <button type="button" id="top">↺ Início</button>
+  <button type="button" id="mir">Espelhar</button>
+</div>
+
+<script>
+(()=>{
+  const txt=document.getElementById('txt'),play=document.getElementById('play'),spd=document.getElementById('spd');
+  let on=false,last=0,acc=0,fs=48;
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  if(get('pr-fs'))fs=+get('pr-fs'); if(get('pr-sp'))spd.value=get('pr-sp');
+  if(innerWidth<700&&!get('pr-fs'))fs=34;
+  const applyFs=()=>{txt.style.setProperty('--fs',fs+'px');set('pr-fs',fs)};applyFs();
+  function tick(t){if(!on)return;const dt=last?(t-last)/1000:0;last=t;acc+=dt*spd.value;const px=Math.floor(acc);if(px>0){scrollBy(0,px);acc-=px}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)stop();else requestAnimationFrame(tick)}
+  function start(){on=true;last=0;play.textContent='❚❚ Pausar';requestAnimationFrame(tick)}
+  function stop(){on=false;play.textContent='▶ Rolar'}
+  play.onclick=()=>on?stop():start();
+  txt.onclick=()=>on?stop():start();
+  spd.oninput=()=>set('pr-sp',spd.value);
+  document.getElementById('fsp').onclick=()=>{fs=Math.min(90,fs+4);applyFs()};
+  document.getElementById('fsm').onclick=()=>{fs=Math.max(22,fs-4);applyFs()};
+  document.getElementById('top').onclick=()=>{stop();scrollTo({top:0})};
+  document.getElementById('mir').onclick=()=>txt.classList.toggle('mirror');
+  addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();on?stop():start()}
+    if(e.key==='ArrowUp'){spd.value=+spd.value+10}if(e.key==='ArrowDown'){spd.value=+spd.value-10}});
+})();
+</script>
+</body></html>
