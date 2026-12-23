@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>AmendoPRO · Escolha de serviços</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--azul:#F6AA00;--medio:#6B3F32;--profundo:#5C3B1E;--marinho:#3A2218;--nevoa:#FFF3D1;--creme:#FFF9E6;--bege:#ECDBAF;--texto:#2b2018;--muted:#6e5d52;--linha:#eadfc2}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Outfit","Barlow",system-ui,sans-serif;color:var(--texto);background:#FFFDF7;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+.topo{background:var(--bege);border-bottom:4px solid var(--azul)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.topo .cl{height:44px;width:auto}
+.topo .by{font-size:.85rem;color:var(--profundo);display:flex;align-items:center;gap:8px}
+.langs{display:flex;gap:6px}
+.langs button{display:flex;align-items:center;gap:6px;border:1px solid var(--linha);background:#fff;color:var(--profundo);font:inherit;font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.langs button.on{background:var(--azul);border-color:var(--azul);color:var(--marinho)}
+.langs svg{border-radius:50%}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;color:var(--marinho);margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(1.8rem,4.4vw,2.8rem);color:var(--marinho);margin:0 0 14px;line-height:1.12;font-weight:800}
+h3{font-size:1.15rem;color:var(--profundo);margin:0 0 6px}
+.eyebrow{display:inline-block;font-size:clamp(.9rem,2vw,1.05rem);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--marinho);background:var(--azul);padding:7px 14px;border-radius:999px;margin:0 0 16px}
+.lead{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--muted);max-width:760px;margin:0 0 14px}
+.nav3{position:sticky;top:0;z-index:20;background:#FFFDF7;border-bottom:1px solid var(--bege);box-shadow:0 2px 10px rgba(58,34,24,.06)}
+.nav3 .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+.nav3 button{flex:0 0 auto;border:1px solid var(--bege);background:#fff;color:var(--profundo);font:inherit;font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.nav3 button .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bege);font-size:.72rem;margin-right:6px}
+.nav3 button.on{background:var(--azul);border-color:var(--azul);color:var(--marinho)}
+.nav3 button.on .n{background:var(--marinho);color:#fff}
+.prog{height:3px;background:var(--bege)}
+.prog i{display:block;height:100%;width:0;background:var(--medio);transition:width .3s}
+.tela{animation:ent .35s ease both;min-height:60vh;padding-top:clamp(32px,5vw,56px);padding-bottom:8px}
+.tela[hidden]{display:none}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.destaque{background:var(--nevoa);border-left:6px solid var(--medio);border-radius:12px;padding:16px 20px;margin:18px 0}
+.destaque b{color:var(--profundo);font-size:1.05rem}
+.card{border:1px solid var(--linha);border-radius:16px;padding:16px 18px;background:#fff;margin-bottom:12px}
+.card.on{border-color:var(--azul);background:var(--creme)}
+.card .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.card input[type=checkbox],.card input[type=radio]{width:20px;height:20px;accent-color:var(--medio);margin-top:3px}
+.card b{display:block;color:var(--marinho);font-size:1.02rem}
+.desc{font-size:.95rem;color:var(--muted);margin:2px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;font-size:.95rem}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.opts input[type=radio]{width:18px;height:18px;accent-color:var(--medio)}
+.campo{width:72px;border:1px solid #D9C9A0;border-radius:8px;padding:6px 8px;font:inherit;text-align:center;background:#fff}
+.grupo{margin-top:26px}
+.grupo h3{font-size:1.1rem;border-bottom:2px solid var(--nevoa);padding-bottom:6px;margin-bottom:12px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--linha);flex-wrap:wrap}
+.pager button{background:var(--medio);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.pager button.sec{background:#fff;color:var(--medio);border:2px solid var(--medio)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pos{font-size:.88rem;color:var(--muted)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn{background:var(--medio);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--medio);border:2px solid var(--medio)}
+.btn.off{opacity:.4;pointer-events:none;cursor:default}
+textarea{width:100%;border:1px solid #D9C9A0;border-radius:10px;padding:10px;font:inherit;background:#fff}
+.saida{border:1px solid var(--linha);border-radius:14px;padding:14px 16px;background:#fff;white-space:pre-wrap;font-size:.95rem;min-height:120px}
+.sig{background:var(--marinho);color:#fff;border-top:6px solid var(--azul);margin-top:40px}
+.sig .wrap{padding-top:clamp(32px,6vw,56px);padding-bottom:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sig .wrap{grid-template-columns:1fr}}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0}
+.sig .eyebrow{background:none;color:#F6D27A;padding:0;font-size:.78rem;letter-spacing:.16em}
+.sig .tx{color:#F3E7CF;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #5a4030;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#F6D27A;font-size:.95rem}
+.sig .pil span{color:#F3E7CF;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#CDBBA0}
+.sig .who b{color:#fff}
+footer.ob{background:var(--marinho);color:#D9C9A8;font-size:.85rem}
+footer.ob .wrap{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #5a4030}
+footer.ob span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--azul)}
+@media(max-width:640px){footer.ob .wrap{grid-template-columns:1fr;text-align:center}footer.ob span:last-child{text-align:center}}
+.ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--medio);background:#fff;color:var(--medio);font:700 .8rem/1 Outfit,Arial,sans-serif;margin-left:8px;cursor:pointer;vertical-align:middle;padding:0;flex:0 0 auto}
+.ic:hover,.ic:focus-visible{background:var(--azul);border-color:var(--azul);color:var(--marinho)}
+dialog{border:0;border-radius:18px;max-width:560px;width:calc(100% - 32px);padding:0;box-shadow:0 20px 50px rgba(58,34,24,.25);color:var(--texto)}
+dialog::backdrop{background:rgba(58,34,24,.45)}
+.dlg-h{background:var(--nevoa);padding:16px 20px;border-bottom:1px solid var(--linha);font-size:1.05rem;color:var(--marinho)}
+.dlg-b{padding:18px 20px;font-size:.98rem;line-height:1.6}
+.dlg-b p{margin:0 0 10px}
+.dlg-f{padding:0 20px 18px;text-align:right}
+</style>
+</head>
+<body>
+<header class="topo">
+<div class="wrap">
+<img alt="AmendoPRO" class="cl" onerror="this.outerHTML='<b style=&quot;font-size:1.4rem;color:#6B3F32&quot;>AmendoPRO</b>'" src="https://amendopro.com.br/cdn/shop/files/Logo-Marrom-Amendopro.png?v=1717161226&width=480"/>
+<span class="by"><span data-k="by">Escolha de serviços · por</span> <b>The Ocean Blue</b></span>
+<span aria-label="Idioma" class="langs" role="group">
+<button class="on" data-l="pt" type="button">Português</button>
+<button data-l="es" type="button">Español</button>
+</span>
+</div>
+</header>
+
+<nav aria-label="Seções" class="nav3"><div class="wrap" id="abas"></div></nav>
+<div class="prog"><i id="prog"></i></div>
+
+<main>
+<!-- 1. Início -->
+<div class="tela" data-t="0">
+<div class="wrap">
+<span class="eyebrow" data-k="e0">Escolha de serviços</span>
+<h1 data-k="h0">Olá, Afonso.</h1>
+<p class="lead" data-k="l0">Conforme solicitado por mensagem, preparamos esta página com os serviços que você pediu, organizados em partes, para você escolher o que quer contratar.</p>
+<p class="lead" data-k="l0b">Não há valores aqui. Depois da sua escolha, montamos o orçamento com os preços e uma proposta fechada para o seu mês.</p>
+<div class="destaque"><b data-k="d0">Como funciona:</b> <span data-k="d0b">passe pelas telas, marque o que faz sentido e, no final, envie o resumo pelo WhatsApp.</span></div>
+<div class="pager"><span></span><span class="pos" data-pos="0"></span><button data-go="1" type="button" data-k="next">Próximo →</button></div>
+</div>
+</div>
+
+<!-- 2. Feiras -->
+<div class="tela" data-t="1" hidden>
+<div class="wrap">
+<h2 data-k="h1">Feiras e eventos<button class="ic" type="button" data-info="sec-feiras" aria-label="?">?</button></h2>
+<p class="lead" data-k="l1">Marque as feiras em que a sua marca deve estar. Para cada uma, escolha foto, vídeo ou os dois juntos, e os dias de evento. Se quiser, também pode pedir apoio para o stand.</p>
+<div class="destaque"><b data-k="d1">Foto e vídeo juntos:</b> <span data-k="d1b">quando a cobertura é no mesmo dia, saem por um valor combinado, mais barato do que contratar separado.</span></div>
+<div id="feiras"></div>
+<div class="grupo"><h3 data-k="gStand">Apoio para stand<button class="ic" type="button" data-info="stand" aria-label="?">?</button></h3>
+<div class="card"><div class="row"><input type="checkbox" id="stand-on"><div><b data-k="standT">Quero apoio para o stand</b><div class="desc" data-k="standD">Para quando você precisa de orçamentos com montadoras ou acompanhamento do projeto do stand.</div><div class="opts"><span data-k="standQ">Em quais feiras:</span> <input class="campo" id="stand-feiras" type="text" style="width:220px"></div></div></div></div></div>
+<div class="pager"><button class="sec" data-go="-1" type="button" data-k="prev">← Anterior</button><span class="pos" data-pos="1"></span><button data-go="1" type="button" data-k="next">Próximo →</button></div>
+</div>
+</div>
+
+<!-- 3. Posts -->
+<div class="tela" data-t="2" hidden>
+<div class="wrap">
+<h2 data-k="h2">Posts do mês<button class="ic" type="button" data-info="sec-posts" aria-label="?">?</button></h2>
+<p class="lead" data-k="l2">Escolha a quantidade de posts por mês. Depois, diga quantos serão com foto e quantos serão com vídeo.</p>
+<div class="destaque"><b data-k="dStT">Stories incluídos:</b> <span data-k="dStP">cada post de feed sai também como story, com a mesma arte redimensionada. Reels também entram no story.</span></div>
+<div class="grupo"><h3 data-k="g2a">Quantidade por mês</h3><div id="posts-qtd"></div></div>
+<div class="grupo"><h3 data-k="g2b">Tipo de post</h3>
+<div class="card"><div class="row"><span></span><div><b data-k="pf">Posts com foto</b><div class="opts"><span data-k="qpm">Quantidade por mês:</span> <input class="campo" id="posts-foto" min="0" type="number" value="0"/></div></div></div></div>
+<div class="card"><div class="row"><span></span><div><b data-k="pv">Posts com vídeo</b><div class="opts"><span data-k="qpm">Quantidade por mês:</span> <input class="campo" id="posts-video" min="0" type="number" value="0"/></div><p class="desc" data-k="pvn">Posts com vídeo dependem da diária de captação de vídeo (tela 5).</p></div></div></div>
+</div>
+<div class="pager"><button class="sec" data-go="-1" type="button" data-k="prev">← Anterior</button><span class="pos" data-pos="2"></span><button data-go="1" type="button" data-k="next">Próximo →</button></div>
+</div>
+</div>
+
+<!-- 4. Artes -->
+<div class="tela" data-t="3" hidden>
+<div class="wrap">
+<h2 data-k="h3">Artes, clipes e criativos para anúncios<button class="ic" type="button" data-info="sec-artes" aria-label="?">?</button></h2>
+<p class="lead" data-k="l3">Além dos posts, muitas marcas precisam de artes para anúncios e lojas online: Mercado Livre, Amazon, Shopee e e-commerce próprio. Escolha a quantidade por mês.</p>
+<div class="grupo"><h3 data-k="g3a">Quantidade por mês</h3><div id="artes-qtd"></div></div>
+<div class="grupo"><h3 data-k="g3b">Outros tipos de post avulso</h3><div id="avulsos"></div></div>
+<div class="grupo"><h3 data-k="gAds">Criativos para campanhas de Ads</h3><p class="desc" data-k="adsN">Os anúncios são subidos por vocês. Nós criamos os criativos.</p><div id="ads"></div></div>
+<div class="pager"><button class="sec" data-go="-1" type="button" data-k="prev">← Anterior</button><span class="pos" data-pos="3"></span><button data-go="1" type="button" data-k="next">Próximo →</button></div>
+</div>
+</div>
+
+<!-- 5. Fotos e vídeos -->
+<div class="tela" data-t="4" hidden>
+<div class="wrap">
+<h2 data-k="h4">Fotos de produto e vídeos<button class="ic" type="button" data-info="sec-fotos" aria-label="?">?</button></h2>
+<p class="lead" data-k="l4">Para fotos de catálogo e vídeos, escolha o que precisa. O vídeo começa com uma diária de captação, que cobre até 2 vídeos. A partir do terceiro, cada minuto é cobrado à parte.</p>
+<div class="grupo"><h3 data-k="g4a">Diária de fotos de catálogo</h3><div id="catalogo"></div></div>
+<div class="grupo"><h3 data-k="g4b">Vídeo</h3><div id="videos"></div></div>
+<div class="pager"><button class="sec" data-go="-1" type="button" data-k="prev">← Anterior</button><span class="pos" data-pos="4"></span><button data-go="1" type="button" data-k="next">Próximo →</button></div>
+</div>
+</div>
+
+<!-- 6. Resumo -->
+<div class="tela" data-t="5" hidden>
+<div class="wrap">
+<h2 data-k="h6">Seu resumo</h2>
+<p class="lead" data-k="l6">Confira a seleção. Depois, envie pelo WhatsApp para montarmos o orçamento.</p>
+<div class="card"><b data-k="obs">Observações</b><textarea id="obs" rows="3" data-kp="obsp"></textarea></div>
+<div class="destaque"><b data-k="respT">O que entendemos que vamos fazer</b><p class="desc" data-k="respP" style="color:#3a2a20;margin:6px 0 0">Entendemos que a criação das artes, vídeos e criativos escolhidos nesta proposta fica por nossa conta, conforme os itens selecionados. O agendamento, o texto, a publicação nas redes e marketplaces e o atendimento do inbox ficam sob responsabilidade da AmendoPRO. Confirme se está de acordo.</p></div>
+<div class="card"><label class="row" style="cursor:pointer"><input type="checkbox" id="acordo"><b data-k="acordo">De acordo com este entendimento</b></label>
+<b data-k="ajustesT" style="margin-top:14px">Ajustes que você gostaria de fazer</b>
+<textarea id="ajustes" rows="3" data-kp="ajustesP" style="margin-top:6px"></textarea></div>
+<div class="acoes">
+<button class="btn" id="salvarBtn" type="button" data-k="salvarBtn">Salvar suas respostas</button>
+<button class="btn sec" id="gerar" type="button" data-k="gerar">Gerar resumo</button>
+<a class="btn sec off" id="wa" href="https://wa.me/5511975517797?text=" rel="noopener" target="_blank" aria-disabled="true" data-k="wa">Enviar pelo WhatsApp</a>
+</div>
+<div class="saida" id="saida" data-k="vazio">Clique em "Gerar resumo" para ver a seleção.</div>
+<p id="salvomsg" class="desc" style="font-weight:700;margin:10px 0 0;color:#5C3B1E"></p>
+<div class="pager"><button class="sec" data-go="-1" type="button" data-k="prev">← Anterior</button><span class="pos" data-pos="5"></span><span></span></div>
+</div>
+</div>
+</main>
+
+<aside class="sig"><div class="wrap">
+<div>
+<p class="eyebrow" data-k="sigE">Estratégia e criação</p>
+<h2>DNA The Ocean Blue</h2>
+</div>
+<div>
+<p class="tx" data-k="sigT">Esta seleção nasceu do pedido enviado pela AmendoPRO e do que a marca precisa para comunicar com o público certo. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do mercado e do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+<div class="pil">
+<div><b data-k="p1t">Inteligência de mercado</b><span data-k="p1">Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+<div><b data-k="p2t">Criação e audiovisual</b><span data-k="p2">Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.</span></div>
+</div>
+<p class="who"><b>Luiz Fernando</b> · <span data-k="who1">estratégia e inteligência de mercado</span>  |  <b>Elaine Lazari</b> · <span data-k="who2">criação, audiovisual e mídias sociais</span></p>
+</div>
+</div></aside>
+<footer class="ob"><div class="wrap"><span>AmendoPRO</span><a href="https://theoceanblue.com.br" rel="noopener" target="_blank">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+
+<dialog id="dlg"><div class="dlg-h"><b id="dlg-t"></b></div><div class="dlg-b" id="dlg-b"></div><div class="dlg-f"><button class="btn" type="button" id="dlg-x">Fechar</button></div></dialog>
+
+<script>
+const UI = {
+pt: {
+ by:"Escolha de serviços · por", e0:"Escolha de serviços", h0:"Olá, Afonso.",
+ l0:"Conforme solicitado por mensagem, preparamos esta página com os serviços que você pediu, organizados em partes, para você escolher o que quer contratar.",
+ l0b:"Não há valores aqui. Depois da sua escolha, montamos o orçamento com os preços e uma proposta fechada para o seu mês.",
+ d0:"Como funciona:", d0b:"passe pelas telas, marque o que faz sentido e, no final, envie o resumo pelo WhatsApp.",
+ h1:"Feiras e eventos", l1:"Marque as feiras em que a sua marca deve estar. Para cada uma, escolha foto, vídeo ou os dois juntos, e os dias de evento. Se quiser, também pode pedir apoio para o stand.",
+ d1:"Foto e vídeo juntos:", d1b:"quando a cobertura é no mesmo dia, saem por um valor combinado, mais barato do que contratar separado.",
+ h2:"Posts do mês", l2:"Escolha a quantidade de posts por mês. Depois, diga quantos serão com foto e quantos serão com vídeo.",
+ g2a:"Quantidade por mês", g2b:"Tipo de post", pf:"Posts com foto", pv:"Posts com vídeo", qpm:"Quantidade por mês:", pvn:"Posts com vídeo dependem da diária de captação de vídeo (tela 5).",
+ h3:"Artes para marketplaces e e-commerce", l3:"Escolha a quantidade de artes e clipes para Mercado Livre e marketplaces, os avulsos e os criativos para campanhas de Ads.",
+ dStT:"Stories incluídos:", dStP:"cada post de feed sai também como story, com a mesma arte redimensionada. Reels também entram no story.",
+ gAds:"Criativos para campanhas de Ads", adsN:"Os anúncios são subidos por vocês. Nós criamos os criativos.",
+ adsQ:"Quantidade por mês", adsF:"Formato", adsFf:"Foto", adsFv:"Vídeo", adsP:"Público", adsPc:"B2C (consumidor final)", adsPb:"B2B (varejo e distribuidores)", adsR:"Tipo de produção", adsR1:"Com pessoas (gravação com atores)", adsR2:"Arte estática", adsR3:"Arte criativa", adsQt:"criativos por mês",
+ respT:"O que entendemos que vamos fazer", respP:"Entendemos que a criação das artes, vídeos e criativos escolhidos nesta proposta fica por nossa conta, conforme os itens selecionados. O agendamento, o texto, a publicação nas redes e marketplaces e o atendimento do inbox ficam sob responsabilidade da AmendoPRO. Confirme se está de acordo.",
+ g3a:"Quantidade por mês", g3b:"Outros tipos de post avulso",
+ h4:"Fotos de produto e vídeos", l4:"Para fotos de catálogo e vídeos, escolha o que precisa. A diária de captação cobre até 2 vídeos. Vídeos a mais são editados a partir do próprio material gravado nessa diária, cobrados por minuto. Antes de editar, avisamos se o material gravado permite vídeos a mais.",
+ g4a:"Diária de fotos de catálogo", g4b:"Vídeo",
+ h5:"Outros serviços", l5:"Marque os serviços que quer incluir. Se faltou algo que você esperava ver aqui, escreva nas observações da última tela.",
+ h6:"Seu resumo", l6:"Confira a seleção. Depois, envie pelo WhatsApp para montarmos o orçamento.",
+ obs:"Observações", obsp:"Outros serviços, prazos ou feiras que não estão na lista", gerar:"Gerar resumo", wa:"Enviar pelo WhatsApp",
+ vazio:"Clique em \"Gerar resumo\" para ver a seleção.", prev:"← Anterior", next:"Próximo →",
+ sigE:"Estratégia e criação", sigT:"Esta seleção nasceu do pedido enviado pela AmendoPRO e do que a marca precisa para comunicar com o público certo. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do mercado e do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.",
+ p1t:"Inteligência de mercado", p1:"Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.",
+ p2t:"Criação e audiovisual", p2:"Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.",
+ who1:"estratégia e inteligência de mercado", who2:"criação, audiovisual e mídias sociais",
+
+ tela:["Início","Feiras","Posts","Artes e Ads","Fotos e vídeos","Resumo"],
+ pos:" de ", sel:"Nenhum item selecionado ainda.", feira:["foto","vídeo","foto e vídeo juntos"], dias:"dia(s) de evento", stand:"com apoio para stand",
+ posts:"Posts por mês", comFoto:"com foto", comVideo:"com vídeo", artes:"Artes por mês para marketplaces e e-commerce", avulsos:"Posts avulsos", porMes:"por mês",
+ cat:"Diária de fotos de catálogo", diarias:"diária(s)", itens:"itens por diária", vidDiaria:"Diária de captação de vídeo", vidExtra:"Vídeos além dos 2 da diária", simples:"simples", complexo:"complexos", min:"min",
+ obsL:"Observações", aDefinir:"a definir", feiras:"Feiras", adsTitulo:"Criativos para Ads", salvarBtn:"Salvar suas respostas", salvarAntes:"Salve suas respostas antes de enviar pelo WhatsApp.", msgIntro:"Olá, Luiz Fernando. Seguem as minhas escolhas da página de serviços da AmendoPRO:", salvando:"Salvando as respostas…", salvoMsg:"Respostas salvas. Você pode copiar o resumo abaixo e enviar pelo WhatsApp.", erroMsg:"Não foi possível salvar agora. Copie o resumo abaixo e envie pelo WhatsApp.", gStand:"Apoio para stand", standT:"Quero apoio para o stand", standD:"Para quando você precisa de orçamentos com montadoras ou acompanhamento do projeto do stand.", standQ:"Em quais feiras:", sim:"sim",
+ acordo:"De acordo com este entendimento", ajustesT:"Ajustes que você gostaria de fazer", ajustesP:"Escreva aqui os ajustes, se houver.", entOk:"Entendimento: de acordo", entNo:"Entendimento: ainda não confirmado", ajLbl:"Ajustes", fechar:"Fechar", saibaMais:"Saiba o que é este serviço",
+},
+es: {
+ by:"Elección de servicios · por", e0:"Elección de servicios", h0:"Hola, Afonso.",
+ l0:"Según lo solicitado por mensaje, preparamos esta página con los servicios que usted pidió, organizados por partes, para que elija lo que quiere contratar.",
+ l0b:"Aquí no hay precios. Después de su elección, armamos el presupuesto con los valores y una propuesta cerrada para su mes.",
+ d0:"Cómo funciona:", d0b:"recorra las pantallas, marque lo que tiene sentido y, al final, envíe el resumen por WhatsApp.",
+ h1:"Ferias y eventos", l1:"Marque las ferias en las que su marca debe estar. Para cada una, elija foto, video o los dos juntos, y los días de evento. Si quiere, también puede pedir apoyo para el stand.",
+ d1:"Foto y video juntos:", d1b:"cuando la cobertura es el mismo día, se cobran por un valor combinado, más económico que contratarlos por separado.",
+ h2:"Publicaciones del mes", l2:"Elija la cantidad de publicaciones por mes. Luego, indique cuántas serán con foto y cuántas con video.",
+ g2a:"Cantidad por mes", g2b:"Tipo de publicación", pf:"Publicaciones con foto", pv:"Publicaciones con video", qpm:"Cantidad por mes:", pvn:"Las publicaciones con video dependen de la jornada de captación de video (pantalla 5).",
+ h3:"Artes para marketplaces y e-commerce", l3:"Elija la cantidad de artes y clips para Mercado Libre y marketplaces, las publicaciones sueltas y los creativos para campañas de Ads.",
+ dStT:"Stories incluidos:", dStP:"cada publicación de feed sale también como story, con la misma arte redimensionada. Los Reels también entran en story.",
+ gAds:"Creativos para campañas de Ads", adsN:"Los anuncios los suben ustedes. Nosotros creamos los creativos.",
+ adsQ:"Cantidad por mes", adsF:"Formato", adsFf:"Foto", adsFv:"Video", adsP:"Público", adsPc:"B2C (consumidor final)", adsPb:"B2B (comercio y distribuidores)", adsR:"Tipo de producción", adsR1:"Con personas (grabación con actores)", adsR2:"Arte estática", adsR3:"Arte creativa", adsQt:"creativos por mes",
+ respT:"Lo que entendemos que vamos a hacer", respP:"Entendemos que la creación de las artes, videos y creativos elegidos en esta propuesta queda a nuestro cargo, según los ítems seleccionados. La programación, el texto, la publicación en redes y marketplaces, y la atención del inbox quedan a cargo de AmendoPRO. Por favor, confirme si está de acuerdo.",
+ g3a:"Cantidad por mes", g3b:"Otros tipos de publicación suelta",
+ h4:"Fotos de producto y videos", l4:"Para fotos de catálogo y videos, elija lo que necesita. La jornada de captación cubre hasta 2 videos. Los videos adicionales se editan a partir del mismo material grabado en esa jornada, con cobro por minuto. Antes de editar, avisamos si el material grabado permite más videos.",
+ g4a:"Jornada de fotos de catálogo", g4b:"Video",
+ h5:"Otros servicios", l5:"Marque los servicios que quiere incluir. Si falta algo que esperaba ver aquí, escríbalo en las observaciones de la última pantalla.",
+ h6:"Su resumen", l6:"Revise la selección. Luego, envíela por WhatsApp para armar el presupuesto.",
+ obs:"Observaciones", obsp:"Otros servicios, plazos o ferias que no están en la lista", gerar:"Generar resumen", wa:"Enviar por WhatsApp",
+ vazio:"Haga clic en \"Generar resumen\" para ver la selección.", prev:"← Anterior", next:"Siguiente →",
+ sigE:"Estrategia y creación", sigT:"Esta selección nació del pedido enviado por AmendoPRO y de lo que la marca necesita para comunicarse con el público correcto. Así trabaja The Ocean Blue: une la lectura del mercado y del consumidor con la creación que convierte esa lectura en imagen, video y contenido que el cliente quiere ver y compartir.",
+ p1t:"Inteligencia de mercado", p1:"Metodología de geomarketing de nuestra trayectoria en estudios de expansión para grandes cadenas.",
+ p2t:"Creación y audiovisual", p2:"Dirección creativa, video y redes sociales que transforman la idea en experiencia y difusión.",
+ who1:"estrategia e inteligencia de mercado", who2:"creación, audiovisual y redes sociales",
+
+ tela:["Inicio","Ferias","Publicaciones","Artes y Ads","Fotos y video","Resumen"],
+ pos:" de ", sel:"Ningún elemento seleccionado todavía.", feira:["foto","video","foto y video juntos"], dias:"día(s) de evento", stand:"con apoyo para stand",
+ posts:"Publicaciones por mes", comFoto:"con foto", comVideo:"con video", artes:"Artes por mes para marketplaces y e-commerce", avulsos:"Publicaciones sueltas", porMes:"por mes",
+ cat:"Jornada de fotos de catálogo", diarias:"jornada(s)", itens:"ítems por jornada", vidDiaria:"Jornada de captación de video", vidExtra:"Videos además de los 2 de la jornada", simples:"simples", complexo:"complejos", min:"min",
+ obsL:"Observaciones", aDefinir:"a definir", feiras:"Ferias", adsTitulo:"Creativos para Ads", salvarBtn:"Guardar sus respuestas", salvarAntes:"Guarde sus respuestas antes de enviar por WhatsApp.", msgIntro:"Hola, Luiz Fernando. Estas son mis elecciones de la página de servicios de AmendoPRO:", salvando:"Guardando las respuestas…", salvoMsg:"Respuestas guardadas. Puede copiar el resumen de abajo y enviarlo por WhatsApp.", erroMsg:"No fue posible guardar ahora. Copie el resumen de abajo y envíelo por WhatsApp.", gStand:"Apoyo para stand", standT:"Quiero apoyo para el stand", standD:"Para cuando necesita presupuestos con empresas de montaje o acompañamiento del proyecto del stand.", standQ:"En qué ferias:", sim:"sí",
+ acordo:"De acuerdo con este entendimiento", ajustesT:"Ajustes que le gustaría hacer", ajustesP:"Escriba aquí los ajustes, si los hay.", entOk:"Entendimiento: de acuerdo", entNo:"Entendimiento: aún no confirmado", ajLbl:"Ajustes", fechar:"Cerrar", saibaMais:"Conozca este servicio",
+}};
+
+
+const INFO = {
+pt: {
+ posts:{t:"Posts do mês",b:["Cada post de feed é criado com foto ou vídeo, com arte e texto para o feed.","Cada post de feed também sai como story, com a mesma arte redimensionada. Reels também entram no story.","Posts com vídeo dependem da diária de captação de vídeo."]},
+ artes:{t:"Artes e clipes para marketplaces",b:["Artes e clipes para Mercado Livre e outros marketplaces, na quantidade escolhida por mês.","Detalhes de formato e prazo de cada peça: a confirmar."]},
+ avSemFoto:{t:"Post avulso sem foto",b:["Criamos arte e texto a partir da identidade visual da marca, sem fotografar produto.","Você escolhe quantos por mês."]},
+ avMaterial:{t:"Post com material do cliente",b:["Criamos arte e texto a partir de fotos e vídeos que a própria marca envia.","Neste caso não há diária de fotografia."]},
+ avAnimado:{t:"Criativo de post animado",b:["Arte em movimento para feed e stories, feita a partir do material da marca ou de arte criada por nós."]},
+ ads:{t:"Criativos para campanhas de Ads",b:["Criamos as artes e os vídeos para os anúncios. Vocês sobem as campanhas nas plataformas.","Você escolhe a quantidade por mês (4, 8 ou 12), o formato (foto ou vídeo), o público (B2C, consumidor final, ou B2B, varejo e distribuidores) e o tipo de produção: com pessoas (gravação com atores), arte estática ou arte criativa."]},
+ catalogo:{t:"Diária de fotos de catálogo",b:["Precisamos receber os produtos do cliente com no mínimo 7 dias de antecedência, para a análise da pauta.","Com o briefing do cliente, desenvolvemos a pauta e fazemos a captação em estúdio próprio ou locado, em local apropriado.","O material é então editado e formatado conforme o serviço contratado. A sessão dura de 4 a 6 horas, com fotógrafo e direção de arte.","Você escolhe 4, 8 ou 12 itens por diária."]},
+ videoDiaria:{t:"Diária de captação de vídeo",b:["Captação em sessão de 4 a 6 horas, com a pauta feita a partir do briefing do cliente.","Cobre até 2 vídeos, editados a partir do material gravado nessa diária.","Prazo de antecedência para o briefing: a confirmar."]},
+ videoExtra:{t:"Vídeos além dos 2 da diária",b:["Vídeos a mais são editados a partir do próprio material bruto gravado na diária de captação.","Cobrados por minuto de vídeo finalizado.","Antes de editar, avisamos se o material gravado permite vídeos a mais."]},
+ feiras:{t:"Cobertura de feiras e eventos",b:["Fotos e/ou vídeos nos dias de evento. Você escolhe foto, vídeo ou foto e vídeo juntos.","Quando os dois são feitos no mesmo dia, o valor combinado é menor do que contratar separado.","Fazemos a cobertura do evento em um dia ou mais, dependendo da complexidade e da pauta enviada.","Cada dia de evento tem deslocamento. Feiras fora de São Paulo podem ter despesas de locomoção a confirmar."]},
+ stand:{t:"Apoio para stand",b:["Esse apoio é para quando você precisa de orçamentos, de montadoras ou de acompanhamento do projeto do stand.","O detalhamento de cada etapa está a confirmar antes da contratação."]}
+},
+es: {
+ posts:{t:"Publicaciones del mes",b:["Cada publicación de feed se crea con foto o video, con arte y texto para el feed.","Cada publicación de feed también sale como story, con la misma arte redimensionada. Los Reels también entran en story.","Las publicaciones con video dependen de la jornada de captación de video."]},
+ artes:{t:"Artes y clips para marketplaces",b:["Artes y clips para Mercado Libre y otros marketplaces, en la cantidad elegida por mes.","Detalles de formato y plazo de cada pieza: a confirmar."]},
+ avSemFoto:{t:"Publicación suelta sin foto",b:["Creamos arte y texto a partir de la identidad visual de la marca, sin fotografiar producto.","Usted elige cuántas por mes."]},
+ avMaterial:{t:"Publicación con material del cliente",b:["Creamos arte y texto a partir de fotos y videos que la propia marca envía.","En este caso no hay jornada de fotografía."]},
+ avAnimado:{t:"Creativo de publicación animada",b:["Arte en movimiento para feed y stories, hecho a partir del material de la marca o de arte creada por nosotros."]},
+ ads:{t:"Creativos para campañas de Ads",b:["Creamos las artes y los videos para los anuncios. Ustedes suben las campañas en las plataformas.","Usted elige la cantidad por mes (4, 8 o 12), el formato (foto o video), el público (B2C, consumidor final, o B2B, comercio y distribuidores) y el tipo de producción: con personas (grabación con actores), arte estática o arte creativa."]},
+ catalogo:{t:"Jornada de fotos de catálogo",b:["Necesitamos recibir los productos del cliente con un mínimo de 7 días de antelación, para el análisis de la pauta.","Con el briefing del cliente, desarrollamos la pauta y hacemos la captación en estudio propio o alquilado, en un lugar adecuado.","El material se edita y se formatea según el servicio contratado. La sesión dura de 4 a 6 horas, con fotógrafo y dirección de arte.","Usted elige 4, 8 o 12 ítems por jornada."]},
+ videoDiaria:{t:"Jornada de captación de video",b:["Captación en sesión de 4 a 6 horas, con la pauta hecha a partir del briefing del cliente.","Cubre hasta 2 videos, editados a partir del material grabado en esa jornada.","Plazo de antelación para el briefing: a confirmar."]},
+ videoExtra:{t:"Videos además de los 2 de la jornada",b:["Los videos adicionales se editan a partir del propio material bruto grabado en la jornada de captación.","Se cobran por minuto de video final.","Antes de editar, avisamos si el material grabado permite más videos."]},
+ feiras:{t:"Cobertura de ferias y eventos",b:["Fotos y/o videos en los días de evento. Usted elige foto, video o foto y video juntos.","Cuando los dos se hacen el mismo día, el valor combinado es menor que contratarlos por separado.","Hacemos la cobertura del evento en un día o más, según la complejidad y la pauta enviada.","Cada día de evento tiene traslado. Las ferias fuera de São Paulo pueden tener gastos de locomoción a confirmar."]},
+ stand:{t:"Apoyo para stand",b:["Este apoyo es para cuando necesita presupuestos, empresas de montaje o acompañamiento del proyecto del stand.","El detalle de cada etapa está por confirmar antes de contratar."]}
+}};
+
+const SECTIONS = {
+ "sec-feiras": ["feiras"],
+ "sec-posts": ["posts"],
+ "sec-artes": ["artes","avSemFoto","avMaterial","avAnimado","ads"],
+ "sec-fotos": ["catalogo","videoDiaria","videoExtra"]
+};
+
+const FEIRAS = [
+ ["Super Rio Expofood","Supermercados, food service, alimentos e bebidas. Março, Riocentro, Rio de Janeiro/RJ.","Supermercados, food service, alimentos y bebidas. Marzo, Riocentro, Río de Janeiro/RJ."],
+ ["Anuga Select Brazil","Alimentos e bebidas. Abril, São Paulo/SP.","Alimentos y bebidas. Abril, São Paulo/SP."],
+ ["APAS Show","Varejo supermercadista, alimentos e bebidas. Maio, Expo Center Norte, São Paulo/SP.","Retail supermercadista, alimentos y bebidas. Mayo, Expo Center Norte, São Paulo/SP."],
+ ["Fispal Food Service e Fispal Sorvetes","Food service, cafés, sorvetes e confeitaria. Maio, Distrito Anhembi, São Paulo/SP.","Food service, cafés, helados y pastelería. Mayo, Distrito Anhembi, São Paulo/SP."],
+ ["Bio Brazil Fair e Naturaltech","Orgânicos, naturais, saudáveis, suplementos e veganos. Junho, Distrito Anhembi, São Paulo/SP.","Orgánicos, naturales, saludables, suplementos y veganos. Junio, Distrito Anhembi, São Paulo/SP."],
+ ["ExpoSuper","Varejo alimentar e supermercados. Junho, Expocentro, Balneário Camboriú/SC.","Retail alimentario y supermercados. Junio, Expocentro, Balneário Camboriú/SC."],
+ ["Fispal Tecnologia e TecnoCarne","Processamento, automação, embalagem e logística. Junho, São Paulo Expo, São Paulo/SP.","Procesamiento, automatización, envase y logística. Junio, São Paulo Expo, São Paulo/SP."],
+ ["FIPAN","Panificação, confeitaria e food service. Julho, Expo Center Norte, São Paulo/SP.","Panadería, pastelería y food service. Julio, Expo Center Norte, São Paulo/SP."],
+ ["Fi South America (FiSA)","Ingredientes para alimentos, bebidas e suplementos. Agosto, São Paulo Expo, São Paulo/SP.","Ingredientes para alimentos, bebidas y suplementos. Agosto, São Paulo Expo, São Paulo/SP."],
+ ["Expocachaça, Brasilbier e Minas + Doce","Cachaça, cervejas especiais, doces, queijos, vinhos e azeites. Agosto, CenterMinas Expo, Belo Horizonte/MG.","Cachaça, cervezas especiales, dulces, quesos, vinos y aceites. Agosto, CenterMinas Expo, Belo Horizonte/MG."],
+ ["Superminas Food Show","Supermercados e panificação. Outubro, Expominas, Belo Horizonte/MG.","Supermercados y panadería. Octubre, Expominas, Belo Horizonte/MG."],
+ ["VegFest Brasil","Evento vegano. Dezembro, local a confirmar.","Evento vegano. Diciembre, lugar a confirmar."]
+];
+const AVULSOS = [
+ ["Post avulso sem foto","Criação de arte e texto sem foto própria.","Creación de arte y texto sin foto propia."],
+ ["Post com material do cliente","Arte e texto a partir de fotos que a própria marca envia.","Arte y texto a partir de fotos que envía la propia marca."],
+ ["Criativo de post animado","Arte em movimento para feed e stories.","Arte en movimiento para feed y stories."]
+];
+
+const EP = "https://script.google.com/macros/s/AKfycbyAAzMEk6Tuv1ZPukGLSu5uR46uzSacwI7hYh6s2moJOPtaSTJ1deZ0CQIix5MGGs3b9w/exec";
+
+function enviarPlanilha(L) {
+  const rows = []; let sec = "Resumo";
+  L.forEach(l => {
+    if (l.endsWith(":")) { sec = l.slice(0, -1); return; }
+    const t = l.startsWith("- ") ? l.slice(2) : l;
+    const idx = t.indexOf(": ");
+    if (idx > 0) rows.push({ secao: sec, item: t.slice(0, idx), valor: t.slice(idx + 2) });
+    else rows.push({ secao: sec, item: t, valor: "" });
+  });
+  const m = $("salvomsg"), u = U();
+  m.style.color = "#5C3B1E"; m.textContent = u.salvando;
+  fetch(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ projeto: "AmendoPRO", pagina: "Escolha de serviços (versão 4)", envio: Date.now().toString(36), idioma: lang, linhas: rows }) })
+    .then(() => { m.style.color = "#3D6B2E"; m.textContent = u.salvoMsg; setSalvo(true); })
+    .catch(() => { m.style.color = "#8A2A1A"; m.textContent = u.erroMsg; setSalvo(false); });
+}
+
+let lang = "pt", cur = 0, ultimoL = null, salvo = false;
+
+function setSalvo(v) {
+  salvo = v;
+  const w = $("wa");
+  w.classList.toggle("off", !v);
+  w.setAttribute("aria-disabled", v ? "false" : "true");
+  if (!v) $("salvomsg").textContent = U().salvarAntes;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const U = () => UI[lang];
+
+function ic(k){ return `<button class="ic" type="button" data-info="${k}" aria-label="?">?</button>`; }
+
+function montar() {
+  const u = U();
+  $("feiras").innerHTML = FEIRAS.map((f,i) => `
+    <div class="card" data-f="${i}"><div class="row"><input type="checkbox" class="f-on" data-i="${i}"><div>
+      <b>${esc(f[0])}</b><div class="desc">${esc(lang==="pt"?f[1]:f[2])}</div>
+      <div class="opts">
+        <label><input type="radio" name="f${i}" value="foto"> Foto</label>
+        <label><input type="radio" name="f${i}" value="video"> Vídeo</label>
+        <label><input type="radio" name="f${i}" value="juntos"> ${lang==="pt"?"Foto e vídeo juntos":"Foto y video juntos"}</label>
+        <label><input class="campo" type="number" min="0" value="0" data-dias="${i}" style="width:64px"> ${u.dias}</label>
+      </div></div></div></div>`).join("");
+
+  const pq = [4,8,12];
+  $("posts-qtd").innerHTML = pq.map(v => `<div class="card"><label class="row" style="cursor:pointer"><input type="radio" name="posts" value="${v}"><b>${v} ${lang==="pt"?"posts por mês":"publicaciones por mes"}</b></label></div>`).join("");
+  $("artes-qtd").innerHTML = pq.map(v => `<div class="card"><label class="row" style="cursor:pointer"><input type="radio" name="artes" value="${v}"><b>${v} ${lang==="pt"?"artes por mês":"artes por mes"}</b></label></div>`).join("");
+  $("avulsos").innerHTML = AVULSOS.map((a,i) => `
+    <div class="card"><div class="row"><input type="checkbox" class="av-on" data-i="${i}"><div><b>${esc(a[0])}</b><div class="desc">${esc(lang==="pt"?a[1]:a[2])}</div>
+      <div class="opts"><span>${lang==="pt"?"Quantidade por mês:":"Cantidad por mes:"}</span> <input class="campo" type="number" min="0" value="0" data-av="${i}"></div></div></div></div>`).join("");
+
+  $("ads").innerHTML = `
+    <div class="card"><div class="row"><span></span><div><b>${u.adsQ}</b>
+      <div class="opts">${[4,8,12].map(v => `<label><input type="radio" name="ads-q" value="${v}"> ${v} ${u.adsQt}</label>`).join("")}</div></div></div></div>
+    <div class="card"><div class="row"><span></span><div><b>${u.adsF}</b>
+      <div class="opts"><label><input type="checkbox" id="ads-foto"> ${u.adsFf}</label><label><input type="checkbox" id="ads-video"> ${u.adsFv}</label></div></div></div></div>
+    <div class="card"><div class="row"><span></span><div><b>${u.adsP}</b>
+      <div class="opts"><label><input type="radio" name="ads-p" value="B2C"> ${u.adsPc}</label><label><input type="radio" name="ads-p" value="B2B"> ${u.adsPb}</label></div></div></div></div>
+    <div class="card"><div class="row"><span></span><div><b>${u.adsR}</b>
+      <div class="opts"><label><input type="checkbox" class="ads-r" value="pessoas"> ${u.adsR1}</label><label><input type="checkbox" class="ads-r" value="estatica"> ${u.adsR2}</label><label><input type="checkbox" class="ads-r" value="criativa"> ${u.adsR3}</label></div></div></div></div>`;
+
+  $("catalogo").innerHTML = `
+    <div class="card"><div class="row"><input type="checkbox" id="cat-on"><div><b>${u.cat}</b>
+      <div class="desc">${lang==="pt"?"Fotógrafo e direção de arte, em sessão de 4 a 6 horas.":"Fotógrafo y dirección de arte, en sesión de 4 a 6 horas."}</div>
+      <div class="opts">${[4,8,12].map(v => `<label><input type="radio" name="cat" value="${v}"> ${v} ${u.itens}</label>`).join("")}</div>
+      <div class="opts"><span>${lang==="pt"?"Quantidade de diárias:":"Cantidad de jornadas:"}</span> <input class="campo" type="number" min="0" value="0" id="cat-diarias"></div>
+    </div></div></div>`;
+
+  $("videos").innerHTML = `
+    <div class="card"><div class="row"><input type="checkbox" id="vid-diaria"><div><b>${u.vidDiaria}</b>
+      <div class="desc">${lang==="pt"?"Cobre até 2 vídeos, em sessão de 4 a 6 horas.":"Cubre hasta 2 videos, en sesión de 4 a 6 horas."}</div>
+      <div class="opts"><span>${lang==="pt"?"Quantidade de diárias:":"Cantidad de jornadas:"}</span> <input class="campo" type="number" min="0" value="0" id="vid-diarias"></div>
+    </div></div></div>
+    <div class="card"><div class="row"><span></span><div><b>${u.vidExtra}</b>
+      <div class="desc">${lang==="pt"?"Editados a partir do material bruto gravado na própria diária de captação. Cobrados por minuto de vídeo finalizado. Avisamos antes da edição se o material permite vídeos a mais.":"Editados a partir del material bruto grabado en la propia jornada de captación. Se cobran por minuto de video final. Avisamos antes de la edición si el material permite más videos."}</div>
+      <div class="opts"><span>${u.simples}:</span> <input class="campo" type="number" min="0" value="0" id="vid-simples"> ${u.min}</div>
+      <div class="opts"><span>${lang==="pt"?"Complexos (mais edição, locução ou legenda):":"Complejos (más edición, locución o subtítulos):"}</span> <input class="campo" type="number" min="0" value="0" id="vid-complexo"> ${u.min}</div>
+    </div></div></div>`;
+
+  $("abas").innerHTML = u.tela.map((t,i) => `<button type="button" data-i="${i}"><span class="n">${i+1}</span>${t}</button>`).join("");
+}
+
+function setT(el, t) {
+  if (el.querySelector(":scope > .ic")) {
+    const tn = [...el.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
+    if (tn) tn.nodeValue = t; else el.insertBefore(document.createTextNode(t), el.firstChild);
+  } else el.textContent = t;
+}
+function openInfo(k) {
+  if (SECTIONS[k]) {
+    $("dlg-t").textContent = U().saibaMais;
+    $("dlg-b").innerHTML = SECTIONS[k].map(sub => {
+      const d = INFO[lang][sub];
+      return "<h4 style=\"margin:14px 0 6px;color:#5C3B1E\">" + esc(d.t) + "</h4>" + d.b.map(x => "<p>" + esc(x) + "</p>").join("");
+    }).join("");
+  } else {
+    const d = INFO[lang][k]; if (!d) return;
+    $("dlg-t").textContent = d.t;
+    $("dlg-b").innerHTML = d.b.map(x => "<p>" + esc(x) + "</p>").join("");
+  }
+  $("dlg").showModal();
+}
+function traduzir() {
+  const u = U();
+  document.querySelectorAll("[data-k]").forEach(el => { const k = el.dataset.k; if (u[k] !== undefined && typeof u[k] === "string") setT(el, u[k]); });
+  $("dlg-x").textContent = u.fechar;
+  document.querySelectorAll("[data-kp]").forEach(el => el.placeholder = u[el.dataset.kp]);
+  document.querySelectorAll("[data-pos]").forEach(el => { const i = +el.dataset.pos; el.textContent = (i+1) + u.pos + u.tela.length + " · " + u.tela[i]; });
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
+  document.title = lang === "pt" ? "AmendoPRO · Escolha de serviços" : "AmendoPRO · Elección de servicios";
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  $("saida").textContent = u.vazio;
+}
+
+function ir(i) {
+  const n = U().tela.length;
+  i = Math.max(0, Math.min(n-1, i)); cur = i;
+  document.querySelectorAll(".tela").forEach((t,k) => t.hidden = k !== i);
+  document.querySelectorAll(".nav3 button").forEach((b,k) => b.classList.toggle("on", k === i));
+  document.querySelectorAll("[data-go]").forEach(b => { const g = +b.dataset.go; b.disabled = (g<0 && i===0) || (g>0 && i===n-1); });
+  $("prog").style.width = ((i+1)/n*100) + "%";
+  window.scrollTo({top:0, behavior:"smooth"});
+  try { history.replaceState(null, "", "#" + (i+1)); } catch(e) {}
+}
+
+function gerar() {
+  const u = U(), L = [];
+  const feiras = [];
+  document.querySelectorAll(".f-on").forEach(cb => {
+    if (!cb.checked) return;
+    const i = cb.dataset.i;
+    const tipo = (document.querySelector(`input[name="f${i}"]:checked`)||{}).value;
+    const dias = +document.querySelector(`[data-dias="${i}"]`).value || 0;
+    const rot = {foto:u.feira[0], video:u.feira[1], juntos:u.feira[2]}[tipo] || u.aDefinir;
+    feiras.push(`- ${FEIRAS[i][0]}: ${rot}, ${dias} ${u.dias}`);
+  });
+  if (feiras.length) L.push(u.feiras + ":", ...feiras);
+  if ($("stand-on").checked) { const fs = $("stand-feiras").value.trim(); L.push(u.gStand + ": " + u.sim + (fs ? " (" + fs + ")" : "")); }
+
+  const pq = (document.querySelector('input[name="posts"]:checked')||{}).value;
+  const pf = +$("posts-foto").value || 0, pv = +$("posts-video").value || 0;
+  if (pq || pf || pv) L.push(`${u.posts}: ${pq || u.aDefinir} (${pf} ${u.comFoto}, ${pv} ${u.comVideo})`);
+
+  const aq = (document.querySelector('input[name="artes"]:checked')||{}).value;
+  if (aq) L.push(`${u.artes}: ${aq}`);
+  document.querySelectorAll(".av-on").forEach(cb => {
+    if (!cb.checked) return;
+    const i = cb.dataset.i, q = +document.querySelector(`[data-av="${i}"]`).value || 0;
+    L.push(`- ${lang==="pt"?AVULSOS[i][0]:AVULSOS[i][0]}: ${q} ${u.porMes}`);
+  });
+
+  const adsQ = (document.querySelector('input[name="ads-q"]:checked')||{}).value;
+  const adsP = (document.querySelector('input[name="ads-p"]:checked')||{}).value;
+  const adsFmt = [$("ads-foto").checked ? u.adsFf : "", $("ads-video").checked ? u.adsFv : ""].filter(Boolean).join(" + ");
+  const adsRot = [...document.querySelectorAll(".ads-r:checked")].map(c => ({pessoas:u.adsR1, estatica:u.adsR2, criativa:u.adsR3})[c.value]).join(" + ");
+  if (adsQ || adsFmt || adsP || adsRot) L.push(`${u.adsTitulo}: ${adsQ || u.aDefinir} ${u.adsQt}; ${u.adsF.toLowerCase()}: ${adsFmt || u.aDefinir}; ${u.adsP}: ${adsP || u.aDefinir}; ${u.adsR.toLowerCase()}: ${adsRot || u.aDefinir}`);
+
+  const cq = (document.querySelector('input[name="cat"]:checked')||{}).value;
+  const cd = +$("cat-diarias").value || 0;
+  if (cq || cd) L.push(`${u.cat}: ${cd} ${u.diarias}, ${cq || u.aDefinir} ${u.itens}`);
+
+  const vd = +$("vid-diarias").value || 0;
+  if ($("vid-diaria").checked || vd) L.push(`${u.vidDiaria}: ${vd || u.aDefinir} ${u.diarias}`);
+  const vs = +$("vid-simples").value || 0, vc = +$("vid-complexo").value || 0;
+  if (vs || vc) L.push(`${u.vidExtra}: ${vs} ${u.min} ${u.simples}, ${vc} ${u.min} ${u.complexo}`);
+
+
+  L.push($("acordo").checked ? u.entOk : u.entNo);
+  const aj = $("ajustes").value.trim();
+  if (aj) L.push(u.ajLbl + ": " + aj);
+
+  const obs = $("obs").value.trim();
+  if (obs) L.push(u.obsL + ": " + obs);
+
+  const texto = L.length ? L.join("\n") : u.sel;
+  $("saida").textContent = texto;
+  ultimoL = L;
+  $("wa").href = "https://wa.me/5511975517797?text=" + encodeURIComponent(u.msgIntro + "\n\n" + texto);
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.l; montar(); traduzir(); ir(cur);
+}));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => ir(cur + +b.dataset.go)));
+document.querySelector(".nav3").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ir(+b.dataset.i); });
+$("gerar").addEventListener("click", gerar);
+$("salvarBtn").addEventListener("click", () => {
+  gerar();
+  if (ultimoL && ultimoL.length) enviarPlanilha(ultimoL);
+  else { $("salvomsg").style.color = "#8A2A1A"; $("salvomsg").textContent = U().vazio; }
+});
+$("wa").addEventListener("click", e => { if (!salvo) e.preventDefault(); });
+document.addEventListener("input", () => { if (salvo) setSalvo(false); });
+document.addEventListener("change", () => { if (salvo) setSalvo(false); });
+document.addEventListener("click", e => { const b = e.target.closest(".ic"); if (b) { e.preventDefault(); openInfo(b.dataset.info); } });
+$("dlg-x").addEventListener("click", () => $("dlg").close());
+
+montar(); traduzir(); setSalvo(false);
+const h = parseInt((location.hash||"").replace("#",""), 10);
+ir(h >= 1 && h <= 6 ? h-1 : 0);
+</script>
+</body>
+</html>
