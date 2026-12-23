@@ -105,7 +105,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 <div class="quebra"></div>
 <section class="wrap">
   <h2>5. Feiras e eventos</h2>
-  <p>Marque as feiras que a sua marca deve cobrir, o que precisa em cada uma (foto, vídeo ou os dois) e quantos dias de evento. O deslocamento de R$ 350 é cobrado por dia de evento. Se foto e vídeo forem no mesmo dia, o deslocamento é cobrado uma vez.</p>
+  <p>Marque as feiras que a sua marca deve cobrir, escolha foto, vídeo ou foto e vídeo juntos (com valor especial para os dois) e informe quantos dias de evento. O deslocamento de R$ 350 é cobrado por dia de evento. Se foto e vídeo forem no mesmo dia, o deslocamento é cobrado uma vez.</p>
   <div id="feiras"></div>
 </section>
 
@@ -168,7 +168,7 @@ const VIDEOS = [
   { id:"vd2", n:"Vídeo complexo", d:"Animação com IA, edição no Premiere, locução, legenda e tradução. Trilha incluída.", v:157 }
 ];
 const CATALOGO = 1925;
-const FEIRA_FOTO = 1925, FEIRA_VIDEO = 2191.45, DESLOC = 350;
+const FEIRA_FOTO = 1925, FEIRA_VIDEO = 2191.45, FEIRA_JUNTOS = 2697, DESLOC = 350;
 const FEIRAS = [
   "Super Rio Expofood (março, Rio de Janeiro/RJ)",
   "Anuga Select Brazil (abril, São Paulo/SP)",
@@ -225,8 +225,9 @@ function montarFeiras() {
       <div>
         <b>${f}</b>
         <div class="opts">
-          <label><input type="checkbox" class="foto"> Foto (${brl(FEIRA_FOTO)} por dia)</label>
-          <label><input type="checkbox" class="video"> Vídeo (${brl(FEIRA_VIDEO)} por dia)</label>
+          <label><input type="radio" name="feira${i}" value="foto" class="tipo"> Foto (${brl(FEIRA_FOTO)} por dia)</label>
+          <label><input type="radio" name="feira${i}" value="video" class="tipo"> Vídeo (${brl(FEIRA_VIDEO)} por dia)</label>
+          <label><input type="radio" name="feira${i}" value="juntos" class="tipo"> Foto e vídeo juntos (${brl(FEIRA_JUNTOS)} por dia)</label>
           <label>Dias de evento <input type="number" min="0" value="0" class="dias"></label>
         </div>
       </div>
@@ -245,12 +246,13 @@ function calcularFeiras() {
   let total = 0, linhas = [];
   document.querySelectorAll(".feira").forEach((el, i) => {
     if (!el.querySelector(".marcar").checked) return;
-    const foto = el.querySelector(".foto").checked, video = el.querySelector(".video").checked;
+    const tipo = (el.querySelector(".tipo:checked") || {}).value;
     const dias = Math.max(0, parseInt(el.querySelector(".dias").value || "0", 10));
-    if (!dias || (!foto && !video)) return;
-    const valor = dias * ((foto ? FEIRA_FOTO : 0) + (video ? FEIRA_VIDEO : 0) + DESLOC);
+    if (!dias || !tipo) return;
+    const diaria = tipo === "foto" ? FEIRA_FOTO : tipo === "video" ? FEIRA_VIDEO : FEIRA_JUNTOS;
+    const valor = dias * (diaria + DESLOC);
     total += valor;
-    linhas.push({ nome: FEIRAS[i], foto, video, dias, valor });
+    linhas.push({ nome: FEIRAS[i], tipo, dias, valor });
   });
   return { total, linhas };
 }
@@ -276,8 +278,8 @@ function montarMensagem() {
   VIDEOS.forEach(v => { const q = quantidade(v.id); if (q) t += "- " + q + " min de " + v.n.toLowerCase() + " — " + brl(q * v.v) + "\n"; });
   const qc = quantidade("cat"); if (qc) t += "- " + qc + " diária(s) de fotos para catálogo — " + brl(qc * CATALOGO) + "\n";
   r.feiras.linhas.forEach(f => {
-    const tipo = [f.foto ? "foto" : "", f.video ? "vídeo" : ""].filter(Boolean).join(" e ");
-    t += "- " + f.nome + ": " + tipo + ", " + f.dias + " dia(s) — " + brl(f.valor) + "\n";
+    const rotulo = { foto: "foto", video: "vídeo", juntos: "foto e vídeo juntos" }[f.tipo];
+    t += "- " + f.nome + ": " + rotulo + ", " + f.dias + " dia(s) — " + brl(f.valor) + "\n";
   });
   t += "\nTotal do mês de contratação: " + brl(r.pacote.v + r.pontual) + "\n";
   return t;
