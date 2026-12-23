@@ -91,7 +91,7 @@ footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px so
 <div class="quebra"></div>
 <section class="wrap">
   <h2>3. Vídeos</h2>
-  <p>Valores por minuto de vídeo finalizado. A trilha sonora está incluída.</p>
+  <p>A diária de captação de vídeo custa R$ 2.191,45 e inclui até 2 vídeos. Vídeos adicionais são cobrados por minuto de vídeo finalizado. A trilha sonora está incluída.</p>
   <div id="videos"></div>
 </section>
 
@@ -168,6 +168,7 @@ const VIDEOS = [
   { id:"vd2", n:"Vídeo complexo", d:"Animação com IA, edição no Premiere, locução, legenda e tradução. Trilha incluída.", v:157 }
 ];
 const CATALOGO = 1925;
+const VIDEO_DIARIA = 2191.45;
 const FEIRA_FOTO = 1925, FEIRA_VIDEO = 2191.45, FEIRA_JUNTOS = 2697, DESLOC = 350;
 const FEIRAS = [
   "Super Rio Expofood (março, Rio de Janeiro/RJ)",
@@ -183,6 +184,8 @@ const FEIRAS = [
   "Superminas Food Show (outubro, Belo Horizonte/MG)",
   "VegFest Brasil (dezembro, local a confirmar)"
 ];
+
+const FORA_SP = [0, 5, 9, 10, 11];
 
 const brl = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -203,11 +206,16 @@ function montarAvulsos() {
     </div>`).join("");
 }
 function montarVideos() {
-  document.getElementById("videos").innerHTML = VIDEOS.map(v => `
+  document.getElementById("videos").innerHTML = `
+    <div class="item">
+      <span></span>
+      <span><b>Diária de captação de vídeo</b><span class="desc">Inclui até 2 vídeos. Necessária para qualquer vídeo.</span></span>
+      <span class="preco">${brl(VIDEO_DIARIA)} por diária <input class="qtd" type="number" min="0" value="0" data-id="vdiaria"></span>
+    </div>` + VIDEOS.map(v => `
     <div class="item">
       <span></span>
       <span><b>${v.n}</b><span class="desc">${v.d}</span></span>
-      <span class="preco">${brl(v.v)} por minuto <input class="qtd" type="number" min="0" value="0" data-id="${v.id}"></span>
+      <span class="preco">${brl(v.v)} por minuto adicional <input class="qtd" type="number" min="0" value="0" data-id="${v.id}"></span>
     </div>`).join("");
 }
 function montarCatalogo() {
@@ -224,6 +232,7 @@ function montarFeiras() {
       <input type="checkbox" class="marcar" aria-label="Selecionar ${f}">
       <div>
         <b>${f}</b>
+        <span class="desc">Deslocamento de ${brl(DESLOC)} por dia de evento${FORA_SP.includes(i) ? ". Despesas de locomoção (passagem, hospedagem e alimentação) a confirmar, por ser fora de São Paulo" : ""}.</span>
         <div class="opts">
           <label><input type="radio" name="feira${i}" value="foto" class="tipo"> Foto (${brl(FEIRA_FOTO)} por dia)</label>
           <label><input type="radio" name="feira${i}" value="video" class="tipo"> Vídeo (${brl(FEIRA_VIDEO)} por dia)</label>
@@ -252,7 +261,7 @@ function calcularFeiras() {
     const diaria = tipo === "foto" ? FEIRA_FOTO : tipo === "video" ? FEIRA_VIDEO : FEIRA_JUNTOS;
     const valor = dias * (diaria + DESLOC);
     total += valor;
-    linhas.push({ nome: FEIRAS[i], tipo, dias, valor });
+    linhas.push({ nome: FEIRAS[i], tipo, dias, valor, fora: FORA_SP.includes(i) });
   });
   return { total, linhas };
 }
@@ -262,6 +271,7 @@ function calcular() {
   AVULSOS.forEach(a => pontual += quantidade(a.id) * a.v);
   VIDEOS.forEach(v => pontual += quantidade(v.id) * v.v);
   pontual += quantidade("cat") * CATALOGO;
+  pontual += quantidade("vdiaria") * VIDEO_DIARIA;
   const feiras = calcularFeiras();
   pontual += feiras.total;
   document.getElementById("t-mensal").textContent = brl(pacote.v);
@@ -276,12 +286,14 @@ function montarMensagem() {
   if (r.pacote.v) t += "- " + r.pacote.n + " — " + brl(r.pacote.v) + " por mês\n";
   AVULSOS.forEach(a => { const q = quantidade(a.id); if (q) t += "- " + q + " × " + a.n + " — " + brl(q * a.v) + "\n"; });
   VIDEOS.forEach(v => { const q = quantidade(v.id); if (q) t += "- " + q + " min de " + v.n.toLowerCase() + " — " + brl(q * v.v) + "\n"; });
+  const qv = quantidade("vdiaria"); if (qv) t += "- " + qv + " diária(s) de captação de vídeo — " + brl(qv * VIDEO_DIARIA) + "\n";
   const qc = quantidade("cat"); if (qc) t += "- " + qc + " diária(s) de fotos para catálogo — " + brl(qc * CATALOGO) + "\n";
   r.feiras.linhas.forEach(f => {
     const rotulo = { foto: "foto", video: "vídeo", juntos: "foto e vídeo juntos" }[f.tipo];
-    t += "- " + f.nome + ": " + rotulo + ", " + f.dias + " dia(s) — " + brl(f.valor) + "\n";
+    t += "- " + f.nome + ": " + rotulo + ", " + f.dias + " dia(s) — " + brl(f.valor) + (f.fora ? " + locomoção a confirmar" : "") + "\n";
   });
   t += "\nTotal do mês de contratação: " + brl(r.pacote.v + r.pontual) + "\n";
+  if (r.feiras.linhas.some(f => f.fora)) t += "Despesas de locomoção para feiras fora de São Paulo serão confirmadas à parte.\n";
   return t;
 }
 
