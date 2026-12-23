@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AmendoPRO · Escolha de serviços</title>
+<style>
+:root{--azul:#669DCF;--medio:#3D739F;--profundo:#39688C;--marinho:#17324A;--nevoa:#E3EAF5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--marinho);background:#fff;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.topo{background:linear-gradient(#fff,var(--nevoa));padding:26px 16px 20px;border-bottom:4px solid var(--azul)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--medio);margin:0}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:6px 0 4px;color:var(--profundo)}
+h2{font-size:clamp(1.3rem,3.4vw,1.7rem);color:var(--profundo);margin:6px 0 10px}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #D5E0EE}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav button{flex:0 0 auto;border:1px solid #AFC4DC;background:#fff;color:var(--profundo);font:inherit;font-size:.82rem;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.nav button.on{background:var(--azul);border-color:var(--azul);color:var(--marinho)}
+.prog{height:3px;background:#D5E0EE}
+.prog i{display:block;height:100%;width:0;background:var(--medio);transition:width .3s}
+.tela{min-height:60vh;padding-top:28px;padding-bottom:12px}
+.tela[hidden]{display:none}
+.tela p{margin:0 0 10px}
+.destaque{background:var(--nevoa);border-left:6px solid var(--medio);border-radius:12px;padding:14px 18px;margin:18px 0}
+.destaque b{color:var(--profundo);font-size:1.05rem}
+.item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid #D5E0EE;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.item input[type=checkbox],.item input[type=radio]{width:20px;height:20px;accent-color:var(--medio);margin-top:2px}
+.item b{display:block;color:var(--marinho);font-size:1.02rem}
+.item .desc{font-size:.95rem;color:#3B4F63}
+.item .opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px;font-size:.95rem}
+.item .opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.item .opts input[type=radio]{width:18px;height:18px}
+.campo{width:72px;border:1px solid #AFC4DC;border-radius:8px;padding:6px 8px;font:inherit;text-align:center}
+.grupo{margin-top:26px}
+.grupo h3{font-size:1.1rem;color:var(--profundo);margin:0 0 8px;border-bottom:2px solid var(--nevoa);padding-bottom:6px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid #D5E0EE;flex-wrap:wrap}
+.pager button{background:var(--medio);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.pager button.sec{background:#fff;color:var(--medio);border:2px solid var(--medio)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pos{font-size:.88rem;color:#3B4F63}
+.btn{background:var(--medio);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--medio);border:2px solid var(--medio)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.resumo-box{border:1px solid #D5E0EE;border-radius:14px;padding:14px 16px;background:#fff;white-space:pre-wrap;font-size:.95rem;min-height:120px}
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF;margin-top:40px}
+.sigw{padding-top:clamp(32px,6vw,56px);padding-bottom:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sigw{grid-template-columns:1fr}}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0}
+.sig .eyebrow{color:#9CC3E8}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem}
+.obw{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+.obw span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+@media(max-width:640px){.obw{grid-template-columns:1fr;text-align:center}.obw span:last-child{text-align:center}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <p class="eyebrow">The Ocean Blue · Escolha de serviços</p>
+  <h1>AmendoPRO: escolha o que faz sentido para a sua marca</h1>
+  <p>Preparada para a AmendoPRO, após a nossa reunião.</p>
+</div></header>
+
+<nav class="nav" aria-label="Seções"><div class="wrap" id="abas"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<!-- 1. Início -->
+<section class="tela" data-t="0">
+  <div class="wrap">
+    <h2>Olá, Afonso.</h2>
+    <p>Obrigado pela reunião de hoje. Esta página reúne os serviços que conversamos, organizados em partes, para você escolher o que quer contratar.</p>
+    <p>Não há valores aqui. Depois da sua escolha, a gente monta o orçamento com os preços e uma proposta fechada para o seu mês.</p>
+    <div class="destaque"><b>Como funciona:</b> passe pelas telas, marque o que faz sentido e, no final, envie o resumo pelo WhatsApp.</div>
+    <div class="pager"><span></span><span class="pos">1 de 7 · Início</span><button data-go="1" type="button">Próximo →</button></div>
+  </div>
+</section>
+
+<!-- 2. Feiras -->
+<section class="tela" data-t="1" hidden>
+  <div class="wrap">
+    <h2>Feiras e eventos</h2>
+    <p>Marque as feiras em que a sua marca deve estar. Para cada uma, escolha o que você precisa: foto, vídeo ou os dois juntos, e quantos dias de evento. Se preferir, também pode pedir apoio para o stand.</p>
+    <div class="destaque"><b>Foto e vídeo juntos:</b> quando a cobertura é feita no mesmo dia, a foto e o vídeo saem por um valor combinado, mais barato do que contratar separado.</div>
+    <div id="feiras"></div>
+    <div class="pager"><button class="sec" data-go="-1" type="button">← Anterior</button><span class="pos">2 de 7 · Feiras</span><button data-go="1" type="button">Próximo →</button></div>
+  </div>
+</section>
+
+<!-- 3. Posts -->
+<section class="tela" data-t="2" hidden>
+  <div class="wrap">
+    <h2>Posts do mês</h2>
+    <p>Escolha a quantidade de posts por mês. Depois, diga quantos serão com foto e quantos serão com vídeo.</p>
+    <div class="grupo"><h3>Quantidade de posts por mês</h3><div id="posts-qtd"></div></div>
+    <div class="grupo"><h3>Tipo de post</h3>
+      <div class="item"><span></span><div>
+        <b>Posts com foto</b>
+        <div class="opts">Quantidade por mês: <input class="campo" type="number" min="0" value="0" id="posts-foto"></div>
+      </div></div>
+      <div class="item"><span></span><div>
+        <b>Posts com vídeo</b>
+        <div class="opts">Quantidade por mês: <input class="campo" type="number" min="0" value="0" id="posts-video"></div>
+        <p class="desc" style="margin:8px 0 0">Posts com vídeo dependem da diária de captação de vídeo (veja a tela 5).</p>
+      </div></div>
+    </div>
+    <div class="pager"><button class="sec" data-go="-1" type="button">← Anterior</button><span class="pos">3 de 7 · Posts</span><button data-go="1" type="button">Próximo →</button></div>
+  </div>
+</section>
+
+<!-- 4. Avulsos -->
+<section class="tela" data-t="3" hidden>
+  <div class="wrap">
+    <h2>Artes para marketplaces e e-commerce</h2>
+    <p>Além dos posts, muitas marcas precisam de artes para anúncios e lojas online, como Mercado Livre, Amazon, Shopee e e-commerce próprio. Escolha a quantidade por mês.</p>
+    <div class="grupo"><h3>Quantidade de artes por mês</h3><div id="artes-qtd"></div></div>
+    <div class="grupo"><h3>Outros tipos de post avulso</h3><div id="avulsos"></div></div>
+    <div class="pager"><button class="sec" data-go="-1" type="button">← Anterior</button><span class="pos">4 de 7 · Artes</span><button data-go="1" type="button">Próximo →</button></div>
+  </div>
+</section>
+
+<!-- 5. Fotos e vídeos -->
+<section class="tela" data-t="4" hidden>
+  <div class="wrap">
+    <h2>Fotos de produto e vídeos</h2>
+    <p>Para fotos de catálogo e vídeos, escolha o que precisa. O vídeo sempre começa com uma diária de captação, que cobre até 2 vídeos. A partir do terceiro, cada minuto é cobrado à parte.</p>
+    <div class="grupo"><h3>Diária de fotos de catálogo</h3><div id="catalogo"></div></div>
+    <div class="grupo"><h3>Vídeo</h3><div id="videos"></div></div>
+    <div class="pager"><button class="sec" data-go="-1" type="button">← Anterior</button><span class="pos">5 de 7 · Fotos e vídeos</span><button data-go="1" type="button">Próximo →</button></div>
+  </div>
+</section>
+
+<!-- 6. Serviços -->
+<section class="tela" data-t="5" hidden>
+  <div class="wrap">
+    <h2>Outros serviços</h2>
+    <p>Marque os serviços que quer incluir. Se faltou algo que você esperava ver aqui, escreva no campo de observações da última tela.</p>
+    <div id="servicos"></div>
+    <div class="pager"><button class="sec" data-go="-1" type="button">← Anterior</button><span class="pos">6 de 7 · Serviços</span><button data-go="1" type="button">Próximo →</button></div>
+  </div>
+</section>
+
+<!-- 7. Resumo -->
+<section class="tela" data-t="6" hidden>
+  <div class="wrap">
+    <h2>Seu resumo</h2>
+    <p>Confira a seleção. Depois, envie pelo WhatsApp para a gente montar o orçamento.</p>
+    <div class="item"><span></span><div>
+      <b>Observações</b>
+      <textarea id="obs" rows="3" style="width:100%;border:1px solid #AFC4DC;border-radius:10px;padding:8px;font:inherit;margin-top:6px" placeholder="Outros serviços, prazos ou feiras que não estão na lista"></textarea>
+    </div></div>
+    <div class="acoes">
+      <button class="btn" id="gerar" type="button">Gerar resumo</button>
+      <a class="btn sec" id="wa" href="https://wa.me/?text=" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    </div>
+    <div class="resumo-box" id="saida">Clique em "Gerar resumo" para ver a seleção.</div>
+    <div class="pager"><button class="sec" data-go="-1" type="button">← Anterior</button><span class="pos">7 de 7 · Resumo</span><span></span></div>
+  </div>
+</section>
+
+<aside class="sig"><div class="wrap sigw">
+  <div>
+    <p class="eyebrow">Estratégia e criação</p>
+    <h2>DNA The Ocean Blue</h2>
+  </div>
+  <div>
+    <p class="tx">Esta seleção nasceu da nossa reunião e do que a AmendoPRO precisa para comunicar com o público certo. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do mercado e do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <div class="pil">
+      <div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+      <div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.</span></div>
+    </div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado  |  <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap obw"><span>AmendoPRO</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+
+<script>
+const TELAS = ["Início","Feiras","Posts","Artes","Fotos e vídeos","Serviços","Resumo"];
+
+const FEIRAS = [
+  ["Super Rio Expofood","Supermercados, food service, alimentos e bebidas. Março, Riocentro, Rio de Janeiro/RJ."],
+  ["Anuga Select Brazil","Alimentos e bebidas. Abril, São Paulo/SP."],
+  ["APAS Show","Varejo supermercadista, alimentos e bebidas. Maio, Expo Center Norte, São Paulo/SP."],
+  ["Fispal Food Service e Fispal Sorvetes","Food service, cafés, sorvetes e confeitaria. Maio, Distrito Anhembi, São Paulo/SP."],
+  ["Bio Brazil Fair e Naturaltech","Orgânicos, naturais, saudáveis, suplementos e veganos. Junho, Distrito Anhembi, São Paulo/SP."],
+  ["ExpoSuper","Varejo alimentar e supermercados. Junho, Expocentro, Balneário Camboriú/SC."],
+  ["Fispal Tecnologia e TecnoCarne","Processamento, automação, embalagem e logística. Junho, São Paulo Expo, São Paulo/SP."],
+  ["FIPAN","Panificação, confeitaria e food service. Julho, Expo Center Norte, São Paulo/SP."],
+  ["Fi South America (FiSA)","Ingredientes para alimentos, bebidas e suplementos. Agosto, São Paulo Expo, São Paulo/SP."],
+  ["Expocachaça, Brasilbier e Minas + Doce","Cachaça, cervejas especiais, doces, queijos, vinhos e azeites. Agosto, CenterMinas Expo, Belo Horizonte/MG."],
+  ["Superminas Food Show","Supermercados e panificação. Outubro, Expominas, Belo Horizonte/MG."],
+  ["VegFest Brasil","Evento vegano. Dezembro, local a confirmar."]
+];
+
+const POSTS_QTD = [4,8,12];
+const ARTES_QTD = [4,8,12];
+const AVULSOS = [
+  ["Post avulso sem foto","Criação de arte e texto sem foto própria."],
+  ["Post com material do cliente","Arte e texto a partir de fotos que a própria marca envia."],
+  ["Criativo de post animado","Arte em movimento para feed e stories."]
+];
+const CATALOGO_QTD = [4,8,12];
+const SERVICOS = [
+  ["Marketing", "Marketing digital e trade marketing (representantes, ponto de venda, distribuição e mercado).", [
+    ["Gestão de campanhas Meta Ads","Facebook e Instagram, com funil de topo, meio, fundo e remarketing."],
+    ["Gestão de Google Ads","Campanhas de busca e de alcance no Google."],
+    ["Pixel, GA4 e Google Tag Manager","Instalação, configuração e medição de conversões."],
+    ["Campanha de lançamento ou inauguração","Alcance local com público definido."],
+    ["Otimização do Google Meu Negócio","Auditoria e perfil da empresa no Google."]
+  ]],
+  ["Posicionamento e orientação de marca", "", [
+    ["Posicionamento de marca","Definição de posicionamento com metodologia própria."],
+    ["Diagnóstico de presença digital","Leitura do site, do Instagram e do Google."],
+    ["Análise de concorrentes","Comparação com dois concorrentes diretos."],
+    ["Estudo de mercado e de consumo","Leitura de região, renda e potencial de consumo."]
+  ]],
+  ["Comunicação digital e conteúdo", "", [
+    ["Gestão de redes sociais","Feed e stories com agendamento."],
+    ["Carrosséis para Instagram","Carrosséis com identidade da marca.", "carrosséis", [4,8,12]],
+    ["Calendário editorial e estratégia de conteúdo","Planejamento mensal de publicações."],
+    ["Relatório de resultados de mídia","Resumo de desempenho das campanhas."]
+  ]],
+  ["Vendas em marketplaces e varejo digital", "", [
+    ["Gestão de loja e anúncios em marketplaces","Cadastro, anúncios e acompanhamento de vendas no Mercado Livre, Amazon e Shopee."],
+    ["Google Shopping","Feed de produtos e campanhas de compra no Google."],
+    ["Anúncios em apps de delivery e varejo","Campanhas dentro de plataformas de pedido e de varejo digital."],
+    ["Descrições de produto e fichas técnicas","Textos e fichas de produto para as lojas online."]
+  ]],
+  ["Receitas, blog e relacionamento", "", [
+    ["Receitas em vídeo com o produto","Vídeos curtos de receita usando o produto."],
+    ["Blog de receitas com SEO","Artigos de receitas para trazer visitas orgânicas ao site e às lojas."],
+    ["Influenciadores e parcerias com criadores","Escolha de criadores e acompanhamento das parcerias."]
+  ]]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function radios(name, opcoes, unidade) {
+  return opcoes.map((v,i) => `<label><input type="radio" name="${name}" value="${v}"${i===0?"":""}> ${v} ${unidade}</label>`).join("");
+}
+
+function montar() {
+  $("feiras").innerHTML = FEIRAS.map((f,i) => `
+    <div class="item">
+      <input type="checkbox" class="f-on" data-i="${i}">
+      <div>
+        <b>${esc(f[0])}</b>
+        <div class="desc">${esc(f[1])}</div>
+        <div class="opts">
+          <label><input type="radio" name="f${i}" value="foto"> Foto</label>
+          <label><input type="radio" name="f${i}" value="video"> Vídeo</label>
+          <label><input type="radio" name="f${i}" value="juntos"> Foto e vídeo juntos</label>
+          <label>Dias de evento: <input class="campo" type="number" min="0" value="0" data-dias="${i}"></label>
+          <label><input type="checkbox" data-stand="${i}"> Apoio para stand</label>
+        </div>
+      </div>
+    </div>`).join("");
+
+  $("posts-qtd").innerHTML = POSTS_QTD.map(v => `<label class="item" style="display:flex;gap:10px;align-items:center"><input type="radio" name="posts" value="${v}"> <b>${v} posts por mês</b></label>`).join("");
+
+  $("artes-qtd").innerHTML = ARTES_QTD.map(v => `<label class="item" style="display:flex;gap:10px;align-items:center"><input type="radio" name="artes" value="${v}"> <b>${v} artes por mês para marketplaces e e-commerce</b></label>`).join("");
+
+  $("avulsos").innerHTML = AVULSOS.map((a,i) => `
+    <div class="item"><input type="checkbox" class="av-on" data-i="${i}"><div><b>${esc(a[0])}</b><div class="desc">${esc(a[1])}</div>
+      <div class="opts">Quantidade por mês: <input class="campo" type="number" min="0" value="0" data-av="${i}"></div>
+    </div></div>`).join("");
+
+  $("catalogo").innerHTML = `
+    <div class="item"><input type="checkbox" id="cat-on"><div><b>Diária de fotos de catálogo</b>
+      <div class="desc">Fotógrafo e direção de arte, em 4 a 6 horas de sessão.</div>
+      <div class="opts">${CATALOGO_QTD.map(v => `<label><input type="radio" name="cat" value="${v}"> ${v} itens por diária</label>`).join("")}</div>
+      <div class="opts">Quantidade de diárias: <input class="campo" type="number" min="0" value="0" id="cat-diarias"></div>
+    </div></div>`;
+
+  $("videos").innerHTML = `
+    <div class="item"><input type="checkbox" id="vid-diaria"><div><b>Diária de captação de vídeo</b>
+      <div class="desc">Cobre até 2 vídeos, em 4 a 6 horas de sessão.</div>
+      <div class="opts">Quantidade de diárias: <input class="campo" type="number" min="0" value="0" id="vid-diarias"></div>
+    </div></div>
+    <div class="item"><span></span><div><b>Vídeos além dos 2 da diária</b>
+      <div class="desc">Cobrados por minuto de vídeo finalizado.</div>
+      <div class="opts">Simples: <input class="campo" type="number" min="0" value="0" id="vid-simples"> min</div>
+      <div class="opts">Complexo (com mais edição, locução ou legenda): <input class="campo" type="number" min="0" value="0" id="vid-complexo"> min</div>
+    </div></div>`;
+
+  $("servicos").innerHTML = SERVICOS.map((g,gi) => `
+    <div class="grupo"><h3>${esc(g[0])}</h3>
+      ${g[1] ? `<p class="desc" style="font-size:.95rem;color:#3B4F63;margin:0 0 10px">${esc(g[1])}</p>` : ""}
+      ${g[2].map((it,ii) => `
+        <div class="item"><input type="checkbox" class="sv-on" data-g="${gi}" data-i="${ii}"><div><b>${esc(it[0])}</b><div class="desc">${esc(it[1])}</div>
+          ${it[3] ? `<div class="opts">${it[3].map(v => `<label><input type="radio" name="sq${gi}-${ii}" value="${v}"> ${v} ${it[2]} por mês</label>`).join("")}</div>` : ""}
+        </div></div>`).join("")}
+    </div>`).join("");
+
+  $("abas").innerHTML = TELAS.map((t,i) => `<button type="button" data-i="${i}"><span>${i+1}</span> ${t}</button>`).join("");
+}
+
+function ir(i) {
+  i = Math.max(0, Math.min(TELAS.length-1, i));
+  document.querySelectorAll(".tela").forEach((t,k) => t.hidden = k !== i);
+  document.querySelectorAll("#abas button").forEach((b,k) => b.classList.toggle("on", k === i));
+  document.querySelectorAll("[data-go]").forEach(b => { const g = +b.dataset.go; b.disabled = (g<0 && i===0) || (g>0 && i===TELAS.length-1); });
+  $("prog").style.width = ((i+1)/TELAS.length*100) + "%";
+  window.scrollTo({top:0, behavior:"smooth"});
+  try { history.replaceState(null, "", "#" + (i+1)); } catch(e) {}
+  cur = i;
+}
+let cur = 0;
+
+function gerar() {
+  const L = [];
+  const feiras = [];
+  document.querySelectorAll(".f-on").forEach(cb => {
+    if (!cb.checked) return;
+    const i = cb.dataset.i;
+    const tipo = (document.querySelector(`input[name="f${i}"]:checked`)||{}).value;
+    const dias = +document.querySelector(`[data-dias="${i}"]`).value || 0;
+    const stand = document.querySelector(`[data-stand="${i}"]`).checked;
+    const rot = {foto:"foto", video:"vídeo", juntos:"foto e vídeo juntos"}[tipo] || "a definir";
+    feiras.push(`- ${FEIRAS[i][0]}: ${rot}, ${dias} dia(s) de evento${stand ? ", com apoio para stand" : ""}`);
+  });
+  if (feiras.length) L.push("Feiras:", ...feiras);
+
+  const pq = (document.querySelector('input[name="posts"]:checked')||{}).value;
+  const pf = +$("posts-foto").value || 0, pv = +$("posts-video").value || 0;
+  if (pq || pf || pv) L.push(`Posts por mês: ${pq || "a definir"} (${pf} com foto, ${pv} com vídeo)`);
+
+  const aq = (document.querySelector('input[name="artes"]:checked')||{}).value;
+  if (aq) L.push(`Artes por mês para marketplaces e e-commerce: ${aq}`);
+  document.querySelectorAll(".av-on").forEach(cb => {
+    if (!cb.checked) return;
+    const i = cb.dataset.i, q = +document.querySelector(`[data-av="${i}"]`).value || 0;
+    L.push(`- ${AVULSOS[i][0]}: ${q} por mês`);
+  });
+
+  const cq = (document.querySelector('input[name="cat"]:checked')||{}).value;
+  const cd = +$("cat-diarias").value || 0;
+  if (cq || cd) L.push(`Diária de fotos de catálogo: ${cd} diária(s), ${cq || "quantidade a definir"} itens por diária`);
+
+  const vd = +$("vid-diarias").value || 0;
+  if ($("vid-diaria").checked || vd) L.push(`Diária de captação de vídeo: ${vd || "quantidade a definir"} diária(s)`);
+  const vs = +$("vid-simples").value || 0, vc = +$("vid-complexo").value || 0;
+  if (vs || vc) L.push(`Vídeos além dos 2 da diária: ${vs} min simples, ${vc} min complexos`);
+
+  const servicos = [];
+  document.querySelectorAll(".sv-on").forEach(cb => {
+    if (!cb.checked) return;
+    const g = SERVICOS[cb.dataset.g], it = g[2][cb.dataset.i];
+    const q = it[3] ? document.querySelector(`input[name="sq${cb.dataset.g}-${cb.dataset.i}"]:checked`) : null;
+    servicos.push(`- ${it[0]}${q ? ": " + q.value + " " + it[2] + " por mês" : ""}`);
+  });
+  if (servicos.length) L.push("Outros serviços:", ...servicos);
+
+  const obs = $("obs").value.trim();
+  if (obs) L.push("Observações: " + obs);
+
+  const texto = L.length ? L.join("\n") : "Nenhum item selecionado ainda.";
+  $("saida").textContent = texto;
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent("Olá, Afonso. Seguem as minhas escolhas da página de serviços da AmendoPRO:\n\n" + texto);
+}
+
+montar();
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => ir(cur + +b.dataset.go)));
+document.querySelectorAll("#abas button").forEach(b => b.addEventListener("click", () => ir(+b.dataset.i)));
+$("gerar").addEventListener("click", gerar);
+const h = parseInt((location.hash||"").replace("#",""), 10);
+ir(h >= 1 && h <= TELAS.length ? h-1 : 0);
+</script>
+</body>
+</html>
