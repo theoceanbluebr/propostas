@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Proposta Boteco do Bairro | The Ocean Blue</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--black:#0E0E0E;--coal:#1B1B1B;--amber:#F5A21B;--amber2:#FFC15A;--cream:#F6EBD3;--paper:#FFFBF2;--red:#C8321E;--navy:#17324A;--sky:#669DCF;--green:#2E9E6B;--mute:#6B6458}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+[hidden]{display:none!important}
+body{font-family:"Bahnschrift","Barlow",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+section{padding:clamp(52px,8vw,100px) 0}
+h1,h2,h3{font-family:"Barlow Condensed","Bahnschrift","Barlow",sans-serif;line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(2.7rem,8vw,5.6rem);font-weight:800;color:#fff}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:14px;text-wrap:balance}
+h3{font-size:1.45rem;font-weight:700}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9A6200;margin-bottom:14px}
+.eyebrow b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#111;font-size:.85rem;letter-spacing:0}
+.dark .eyebrow{color:var(--amber2)}
+.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);max-width:60ch;color:#4A4439}
+.dark .lead{color:#D8D2C4}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#111;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;box-shadow:0 10px 26px rgba(245,162,27,.3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:#111;color:#fff;box-shadow:none}
+.draft{background:#7A1F12;color:#fff;text-align:center;font-weight:700;font-size:.85rem;padding:8px 12px;letter-spacing:.04em}
+nav{position:sticky;top:0;z-index:30;background:rgba(14,14,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2A2A2A}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+nav .who{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}
+nav .who img{width:40px;height:40px;border-radius:50%}
+nav .btn{padding:10px 18px;font-size:.9rem}
+.dark{background:var(--black);color:#fff}
+.hero{padding-top:clamp(34px,6vw,76px);background:radial-gradient(900px 480px at 90% 0,#3A2606,transparent 70%),var(--black)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{margin:20px 0 28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.stat{background:var(--coal);border:1px solid #2C2C2C;border-radius:20px;padding:18px 16px}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1;color:var(--amber)}
+.stat span{font-size:.88rem;color:#CFC8B8;line-height:1.3;display:block;margin-top:6px}
+.art{display:grid;place-items:center;position:relative}
+.art .logo{width:min(250px,60%);border-radius:50%;box-shadow:0 0 0 8px rgba(245,162,27,.16),0 30px 70px rgba(0,0,0,.6);position:relative;z-index:2}
+.art svg.burger{width:min(420px,100%);margin-top:-30px}
+.src{font-size:.8rem;color:var(--mute);margin-top:14px}
+.dark .src{color:#9A9486}
+/* canais */
+.sec1{background:var(--paper)}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.chc{background:#fff;border-radius:26px;padding:22px 20px;box-shadow:0 14px 36px rgba(60,40,0,.08);display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--amber)}
+.chc h3{font-size:1.25rem}
+.chc .n{font-family:"Barlow Condensed",sans-serif;font-size:2.4rem;font-weight:800;line-height:1;color:var(--ink)}
+.chc .n small{font-size:1rem;font-weight:600;color:var(--mute);font-family:"Barlow",sans-serif}
+.chc p{font-size:.95rem;color:#4A4439}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-top:auto}
+.tag.ok{background:#DDF2E6;color:#1D6B45}.tag.at{background:#FFE9C2;color:#8A5300}.tag.tbc{background:#E7E4DC;color:#5B5548}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.trio div{border-radius:26px;padding:24px 22px}
+.trio h3{margin-bottom:8px;font-size:1.5rem}
+.trio ul{list-style:none;display:grid;gap:8px;font-size:.96rem}
+.trio li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:10px;opacity:.7}
+.t-f{background:#17324A;color:#fff}.t-l{background:var(--cream);color:#111}.t-o{background:var(--amber);color:#111}
+/* mapa */
+.mapgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,36px);margin-top:34px;align-items:start}
+.mapbox svg{width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.85rem;color:#CFC8B8}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mlist{list-style:none;display:grid;gap:8px}
+.mlist li{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;background:var(--coal);border-radius:16px;padding:10px 14px}
+.mlist i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:.85rem;color:#111}
+.mlist .c-h i{background:#F5A21B}.mlist .c-p i{background:#F6EBD3}.mlist .c-o i{background:#9AA0A6}
+.mlist b{display:block;font-size:.98rem}.mlist small{color:#B9B2A2;font-size:.82rem}.mlist em{font-style:normal;font-weight:700;color:var(--amber2);font-size:.92rem;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.three div{background:#241A07;border:1px solid #4A3510;border-radius:20px;padding:18px}
+.three b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;line-height:1;color:var(--amber)}
+.three span{font-size:.9rem;color:#E4DDCC}
+/* sugerimos */
+.mov{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.mv{background:#fff;border-radius:28px;padding:26px 24px;box-shadow:0 14px 36px rgba(60,40,0,.08)}
+.mv .no{font-family:"Barlow Condensed",sans-serif;font-size:3.6rem;font-weight:800;line-height:1;color:var(--amber)}
+.mv h3{margin:6px 0 8px}
+.mv p{color:#4A4439;font-size:.98rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:30px;font-weight:700}
+.flow span{background:var(--cream);padding:12px 20px;border-radius:999px}
+.flow i{font-style:normal;color:var(--amber);font-size:1.4rem}
+/* orcamento */
+.sec4{background:var(--cream)}
+.orc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:22px;margin-top:30px;align-items:start}
+.grp{margin-bottom:26px}
+.grp>h3{margin-bottom:12px;font-size:1.3rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cards .full{grid-column:1/-1}
+.oc{background:#fff;border-radius:22px;padding:18px 18px 16px;border:2px solid transparent;box-shadow:0 10px 26px rgba(60,40,0,.07);cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;width:100%;transition:border-color .2s,box-shadow .2s}
+.oc[aria-pressed=true]{border-color:var(--amber);box-shadow:0 12px 30px rgba(245,162,27,.28)}
+.oc .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.oc h4{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;text-transform:uppercase;line-height:1.05}
+.sw{flex:none;width:46px;height:26px;border-radius:999px;background:#D9D3C5;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.oc[aria-pressed=true] .sw{background:var(--amber)}
+.oc[aria-pressed=true] .sw::after{transform:translateX(20px)}
+.oc p{font-size:.9rem;color:#4A4439}
+.pr{font-weight:800;font-size:1.15rem}
+.pr small{font-weight:600;color:var(--mute);font-size:.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.72rem;font-weight:700;background:#F1E9D8;border-radius:999px;padding:4px 10px}
+.tags .m{background:#17324A;color:#fff}
+.ref{font-size:.8rem;color:var(--mute)}
+.xtra{margin-top:6px;padding:16px;border-radius:26px;background:#fff6e0;border:1px dashed #D9A436}
+.xtra .lab{display:inline-block;background:var(--amber);color:#111;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.bar1{margin-top:12px;background:#E6F4EC;color:#1D6B45;border-radius:14px;padding:9px 14px;font-weight:700;font-size:.9rem;display:flex;justify-content:space-between}
+.sum{position:sticky;top:84px;background:var(--black);color:#fff;border-radius:28px;padding:24px;display:grid;gap:14px}
+.sum small{display:block;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#C9C2B0}
+.sum .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(2.4rem,5vw,3.3rem);font-weight:800;line-height:1;color:var(--amber)}
+.sum .none{font-size:.9rem;color:#B9B2A2;margin-top:4px}
+.sum .once{border-top:1px solid #2F2F2F;padding-top:12px}
+.sum .once b{font-size:1.4rem}
+.verba{border:2px dashed #3E7D5C;border-radius:16px;padding:12px;color:#CBEBD9}
+.verba .btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.verba button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#183326;color:#CBEBD9;cursor:pointer}
+.verba button[aria-pressed=true]{background:#2E9E6B;color:#fff}
+.sum .tot{font-size:.85rem;color:#C9C2B0}
+.sum .tot b{color:#fff}
+.notes{margin-top:22px;font-size:.88rem;color:#4A4439;display:grid;gap:4px}
+.mbar{display:none}
+.cafe{margin-top:30px;background:#111;color:#fff;border-radius:30px;padding:clamp(24px,4vw,44px);display:grid;gap:12px;justify-items:start}
+.cafe h3{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--amber)}
+.cafe p{color:#DAD3C3;max-width:60ch}
+.next{margin-top:16px;font-size:.88rem;color:var(--mute)}
+.fontes{padding:30px 0;background:#E9E1CF}
+.fontes .l{display:grid;gap:6px;font-size:.84rem;color:#4A4439;margin-top:6px}
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF}
+.sig .wrap{padding-block:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+.sig .brand img{width:min(220px,70%);height:auto;display:block;margin-bottom:14px}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0;text-transform:none;font-family:"Bahnschrift","Barlow",sans-serif}
+.sig .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9CC3E8;margin:0}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem}
+footer.ob .wrap{padding-block:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+footer.ob span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+.wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:13px 18px 13px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.wa svg{width:24px;height:24px;fill:#fff;flex:none}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .hero .wrap,.mapgrid,.orc{grid-template-columns:1fr}
+ .ch{grid-template-columns:1fr 1fr}
+ .mov,.trio{grid-template-columns:1fr}
+ .sum{position:static}
+ .art svg.burger{width:min(320px,80%)}
+}
+@media(max-width:700px){
+ .cards{grid-template-columns:1fr}
+ .stats,.three{grid-template-columns:1fr}
+ .ch{grid-template-columns:1fr}
+ .sig .wrap{grid-template-columns:1fr}.sig .pil{grid-template-columns:1fr}
+ footer.ob .wrap{grid-template-columns:1fr;text-align:center}footer.ob span:last-child{text-align:center}
+ .wa span{display:none}.wa{padding:13px}
+ nav .who span{display:none}
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0E0E0E;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 78px 10px 16px;font-weight:800;border-top:2px solid var(--amber)}
+ .mbar[hidden]{display:none!important}
+ .mbar b{color:var(--amber);font-size:1.15rem}
+ .mbar small{display:block;font-weight:600;color:#C9C2B0;font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+
+<nav><div class="wrap"><a class="who" href="#topo"><img src="img/logo-cliente.png" alt="Boteco do Bairro"><span>Proposta · The Ocean Blue</span></a><a class="btn" href="#orcamento">Ver orçamento</a></div></nav>
+
+<header class="hero dark" id="topo"><div class="wrap">
+<div>
+<span class="eyebrow">Hamburgueria artesanal · Parque das Américas, Mauá</span>
+<h1>Boteco do Bairro, você sabe <em>onde está hoje?</em></h1>
+<p class="lead">Olhamos o seu perfil no WhatsApp, no Instagram e no Google e as hamburguerias e pastelarias ao redor. Veja o que já funciona, o que dá para ajustar e como a gente pode ajudar a vender mais.</p>
+<a class="btn" href="#canais">Ver o diagnóstico</a>
+<div class="stats">
+<div class="stat"><b>5,0</b><span>nota no Google, com 33 avaliações</span></div>
+<div class="stat"><b>7</b><span>hamburguerias num raio de 5 km</span></div>
+<div class="stat"><b>7</b><span>concorrentes a menos de 1 km</span></div>
+</div>
+<p class="src">Dados do Google Maps, do WhatsApp Business e do Instagram do próprio estabelecimento, lidos em 23/12/2026.</p>
+</div>
+<div class="art">
+<img class="logo" src="img/logo-cliente.png" alt="Logo do Boteco do Bairro">
+<svg class="burger" viewBox="0 0 420 300" aria-hidden="true"><ellipse cx="210" cy="270" rx="170" ry="14" fill="#000" opacity=".35"/>
+<path d="M60 130C60 60 130 22 210 22s150 38 150 108z" fill="#E0861A"/><g fill="#FFE9B8"><ellipse cx="140" cy="68" rx="9" ry="4" transform="rotate(-20 140 68)"/><ellipse cx="205" cy="52" rx="9" ry="4"/><ellipse cx="270" cy="70" rx="9" ry="4" transform="rotate(20 270 70)"/><ellipse cx="175" cy="96" rx="9" ry="4" transform="rotate(10 175 96)"/><ellipse cx="240" cy="98" rx="9" ry="4" transform="rotate(-12 240 98)"/></g>
+<path d="M50 140q20 22 40 0t40 0t40 0t40 0t40 0t40 0t40 0t30 0v14H50z" fill="#5BA83A"/>
+<path d="M56 154h308l-26 40-30-18-30 18-30-18-30 18-30-18-30 18-30-18-30 18z" fill="#F5C518"/>
+<rect x="52" y="172" width="316" height="34" rx="17" fill="#5A2E14"/>
+<path d="M62 210h296v8c0 22-18 38-42 38H104c-24 0-42-16-42-38z" fill="#E0861A"/></svg>
+</div></div></header>
+
+<section class="sec1" id="canais"><div class="wrap">
+<div class="reveal"><span class="eyebrow"><b>1</b> Diagnóstico</span><h2>Boteco do Bairro, você sabe onde está hoje?</h2><p class="lead">Estes são os canais que conseguimos ler nos prints e no Google. A presença nos apps de entrega (iFood, 99Food e Keeta) ainda não foi confirmada.</p></div>
+<div class="ch reveal">
+<div class="chc"><h3>Google</h3><div class="n">5,0 <small>· 33 avaliações</small></div><p>Perfil com entrega e retirada marcadas e horário de 12h às 23h todos os dias.</p><span class="tag at">Nota máxima, poucas avaliações</span></div>
+<div class="chc"><h3>WhatsApp Business</h3><div class="n">Ativo <small>· desde out/2026</small></div><p>Conta comercial com endereço, mapa, e-mail e link do cardápio. O perfil mostra “aberta 24 horas” e a descrição tem um erro de digitação (“atersenal”).</p><span class="tag at">Ajustar horário e texto</span></div>
+<div class="chc"><h3>Cardápio próprio</h3><div class="n">Brendi</div><p>O link de pedidos fica no perfil do WhatsApp, o que dá ao cliente um canal direto, sem comissão de aplicativo.</p><span class="tag ok">Canal próprio ativo</span></div>
+<div class="chc"><h3>Instagram</h3><div class="n">224 <small>· seguidores</small></div><p>O perfil @_botecodobairro tem 87 publicações, destaques de localização, combos, cardápio e contato, e artes de oferta com a mesma identidade visual. A bio diz “delivery em Mauá, 11h às 23h”.</p><span class="tag at">Visual forte, base pequena</span></div>
+</div>
+<div class="trio reveal">
+<div class="t-f"><h3>Forte</h3><ul><li>Nota 5,0 no Google</li><li>Conta comercial no WhatsApp</li><li>Cardápio digital próprio para pedidos</li><li>Instagram com identidade visual própria e artes de oferta</li></ul></div>
+<div class="t-l"><h3>Lacuna</h3><ul><li>Horário em três versões: Google (12h às 23h), Instagram (11h às 23h) e WhatsApp (24 horas)</li><li>Poucas avaliações no Google e base de seguidores ainda pequena no Instagram (224)</li><li>Presença nos apps de entrega a confirmar</li></ul></div>
+<div class="t-o"><h3>Oportunidade</h3><ul><li>Bairro com várias hamburguerias e pastelarias a poucos metros</li><li>Foto e vídeo dos lanches para o cardápio e as redes</li><li>Anúncios locais para quem mora no entorno</li></ul></div>
+</div>
+</div></section>
+
+<section class="dark" id="mapa"><div class="wrap">
+<div class="reveal"><span class="eyebrow"><b>2</b> Concorrentes</span><h2>Saiba um pouco mais sobre os seus concorrentes</h2><p class="lead">Hamburguerias, pastelarias e lanchonetes num raio de 5 km do Boteco do Bairro, ordenadas pela distância em linha reta.</p></div>
+<div class="mapgrid reveal">
+<div class="mapbox"><svg viewBox="0 0 720 720" role="img" aria-label="Mapa com o Boteco do Bairro no centro e os concorrentes num raio de 5 km"><rect width="720" height="720" rx="28" fill="#141414"/><circle cx="360" cy="360" r="147.6" fill="none" stroke="#3A3A3A" stroke-width="1.5" stroke-dasharray="4 6"/><text x="468.4" y="251.6" fill="#8C8C8C" font-size="14" font-weight="700">1 km</text><circle cx="360" cy="360" r="208.7" fill="none" stroke="#3A3A3A" stroke-width="1.5" stroke-dasharray="4 6"/><text x="511.6" y="208.4" fill="#8C8C8C" font-size="14" font-weight="700">2 km</text><circle cx="360" cy="360" r="255.6" fill="none" stroke="#3A3A3A" stroke-width="1.5" stroke-dasharray="4 6"/><text x="544.7" y="175.3" fill="#8C8C8C" font-size="14" font-weight="700">3 km</text><circle cx="360" cy="360" r="295.2" fill="none" stroke="#3A3A3A" stroke-width="1.5" stroke-dasharray="4 6"/><text x="572.7" y="147.3" fill="#8C8C8C" font-size="14" font-weight="700">4 km</text><circle cx="360" cy="360" r="330.0" fill="none" stroke="#3A3A3A" stroke-width="1.5" stroke-dasharray="4 6"/><text x="597.3" y="122.7" fill="#8C8C8C" font-size="14" font-weight="700">5 km</text><path d="M360 30V690M30 360H690" stroke="#262626" stroke-width="1"/><text x="360" y="24" text-anchor="middle" fill="#666" font-size="13" font-weight="700">N</text><g><circle cx="310.4" cy="339.2" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="310.4" y="344.2" text-anchor="middle" font-size="13" font-weight="800" fill="#111">1</text></g><g><circle cx="322.0" cy="278.1" r="13" fill="#F6EBD3" stroke="#141414" stroke-width="3"/><text x="322.0" y="283.1" text-anchor="middle" font-size="13" font-weight="800" fill="#111">2</text></g><g><circle cx="376.1" cy="457.2" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="376.1" y="462.2" text-anchor="middle" font-size="13" font-weight="800" fill="#111">3</text></g><g><circle cx="308.5" cy="446.0" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="308.5" y="451.0" text-anchor="middle" font-size="13" font-weight="800" fill="#111">4</text></g><g><circle cx="412.3" cy="456.1" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="412.3" y="461.1" text-anchor="middle" font-size="13" font-weight="800" fill="#111">5</text></g><g><circle cx="285.7" cy="259.8" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="285.7" y="264.8" text-anchor="middle" font-size="13" font-weight="800" fill="#111">6</text></g><g><circle cx="255.7" cy="260.3" r="13" fill="#F6EBD3" stroke="#141414" stroke-width="3"/><text x="255.7" y="265.3" text-anchor="middle" font-size="13" font-weight="800" fill="#111">7</text></g><g><circle cx="180.6" cy="296.4" r="13" fill="#F6EBD3" stroke="#141414" stroke-width="3"/><text x="180.6" y="301.4" text-anchor="middle" font-size="13" font-weight="800" fill="#111">8</text></g><g><circle cx="343.7" cy="158.1" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="343.7" y="163.1" text-anchor="middle" font-size="13" font-weight="800" fill="#111">9</text></g><g><circle cx="209.1" cy="161.3" r="13" fill="#F6EBD3" stroke="#141414" stroke-width="3"/><text x="209.1" y="166.3" text-anchor="middle" font-size="13" font-weight="800" fill="#111">10</text></g><g><circle cx="237.4" cy="140.1" r="13" fill="#9AA0A6" stroke="#141414" stroke-width="3"/><text x="237.4" y="145.1" text-anchor="middle" font-size="13" font-weight="800" fill="#111">11</text></g><g><circle cx="112.9" cy="190.2" r="13" fill="#F5A21B" stroke="#141414" stroke-width="3"/><text x="112.9" y="195.2" text-anchor="middle" font-size="13" font-weight="800" fill="#111">12</text></g><g><circle cx="122.8" cy="161.9" r="13" fill="#F6EBD3" stroke="#141414" stroke-width="3"/><text x="122.8" y="166.9" text-anchor="middle" font-size="13" font-weight="800" fill="#111">13</text></g><circle cx="360" cy="360" r="17" fill="#fff" stroke="#F5A21B" stroke-width="5"/><text x="360" y="365" text-anchor="middle" font-size="13" font-weight="800" fill="#111">BB</text></svg><div class="legend"><span><i style="background:#F5A21B"></i>Hamburgueria</span><span><i style="background:#F6EBD3"></i>Pastelaria e lanchonete</span><span><i style="background:#9AA0A6"></i>Outros</span></div><p class="src">Escala ampliada perto do centro para os pontos não se sobreporem. As distâncias da lista são reais.</p></div>
+<ol class="mlist" style="list-style:none"><li class="c-h"><i>1</i><span><b>Supernatural Hamburgueria</b><small>Hamburgueria</small></span><em>133 m</em></li><li class="c-p"><i>2</i><span><b>Nova Bueno's</b><small>Pizzaria e pastelaria</small></span><em>374 m</em></li><li class="c-h"><i>3</i><span><b>King Of Burguer</b><small>Hamburgueria</small></span><em>446 m</em></li><li class="c-h"><i>4</i><span><b>Yanks Burguers</b><small>Hamburgueria</small></span><em>461 m</em></li><li class="c-h"><i>5</i><span><b>Havana Lanches & Açaí</b><small>Hamburgueria e lanches</small></span><em>550 m</em></li><li class="c-h"><i>6</i><span><b>Gigant's Burger</b><small>Hamburgueria</small></span><em>751 m</em></li><li class="c-p"><i>7</i><span><b>Pastelaria Mauro</b><small>Pastelaria</small></span><em>908 m</em></li><li class="c-p"><i>8</i><span><b>Point do Pastel</b><small>Pastelaria</small></span><em>1,7 km</em></li><li class="c-h"><i>9</i><span><b>Damata Burger</b><small>Hamburgueria e delivery</small></span><em>1,9 km</em></li><li class="c-p"><i>10</i><span><b>Lanchonete Sukitel</b><small>Lanchonete e restaurante</small></span><em>2,9 km</em></li><li class="c-o"><i>11</i><span><b>Alvares Bar e Brasa</b><small>Bar e restaurante</small></span><em>2,9 km</em></li><li class="c-h"><i>12</i><span><b>Na Brasa Burger</b><small>Hamburgueria</small></span><em>4,2 km</em></li><li class="c-p"><i>13</i><span><b>Pastelaria Trakitana</b><small>Pastelaria</small></span><em>4,3 km</em></li></ol>
+</div>
+<div class="three reveal"><div><b>13</b><span>lugares parecidos com o seu em 5 km</span></div><div><b>7</b><span>são hamburguerias</span></div><div><b>7</b><span>ficam a menos de 1 km de você</span></div></div>
+<p class="src">Locais: Google Maps, dez/2026. Distâncias em linha reta. Não é um censo completo.</p>
+</div></section>
+
+<section class="sec1" id="sugerimos"><div class="wrap">
+<div class="reveal"><span class="eyebrow"><b>3</b> Nossa sugestão</span><h2>Três movimentos para vender mais</h2><p class="lead">Uma sugestão sem compromisso. A decisão sobre o que contratar é sua.</p></div>
+<div class="mov reveal">
+<div class="mv"><div class="no">1</div><h3>Campanhas locais</h3><p>Anúncios no Instagram, no Facebook e no Google para quem mora e trabalha perto da loja, levando ao WhatsApp e ao cardápio do Brendi.</p></div>
+<div class="mv"><div class="no">2</div><h3>Conteúdo que dá fome</h3><p>Fotos e vídeos dos lanches, das porções e dos pastéis, com 12 criativos por mês para o feed, os stories e o cardápio, mantendo a identidade visual que o perfil já tem.</p></div>
+<div class="mv"><div class="no">3</div><h3>Canais de pedido</h3><p>Perfil do Google e do WhatsApp alinhados e, se fizer sentido, a loja nos apps de entrega para somar ao canal próprio.</p></div>
+</div>
+<div class="flow reveal"><span>Vê o anúncio</span><i>›</i><span>Chama no WhatsApp</span><i>›</i><span>Pede pelo cardápio</span><i>›</i><span>Volta a pedir</span></div>
+</div></section>
+
+<section class="sec4" id="orcamento"><div class="wrap">
+<div class="reveal"><span class="eyebrow"><b>4</b> Investimento</span><h2>Quanto investir para aumentar suas vendas?</h2><p class="lead">Escolha só o que faz sentido para o Boteco do Bairro. O total é atualizado na hora. É uma simulação, não uma promessa de resultado.</p></div>
+<div class="orc">
+<div>
+<div class="grp"><h3>Gestão mensal</h3>
+<div class="cards">
+<button type="button" class="oc" data-id="gest" data-p="1497" data-k="m" data-ex="g" aria-pressed="false"><div class="top"><h4>Gestão de campanhas</h4><span class="sw"></span></div><p>Campanhas no Meta Ads e no Google Ads, com criativos feitos com IA e relatório mensal.</p><div class="tags"><span>Google Ads</span><span>Meta Ads</span><span>Criativos com IA</span><span>Relatório mensal</span><span class="m">Pago todo mês</span></div><div class="pr">R$ 1.497 <small>/mês</small></div><p class="ref">Não inclui a verba de anúncios sugerida: de R$ 600 a R$ 1.800 por mês, paga direto ao Google e à Meta.</p></button>
+<button type="button" class="oc" data-id="pac" data-p="2357" data-k="m" data-ex="g" aria-pressed="false"><div class="top"><h4>Pacote completo</h4><span class="sw"></span></div><p>Gestão do Facebook e do Instagram, 12 criativos por mês e campanhas no Meta Ads e no Google Ads. Substitui a gestão de campanhas.</p><div class="tags"><span>Facebook e Instagram</span><span>12 criativos/mês</span><span>Meta Ads</span><span>Google Ads</span><span class="m">Pago todo mês</span></div><div class="pr">R$ 2.357 <small>/mês</small></div><p class="ref">Não inclui a verba de anúncios sugerida: de R$ 600 a R$ 1.800 por mês, paga direto ao Google e à Meta.</p></button>
+</div></div>
+<div class="grp"><h3>Posicionamento digital</h3>
+<div class="cards"><button type="button" class="oc full" data-id="pos" data-p="3997" data-k="u" aria-pressed="false"><div class="top"><h4>Posicionamento digital completo</h4><span class="sw"></span></div><p>Google Meu Negócio, Google Ads (conta e primeira campanha), Facebook e Instagram, contas Meta (Business Manager, pixel e domínio) e landing page. Se algo já estiver pronto, cotamos só as peças que faltam.</p><div class="tags"><span>Google Meu Negócio</span><span>Google Ads</span><span>Facebook e Instagram</span><span>Contas Meta</span><span>Landing page</span><span class="m">Cobrança única</span></div><div class="pr"><span id="posp">R$ 3.997</span> <small id="posn">uma vez</small></div><p class="ref">Peça a peça, a soma de referência fica entre R$ 3.600 e R$ 6.600. Junto com a gestão mensal, o pacote custa R$ 2.997. Domínio e hospedagem da landing page ficam por conta do cliente, com 2 rodadas de revisão.</p></button></div></div>
+<div class="grp xtra"><span class="lab">Extra opcional</span><h3>Apps de entrega</h3>
+<div class="cards">
+<button type="button" class="oc" data-id="if1" data-p="997" data-k="d" data-ex="if" aria-pressed="false"><div class="top"><h4>Cadastro no iFood</h4><span class="sw"></span></div><p>De 80 a 110 produtos, com foto e descrição.</p><div class="pr">R$ 997 <small>uma vez</small></div></button>
+<button type="button" class="oc" data-id="if2" data-p="1379" data-k="d" data-ex="if" aria-pressed="false"><div class="top"><h4>Cadastro no iFood</h4><span class="sw"></span></div><p>De 110 a 200 produtos, com foto e descrição.</p><div class="pr">R$ 1.379 <small>uma vez</small></div></button>
+<button type="button" class="oc" data-id="n99" data-p="350" data-k="d" aria-pressed="false"><div class="top"><h4>Abertura na 99Food</h4><span class="sw"></span></div><p>Com o mesmo cardápio, por loja.</p><div class="pr">R$ 350 <small>uma vez</small></div></button>
+<button type="button" class="oc" data-id="kee" data-p="350" data-k="d" aria-pressed="false"><div class="top"><h4>Abertura na Keeta</h4><span class="sw"></span></div><p>Com o mesmo cardápio, por loja.</p><div class="pr">R$ 350 <small>uma vez</small></div></button>
+<button type="button" class="oc full" data-id="ana" data-p="450" data-k="d" aria-pressed="false"><div class="top"><h4>Análise de cardápio online</h4><span class="sw"></span></div><p>Até 100 produtos. Sugestões e reposicionamento de itens para engajamento, revisão de descritivos e configuração da loja (SEO).</p><div class="pr">R$ 450 <small>uma vez</small></div></button>
+</div><div class="bar1" id="bd" hidden><span>Uma vez · Apps de entrega</span><b id="bdv"></b></div></div>
+<div class="grp xtra"><span class="lab">Extra opcional</span><h3>Produção de foto e vídeo</h3>
+<div class="cards">
+<button type="button" class="oc" data-id="fot" data-p="1925" data-k="p" aria-pressed="false"><div class="top"><h4>Diária de fotos</h4><span class="sw"></span></div><p>1 diária de 4 a 6 horas, até 15 produtos, com fotógrafo e direção de arte.</p><div class="pr">R$ 1.925 <small>uma vez</small></div></button>
+<button type="button" class="oc" data-id="vid" data-p="2191.45" data-k="p" aria-pressed="false"><div class="top"><h4>Diária de vídeo</h4><span class="sw"></span></div><p>1 diária de 4 a 6 horas de captação para Reels e Shorts.</p><div class="pr">R$ 2.191,45 <small>uma vez</small></div></button>
+</div><div class="bar1" id="bp" hidden><span>Uma vez · Produção</span><b id="bpv"></b></div></div>
+<div class="notes"><span>A verba de anúncios é paga direto ao Google e à Meta e nunca passa pela The Ocean Blue.</span><span>Os apps de entrega cobram comissão própria.</span><span>Valores em reais. Proposta válida por 10 dias a partir do envio.</span></div>
+</div>
+<aside class="sum" aria-live="polite">
+<div><small>Você paga à The Ocean Blue por mês</small><div class="big" id="tm">R$ 0</div><div class="none" id="none">Nada selecionado</div></div>
+<div class="once" id="oncebox" hidden><small>Pagamento único</small><b id="to">R$ 0</b></div>
+<div class="verba"><small>Verba de anúncios · paga direto ao Google e à Meta</small><b id="tv" style="font-size:1.3rem">R$ 600</b><div class="btns"><button type="button" data-v="600" aria-pressed="true">R$ 600</button><button type="button" data-v="1200" aria-pressed="false">R$ 1.200</button><button type="button" data-v="1800" aria-pressed="false">R$ 1.800</button></div></div>
+<div class="tot">Total do mês, com a verba: <b id="tt">R$ 600</b></div>
+</aside>
+</div>
+<div class="cafe reveal"><h3>Vamos tomar um café, sem compromisso</h3><p>Se preferir, a gente vai até o Boteco do Bairro, olha o cardápio, o Google e o Instagram junto com você e mostra onde a loja pode vender mais.</p><a class="btn" href="https://wa.me/5511975517797?text=Ol%C3%A1%2C%20vi%20a%20proposta%20da%20The%20Ocean%20Blue%20para%20o%20Boteco%20do%20Bairro%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<p class="next">Próximo passo: responder esta proposta pelo WhatsApp (11) 97551-7797 ou combinar a conversa presencial.</p>
+</div></section>
+
+<section class="fontes"><div class="wrap"><span class="eyebrow" style="margin:0">Fontes</span>
+<div class="l"><span>Perfil do Boteco do Bairro no WhatsApp Business (conta comercial, horário, endereço, descrição, link do cardápio), no Instagram @_botecodobairro (publicações, seguidores, bio, destaques) e no Google Maps (nota, avaliações, horário), lidos em 23/12/2026.</span><span>Concorrentes e distâncias: Google Maps, dez/2026, distâncias em linha reta calculadas a partir de R. Jamaica, 16, Parque das Américas, Mauá.</span></div></div></section>
+
+<aside class="sig"><div class="wrap">
+  <div class="brand"><img src="img/logo-branco.png" alt="The Ocean Blue"><p class="eyebrow">Estratégia e criação</p><h2>DNA The Ocean Blue</h2></div>
+  <div>
+    <p class="tx">Esta sugestão nasceu da observação de como os clientes compram na loja e da leitura do Parque das Américas e das hamburguerias ao redor. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do comportamento do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo que o cliente quer ver e compartilhar.</p>
+    <div class="pil"><div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div><div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.</span></div></div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado  |  <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap"><span>Boteco do Bairro · Mauá</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+<div class="mbar" id="mbar" hidden><span><small>Por mês</small><b id="mbm">R$ 0</b></span><span style="text-align:right"><small>Pagamento único</small><b id="mbo" style="font-size:1rem">R$ 0</b></span></div>
+<a class="wa" href="https://wa.me/5511975517797?text=Ol%C3%A1%2C%20vi%20a%20proposta%20da%20The%20Ocean%20Blue%20para%20o%20Boteco%20do%20Bairro%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Falar com a The Ocean Blue no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15c0 2.34.68 4.52 1.85 6.37L4 29l7.8-1.82A12.02 12.02 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3zm0 21.8c-1.9 0-3.67-.55-5.17-1.5l-.37-.22-4.63 1.08 1.1-4.5-.24-.38A9.8 9.8 0 0 1 6.2 15c0-5.42 4.42-9.8 9.84-9.8 5.43 0 9.84 4.38 9.84 9.8 0 5.4-4.4 9.8-9.84 9.8zm5.4-7.32c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.34.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.66-1.6-.9-2.18-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.57-.08 1.75-.72 2-1.4.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg><span>Fale no WhatsApp</span></a>
+<script>
+(function(){
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)})}
+var brl=function(v){return 'R$ '+new Intl.NumberFormat('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}).format(v)};
+var cards=[].slice.call(document.querySelectorAll('.oc')),verba=600;
+function on(id){var c=document.querySelector('.oc[data-id="'+id+'"]');return c&&c.getAttribute('aria-pressed')==='true'}
+function calc(){
+ var m=0,u=0,d=0,p=0;
+ var comGestao=on('gest')||on('pac');
+ var posPrice=comGestao?2997:3997;
+ document.getElementById('posp').textContent=brl(posPrice);
+ cards.forEach(function(c){
+  if(c.getAttribute('aria-pressed')!=='true')return;
+  var k=c.dataset.k,v=parseFloat(c.dataset.p);
+  if(c.dataset.id==='pos'){u+=posPrice;return}
+  if(k==='m')m+=v;else if(k==='d')d+=v;else if(k==='p')p+=v;else u+=v;
+ });
+ var once=u+d+p;
+ document.getElementById('tm').textContent=brl(m);
+ document.getElementById('none').hidden=(m>0||once>0);
+ document.getElementById('oncebox').hidden=once===0;
+ document.getElementById('to').textContent=brl(once);
+ document.getElementById('bd').hidden=d===0;document.getElementById('bdv').textContent=brl(d);
+ document.getElementById('bp').hidden=p===0;document.getElementById('bpv').textContent=brl(p);
+ document.getElementById('tv').textContent=brl(verba);
+ document.getElementById('tt').textContent=brl(m+verba);
+ var mb=document.getElementById('mbar');mb.hidden=(m===0&&once===0);
+ document.getElementById('mbm').textContent=brl(m);document.getElementById('mbo').textContent=brl(once);
+}
+cards.forEach(function(c){c.addEventListener('click',function(){
+ var was=c.getAttribute('aria-pressed')==='true';
+ if(!was&&c.dataset.ex){cards.forEach(function(o){if(o!==c&&o.dataset.ex===c.dataset.ex)o.setAttribute('aria-pressed','false')})}
+ c.setAttribute('aria-pressed',was?'false':'true');calc();
+})});
+[].slice.call(document.querySelectorAll('.verba button')).forEach(function(b){b.addEventListener('click',function(){
+ verba=parseFloat(b.dataset.v);
+ [].slice.call(document.querySelectorAll('.verba button')).forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});calc();
+})});
+calc();
+})();
+</script>
+
+</body></html>
