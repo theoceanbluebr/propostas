@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AmendoPRO · Proposta de produção e eventos</title>
+<style>
+:root{--azul:#669DCF;--medio:#3D739F;--profundo:#39688C;--marinho:#17324A;--nevoa:#E3EAF5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--marinho);background:#fff;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.topo{background:linear-gradient(#fff,var(--nevoa));padding:28px 16px 22px;border-bottom:4px solid var(--azul)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--medio);margin:0}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:6px 0 8px;color:var(--profundo)}
+h2{font-size:1.2rem;color:var(--profundo);margin:8px 0 10px;border-bottom:2px solid var(--nevoa);padding-bottom:6px}
+.quebra{height:18px;margin:40px 0 12px;border-radius:999px;background:linear-gradient(90deg,var(--azul),var(--medio) 60%,var(--profundo))}
+.quebra.alt{background:linear-gradient(90deg,var(--marinho),var(--profundo))}
+.destaque{background:var(--nevoa);border-left:6px solid var(--medio);border-radius:12px;padding:14px 18px;margin:18px 0}
+.destaque b{color:var(--profundo);font-size:1.05rem}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid #D5E0EE;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.item input[type=checkbox],.item input[type=radio]{width:20px;height:20px;accent-color:var(--medio)}
+.item b{display:block;color:var(--marinho);font-size:1.02rem}
+.item span.desc{font-size:.98rem;color:#3B4F63}
+.preco{font-weight:700;color:var(--profundo);white-space:nowrap}
+.qtd{width:70px;border:1px solid #AFC4DC;border-radius:8px;padding:7px 8px;font:inherit;text-align:center}
+.feira{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:1px solid #D5E0EE;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.feira b{display:block;color:var(--marinho)}
+.feira span.desc{font-size:.95rem;color:#3B4F63}
+.feira .opts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;font-size:.95rem}
+.feira label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.feira input[type=checkbox]{width:18px;height:18px;accent-color:var(--medio)}
+.feira input.dias{width:64px;border:1px solid #AFC4DC;border-radius:8px;padding:5px 6px;font:inherit;text-align:center}
+ul.cond{padding-left:20px;margin:8px 0}
+ul.cond li{margin-bottom:6px}
+.resumo{position:sticky;bottom:0;background:#fff;border-top:3px solid var(--medio);margin:36px -16px 0;padding:16px;box-shadow:0 -6px 18px rgba(23,50,74,.08)}
+.resumo .linha{display:flex;justify-content:space-between;gap:12px;font-size:1rem;margin:4px 0}
+.resumo .total{font-size:1.15rem;font-weight:700;color:var(--profundo)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button.acao,.btn{background:var(--medio);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--medio);border:2px solid var(--medio)}
+textarea{width:100%;min-height:150px;border:1px solid #AFC4DC;border-radius:12px;padding:10px;font:inherit;margin-top:10px;display:none}
+.sig{background:#17324A;color:#fff;border-top:6px solid #669DCF;margin-top:40px}
+.sigw{padding-top:clamp(32px,6vw,56px);padding-bottom:clamp(32px,6vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,48px);align-items:start}
+@media(max-width:760px){.sigw{grid-template-columns:1fr}}
+.sig .marca{display:block;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:14px}
+.sig h2{font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;margin:6px 0 0;border:0;padding:0}
+.sig .eyebrow{color:#9CC3E8}
+.sig .tx{color:#DCE6F1;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.65;margin:0}
+.sig .pil{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:560px){.sig .pil{grid-template-columns:1fr}}
+.sig .pil div{border:1px solid #2E4C68;border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.sig .pil b{color:#9CC3E8;font-size:.95rem}
+.sig .pil span{color:#DCE6F1;font-size:.9rem;line-height:1.5}
+.sig .who{margin-top:16px;font-size:.88rem;color:#A9BACB}
+.sig .who b{color:#fff}
+footer.ob{background:#17324A;color:#C9D6E3;font-size:.85rem}
+.obw{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid #2A4763}
+.obw span:last-child{text-align:right}
+footer.ob a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #669DCF}
+@media(max-width:640px){.obw{grid-template-columns:1fr;text-align:center}.obw span:last-child{text-align:center}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <p class="eyebrow">The Ocean Blue · Proposta de produção e eventos</p>
+  <h1>Produção de conteúdo e cobertura de feiras e eventos</h1>
+  <p>Preparada para a AmendoPRO, após a nossa reunião.</p>
+</div></header>
+
+<section class="wrap">
+  <h2>Olá, Afonso.</h2>
+  <p>Esta proposta reúne o que a The Ocean Blue pode fazer para a AmendoPRO em produção de conteúdo e cobertura de feiras e eventos. Marque o que faz sentido para vocês e acompanhe o total no fim da página. O orçamento é modular: você pode acrescentar e tirar itens à vontade.</p>
+  <div class="destaque"><b>Não estão incluídos nesta proposta:</b> gestão de Google Ads, Meta Ads e a parte técnica do site, conforme combinamos.</div>
+</section>
+
+<div class="quebra"></div>
+<section class="wrap">
+  <h2>1. Pacote mensal de conteúdo</h2>
+  <p>Cada pacote inclui uma sessão de fotos de 4 a 6 horas no nosso estúdio, com as fotos necessárias para todas as peças do mês, e a edição dessas peças. A licença de uso para redes sociais, Ads e marketplaces já está incluída.</p>
+  <div id="pacotes"></div>
+</section>
+
+<div class="quebra alt"></div>
+<section class="wrap">
+  <h2>2. Posts avulsos</h2>
+  <p>Para peças fora do pacote. Informe a quantidade de cada uma.</p>
+  <div id="avulsos"></div>
+</section>
+
+<div class="quebra"></div>
+<section class="wrap">
+  <h2>3. Vídeos</h2>
+  <p>Valores por minuto de vídeo finalizado. A trilha sonora está incluída.</p>
+  <div id="videos"></div>
+</section>
+
+<div class="quebra alt"></div>
+<section class="wrap">
+  <h2>4. Diária de fotos para catálogo</h2>
+  <p>Uma diária de fotos de produto, com até 15 itens, com fotos prontas para a sua loja ou marketplace.</p>
+  <div id="catalogo"></div>
+</section>
+
+<div class="quebra"></div>
+<section class="wrap">
+  <h2>5. Feiras e eventos</h2>
+  <p>Marque as feiras que a sua marca deve cobrir, o que precisa em cada uma (foto, vídeo ou os dois) e quantos dias de evento. O deslocamento de R$ 350 é cobrado por dia de evento. Se foto e vídeo forem no mesmo dia, o deslocamento é cobrado uma vez.</p>
+  <div id="feiras"></div>
+</section>
+
+<div class="quebra alt"></div>
+<section class="wrap">
+  <h2>Condições</h2>
+  <ul class="cond">
+    <li>Licença de uso das imagens e vídeos para redes sociais, Ads e marketplaces, incluída.</li>
+    <li>Uma ou duas rodadas de revisão por entrega.</li>
+    <li>Contrato mínimo de 6 meses, com renovação por mais 6 meses.</li>
+    <li>Proposta válida por 10 dias a partir do envio.</li>
+    <li>Gestão de Google Ads, Meta Ads e parte técnica do site não estão incluídas.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <div class="resumo">
+    <div class="linha"><span>Pacote mensal</span><span id="t-mensal">R$ 0,00</span></div>
+    <div class="linha"><span>Itens pontuais</span><span id="t-pontual">R$ 0,00</span></div>
+    <div class="linha total"><span>Total do mês de contratação</span><span id="t-total">R$ 0,00</span></div>
+    <div class="acoes">
+      <button class="acao" id="gerar" type="button">Gerar mensagem</button>
+      <a class="btn sec" id="wa" href="https://wa.me/?text=" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    </div>
+    <textarea id="msg" readonly></textarea>
+  </div>
+</section>
+
+<aside class="sig"><div class="wrap sigw">
+  <div>
+    <span class="marca">The Ocean Blue</span>
+    <p class="eyebrow">Estratégia e criação</p>
+    <h2>DNA The Ocean Blue</h2>
+  </div>
+  <div>
+    <p class="tx">Esta proposta nasceu da leitura do seu mercado e do comportamento de compra do consumidor. Esse é o jeito The Ocean Blue de trabalhar: unir a leitura do território e do consumidor à criação que transforma essa leitura em imagem, vídeo e conteúdo.</p>
+    <div class="pil">
+      <div><b>Inteligência de mercado</b><span>Metodologia de geomarketing da nossa trajetória em estudos de expansão para grandes redes.</span></div>
+      <div><b>Criação e audiovisual</b><span>Direção criativa, vídeo e redes sociais que transformam a ideia em experiência e divulgação.</span></div>
+    </div>
+    <p class="who"><b>Luiz Fernando</b> · estratégia e inteligência de mercado &nbsp;|&nbsp; <b>Elaine Lazari</b> · criação, audiovisual e mídias sociais</p>
+  </div>
+</div></aside>
+<footer class="ob"><div class="wrap obw"><span>AmendoPRO</span><a href="https://theoceanblue.com.br" target="_blank" rel="noopener">theoceanblue.com.br</a><span>The Ocean Blue · estratégia, dados e criação</span></div></footer>
+
+<script>
+const PACOTES = [
+  { id:"p0", n:"Sem pacote mensal", d:"Somente itens pontuais.", v:0 },
+  { id:"p4", n:"Pacote de 4 posts por mês", d:"Sessão de fotos de 4 a 6 horas + 4 posts editados.", v:2105 },
+  { id:"p8", n:"Pacote de 8 posts por mês", d:"Sessão de fotos de 4 a 6 horas + 8 posts editados.", v:2385 },
+  { id:"p12", n:"Pacote de 12 posts por mês", d:"Sessão de fotos de 4 a 6 horas + 12 posts editados.", v:2795 }
+];
+const AVULSOS = [
+  { id:"av1", n:"Post com criação, sem foto", d:"Criação completa da peça, sem sessão de fotos.", v:152.90 },
+  { id:"av2", n:"Post com material enviado pelo cliente", d:"Edição de peça a partir do material que você enviar.", v:123.90 },
+  { id:"av3", n:"Criativo de post", d:"Peça criada para post, animada ou não.", v:123.90 }
+];
+const VIDEOS = [
+  { id:"vd1", n:"Vídeo simples", d:"Edição com cortes, legendas e trilha.", v:120 },
+  { id:"vd2", n:"Vídeo complexo", d:"Animação com IA, edição no Premiere, locução, legenda e tradução. Trilha incluída.", v:157 }
+];
+const CATALOGO = 1925;
+const FEIRA_FOTO = 1925, FEIRA_VIDEO = 2191.45, DESLOC = 350;
+const FEIRAS = [
+  "Super Rio Expofood (março, Rio de Janeiro/RJ)",
+  "Anuga Select Brazil (abril, São Paulo/SP)",
+  "APAS Show (maio, São Paulo/SP)",
+  "Fispal Food Service e Fispal Sorvetes (maio, São Paulo/SP)",
+  "Bio Brazil Fair e Naturaltech (junho, São Paulo/SP)",
+  "ExpoSuper (junho, Balneário Camboriú/SC)",
+  "Fispal Tecnologia e TecnoCarne (junho, São Paulo/SP)",
+  "FIPAN (julho, São Paulo/SP)",
+  "Fi South America (FiSA) (agosto, São Paulo/SP)",
+  "Expocachaça, Brasilbier e Minas + Doce (agosto, Belo Horizonte/MG)",
+  "Superminas Food Show (outubro, Belo Horizonte/MG)",
+  "VegFest Brasil (dezembro, local a confirmar)"
+];
+
+const brl = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function montarPacotes() {
+  document.getElementById("pacotes").innerHTML = PACOTES.map((p, i) => `
+    <label class="item">
+      <input type="radio" name="pacote" value="${p.id}" ${i === 0 ? "checked" : ""}>
+      <span><b>${p.n}</b><span class="desc">${p.d}</span></span>
+      <span class="preco">${p.v ? brl(p.v) + " / mês" : "—"}</span>
+    </label>`).join("");
+}
+function montarAvulsos() {
+  document.getElementById("avulsos").innerHTML = AVULSOS.map(a => `
+    <div class="item">
+      <span></span>
+      <span><b>${a.n}</b><span class="desc">${a.d}</span></span>
+      <span class="preco">${brl(a.v)} cada <input class="qtd" type="number" min="0" value="0" data-id="${a.id}"></span>
+    </div>`).join("");
+}
+function montarVideos() {
+  document.getElementById("videos").innerHTML = VIDEOS.map(v => `
+    <div class="item">
+      <span></span>
+      <span><b>${v.n}</b><span class="desc">${v.d}</span></span>
+      <span class="preco">${brl(v.v)} por minuto <input class="qtd" type="number" min="0" value="0" data-id="${v.id}"></span>
+    </div>`).join("");
+}
+function montarCatalogo() {
+  document.getElementById("catalogo").innerHTML = `
+    <div class="item">
+      <span></span>
+      <span><b>Diária de fotos para catálogo</b><span class="desc">Até 15 itens, fotos prontas para loja ou marketplace.</span></span>
+      <span class="preco">${brl(CATALOGO)} por diária <input class="qtd" type="number" min="0" value="0" data-id="cat"></span>
+    </div>`;
+}
+function montarFeiras() {
+  document.getElementById("feiras").innerHTML = FEIRAS.map((f, i) => `
+    <div class="feira" data-feira="${i}">
+      <input type="checkbox" class="marcar" aria-label="Selecionar ${f}">
+      <div>
+        <b>${f}</b>
+        <div class="opts">
+          <label><input type="checkbox" class="foto"> Foto (${brl(FEIRA_FOTO)} por dia)</label>
+          <label><input type="checkbox" class="video"> Vídeo (${brl(FEIRA_VIDEO)} por dia)</label>
+          <label>Dias de evento <input type="number" min="0" value="0" class="dias"></label>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+function pacoteSelecionado() {
+  const r = document.querySelector('input[name="pacote"]:checked');
+  return PACOTES.find(p => p.id === r.value);
+}
+function quantidade(id) {
+  const e = document.querySelector(`[data-id="${id}"]`);
+  return e ? Math.max(0, parseInt(e.value || "0", 10)) : 0;
+}
+function calcularFeiras() {
+  let total = 0, linhas = [];
+  document.querySelectorAll(".feira").forEach((el, i) => {
+    if (!el.querySelector(".marcar").checked) return;
+    const foto = el.querySelector(".foto").checked, video = el.querySelector(".video").checked;
+    const dias = Math.max(0, parseInt(el.querySelector(".dias").value || "0", 10));
+    if (!dias || (!foto && !video)) return;
+    const valor = dias * ((foto ? FEIRA_FOTO : 0) + (video ? FEIRA_VIDEO : 0) + DESLOC);
+    total += valor;
+    linhas.push({ nome: FEIRAS[i], foto, video, dias, valor });
+  });
+  return { total, linhas };
+}
+function calcular() {
+  const pacote = pacoteSelecionado();
+  let pontual = 0;
+  AVULSOS.forEach(a => pontual += quantidade(a.id) * a.v);
+  VIDEOS.forEach(v => pontual += quantidade(v.id) * v.v);
+  pontual += quantidade("cat") * CATALOGO;
+  const feiras = calcularFeiras();
+  pontual += feiras.total;
+  document.getElementById("t-mensal").textContent = brl(pacote.v);
+  document.getElementById("t-pontual").textContent = brl(pontual);
+  document.getElementById("t-total").textContent = brl(pacote.v + pontual);
+  return { pacote, pontual, feiras };
+}
+
+function montarMensagem() {
+  const r = calcular();
+  let t = "Olá, Afonso! Esta é a minha seleção para a proposta de produção e eventos:\n\n";
+  if (r.pacote.v) t += "- " + r.pacote.n + " — " + brl(r.pacote.v) + " por mês\n";
+  AVULSOS.forEach(a => { const q = quantidade(a.id); if (q) t += "- " + q + " × " + a.n + " — " + brl(q * a.v) + "\n"; });
+  VIDEOS.forEach(v => { const q = quantidade(v.id); if (q) t += "- " + q + " min de " + v.n.toLowerCase() + " — " + brl(q * v.v) + "\n"; });
+  const qc = quantidade("cat"); if (qc) t += "- " + qc + " diária(s) de fotos para catálogo — " + brl(qc * CATALOGO) + "\n";
+  r.feiras.linhas.forEach(f => {
+    const tipo = [f.foto ? "foto" : "", f.video ? "vídeo" : ""].filter(Boolean).join(" e ");
+    t += "- " + f.nome + ": " + tipo + ", " + f.dias + " dia(s) — " + brl(f.valor) + "\n";
+  });
+  t += "\nTotal do mês de contratação: " + brl(r.pacote.v + r.pontual) + "\n";
+  return t;
+}
+
+document.getElementById("gerar").addEventListener("click", () => {
+  const msg = montarMensagem();
+  const area = document.getElementById("msg");
+  area.style.display = "block"; area.value = msg;
+  document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  area.select();
+});
+document.addEventListener("input", calcular);
+document.addEventListener("change", calcular);
+
+montarPacotes(); montarAvulsos(); montarVideos(); montarCatalogo(); montarFeiras(); calcular();
+</script>
+</body>
+</html>
